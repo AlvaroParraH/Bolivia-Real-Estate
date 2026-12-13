@@ -1,0 +1,29 @@
+name: bolivia_real_estate
+version: "1.0.0"
+config-version: 2
+profile: bolivia_real_estate
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  bolivia_real_estate:
+    silver:
+      staging:
+        +materialized: view
+        real_estate:
+          # These models read CSV files directly from the external stage, so they
+          # are materialized as tables to avoid rescanning blob storage per query.
+          +materialized: table
+          +tags: ["staging", "real_estate"]
+      intermediate:
+        +materialized: view
+    gold:
+      marts:
+        +materialized: table
