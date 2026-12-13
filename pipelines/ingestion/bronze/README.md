@@ -6,11 +6,12 @@ collect) and a runner script (CLI, output files, optional Azure upload).
 | Source | Module | Runner | Method | What it collects by default |
 |---|---|---|---|---|
 | Century 21 (c21.com.bo) | `c21_scraper.py` | `run_c21.py` | Playwright (headless Chromium) | 40 search pages: 8 departments x {house, house in condominium, apartment, land} x {sale, rent} |
-| RE/MAX (remax.bo) | `remax_scraper.py` | `run_remax.py` | Playwright (headless Chromium) | One nationwide search: houses for sale (`/search/venta/casa/`) |
+| RE/MAX (remax.bo) | `remax_scraper.py` | `run_remax.py` | Playwright, reads the server-rendered page data | Whole site (`/search/`): every property and transaction type, all of Bolivia (~5,750 listings). `--scope categories` instead runs 8 searches: houses/apartments/land for sale and rent, houses/apartments in anticretico |
 | Firmacasas (firmacasas.com) | `firmacasas_scraper.py` | `run_firmacasas.py` | Public JSON API | All 10 property categories, all transaction types (sale, rent, anticretico), all cities |
 
 `azure_blob_uploader.py` uploads the generated files when `--upload-azure` is
-passed.
+passed. `completeness.py` holds the completeness validator shared by C21 and
+RE/MAX.
 
 ## Run
 
@@ -22,8 +23,9 @@ uv run --env-file .env pipelines/ingestion/bronze/run_remax.py --format csv --up
 uv run --env-file .env pipelines/ingestion/bronze/run_firmacasas.py --city-id 1 --format csv
 ```
 
-Typical full-run duration (2026-12-12): C21 ~8 min, RE/MAX ~7 min,
-Firmacasas ~1.5 min.
+Typical full-run duration: C21 ~8 min, Firmacasas ~1.5 min, RE/MAX ~7 min
+for 52 pages before 2026-12-13 (pages no longer wait for the map to load, so
+the whole-site run is faster per page).
 
 ### Options (all runners)
 
@@ -35,19 +37,29 @@ Firmacasas ~1.5 min.
 | `--upload-azure` | Upload the files written in this run to Azure Blob Storage. |
 | `--azure-container NAME` | Container (default: `AZURE_STORAGE_CONTAINER`). |
 | `--azure-prefix PATH` | Blob prefix (default: `<source>/<batch>`). |
-| `--url URL` | C21 / RE/MAX only: scrape this search URL instead of the defaults. |
-| `--completeness-tolerance F` | C21 only: accepted deviation from the site total (default `0.05` = ±5%). |
-| `--allow-incomplete` | C21 only: upload and exit 0 even when the completeness check fails. |
+| `--url URL` | C21 / RE/MAX only: scrape this search URL instead of the defaults (RE/MAX: repeatable). |
+| `--scope {all,categories}` | RE/MAX only: whole-site search (default) or the 8 category searches. |
+| `--completeness-tolerance F` | C21 / RE/MAX: accepted deviation from the site total (default `0.05` = ±5%). |
+| `--allow-incomplete` | C21 / RE/MAX: upload and exit 0 even when the completeness check fails. |
 | `--skip-map-details` | C21 only. Currently has no effect: the detail-page map enrichment is commented out in `c21_scraper.py`. |
 | `--city-id ID` | Firmacasas only: restrict to a Firmacasas city id; repeatable. |
 
-## C21 completeness check
+## Completeness check (C21 and RE/MAX)
 
-Every C21 results page shows the total in its heading, e.g.
-`1.137 Departamentos y Penthouses en Venta Santa Cruz`. The scraper reads that
-number on page 1, follows pagination (100 listings per page) to the last page,
-and validates the scraped count with `validate_completeness()` in
-`c21_scraper.py` against an acceptance interval:
+Both sites report how many listings match a search. The scrapers read that
+total on page 1, follow pagination to the last page, and validate the scraped
+count with `validate_completeness()` in `completeness.py`:
+
+- **C21:** the results heading, e.g.
+  `1.137 Departamentos y Penthouses en Venta Santa Cruz` (100 listings per page).
+- **RE/MAX:** `listingsData.total` in the server-rendered page data (20 listings
+  per page). This is the number shown as "Inmuebles en RE/MAX en Bolivia:
+  5756 Resultado(s)" when the map shows all of Bolivia. The visible text itself
+  is not used: after loading, the site geolocates the visitor by IP and
+  recounts only listings inside the map area (e.g. 3,341 around Santa Cruz),
+  regardless of the search URL.
+
+The acceptance interval is:
 
     accepted = [total x (1 - tolerance), total x (1 + tolerance)]
 
@@ -62,12 +74,12 @@ accepts 95-105 listings; small totals effectively require an exact match.
 | `limited` | Below range because `--limit` stopped the run on purpose (not a failure) |
 | `unknown` | Total not found in the heading (likely a site change) |
 
-If any search is `below_range`, `above_range` or `unknown`, `run_c21.py`
+If any search is `below_range`, `above_range` or `unknown`, the runner
 still writes the local files, but does **not** upload to Azure and exits with
 an error, so the Airflow task fails. `--allow-incomplete` overrides this.
 
 Results are printed per search and in a run summary, and logged as
-`event=c21_completeness` lines in `logs/processed_files.log` (`status`,
+`event=c21_completeness` / `event=remax_completeness` lines in `logs/processed_files.log` (`status`,
 `expected`, `scraped`, `min_accepted`, `max_accepted`, `pages`, `url`).
 Tests: `tests/test_c21_completeness.py`.
 

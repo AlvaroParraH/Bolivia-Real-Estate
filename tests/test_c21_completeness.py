@@ -12,7 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pipelines" / "ingestion" / "bronze"))
 
-from c21_scraper import RESULT_COUNT_RE, validate_completeness  # noqa: E402
+from c21_scraper import RESULT_COUNT_RE, validate_completeness  # noqa: E402  (re-exported from completeness.py)
 
 
 class ValidateCompletenessTest(unittest.TestCase):

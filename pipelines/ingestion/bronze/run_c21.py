@@ -9,6 +9,7 @@ from pathlib import Path
 from time import perf_counter
 
 from azure_blob_uploader import upload_files_to_azure_blob
+from completeness import report_completeness
 from c21_scraper import (
     DEFAULT_COMPLETENESS_TOLERANCE,
     DEFAULT_URLS,
@@ -82,43 +83,6 @@ def _log_blob_upload_event(
     log_file.parent.mkdir(parents=True, exist_ok=True)
     with log_file.open("a", encoding="utf-8") as handle:
         handle.write(f"{run_timestamp}\tevent={event}\tdetail={detail}\n")
-
-
-OUT_OF_RANGE_STATUSES = ("below_range", "above_range", "unknown")
-
-
-def _report_completeness(log_file: Path, *, run_timestamp: str, completeness: list[dict]) -> list[dict]:
-    """Print and log scraped vs. site-reported totals; return searches outside the accepted range."""
-    if not completeness:
-        return []
-    expected = sum(item["expected"] or 0 for item in completeness)
-    scraped = sum(item["scraped"] for item in completeness)
-    failed = [item for item in completeness if item["status"] in OUT_OF_RANGE_STATUSES]
-    tolerance = completeness[0]["tolerance"]
-
-    print(
-        f"Completeness: scraped {scraped} of {expected} listings reported by c21.com.bo "
-        f"(tolerance +/-{tolerance:.0%}); {len(completeness) - len(failed)}/{len(completeness)} searches accepted"
-    )
-    for item in failed:
-        if item["status"] == "unknown":
-            print(f"  UNKNOWN total (heading not found): {item['url']}")
-        else:
-            print(
-                f"  {item['status'].upper()} {item['heading'] or item['url']}: scraped {item['scraped']}, "
-                f"accepted {item['min_accepted']:g}-{item['max_accepted']:g}"
-            )
-
-    log_file.parent.mkdir(parents=True, exist_ok=True)
-    with log_file.open("a", encoding="utf-8") as handle:
-        for item in completeness:
-            handle.write(
-                f"{run_timestamp}\tevent=c21_completeness\tstatus={item['status']}"
-                f"\tcity={item['city']}\texpected={item['expected']}\tscraped={item['scraped']}"
-                f"\tmin_accepted={item['min_accepted']}\tmax_accepted={item['max_accepted']}"
-                f"\tpages={item['pages']}\turl={item['url']}\n"
-            )
-    return failed
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -236,8 +200,8 @@ def main() -> None:
         written_files.append(output_path)
         total_rows_written += len(city_frame)
 
-    completeness_failures = _report_completeness(
-        DEFAULT_LOG_FILE, run_timestamp=timestamp, completeness=completeness
+    completeness_failures = report_completeness(
+        DEFAULT_LOG_FILE, source="c21", run_timestamp=timestamp, completeness=completeness
     )
 
     ended_at = datetime.now()

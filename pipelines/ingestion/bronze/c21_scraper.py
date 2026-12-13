@@ -14,6 +14,12 @@ from urllib.parse import parse_qs, urlparse
 import pandas as pd
 from playwright.sync_api import sync_playwright
 
+from completeness import (  # noqa: F401  (re-exported for callers/tests)
+    DEFAULT_COMPLETENESS_TOLERANCE,
+    build_record,
+    validate_completeness,
+)
+
 
 DEFAULT_URL = (
     "https://c21.com.bo/v/resultados/"
@@ -276,9 +282,6 @@ RESULT_COUNT_RE = re.compile(r"^\s*([\d.,]+)\s")
 RESULTS_PER_PAGE = 100
 # Safety net only: pagination normally stops at the last page with results.
 DEFAULT_MAX_PAGES = 200
-# Accepted deviation between scraped rows and the total the site reports:
-# 0.05 means a site total of 100 accepts 95..105 scraped listings.
-DEFAULT_COMPLETENESS_TOLERANCE = 0.05
 
 
 @dataclass(slots=True)
@@ -390,43 +393,6 @@ def _read_expected_total(page: object) -> tuple[int | None, str]:
         return None, text
     digits = re.sub(r"[^\d]", "", match.group(1))
     return (int(digits) if digits else None), text
-
-
-def validate_completeness(
-    expected: int | None,
-    scraped: int,
-    *,
-    tolerance: float = DEFAULT_COMPLETENESS_TOLERANCE,
-    limited: bool = False,
-) -> dict[str, object]:
-    """Check scraped rows against the site-reported total within +/- tolerance.
-
-    Returns a dict with ``status`` and the acceptance interval:
-      ok             - scraped within [expected * (1 - tol), expected * (1 + tol)]
-      below_range    - fewer rows than the interval allows (data missing)
-      above_range    - more rows than the interval allows (duplicates/wrong search)
-      limited        - below range, but --limit stopped the scrape on purpose
-      unknown        - the site total could not be read
-    """
-    if tolerance < 0:
-        raise ValueError("tolerance must be >= 0")
-    if expected is None:
-        return {"status": "unknown", "min_accepted": None, "max_accepted": None, "gap": None}
-
-    min_accepted = expected * (1 - tolerance)
-    max_accepted = expected * (1 + tolerance)
-    if scraped < min_accepted:
-        status = "limited" if limited else "below_range"
-    elif scraped > max_accepted:
-        status = "above_range"
-    else:
-        status = "ok"
-    return {
-        "status": status,
-        "min_accepted": round(min_accepted, 2),
-        "max_accepted": round(max_accepted, 2),
-        "gap": expected - scraped,
-    }
 
 
 def _random_delay(page: object) -> None:
@@ -726,41 +692,21 @@ def scrape_listings(
                 break
 
             city_count = len(listings) - city_start_count
-            check = validate_completeness(
-                expected_total,
-                city_count,
-                tolerance=completeness_tolerance,
-                limited=limit is not None,
-            )
-            status = check["status"]
-            gap = check["gap"]
-            accepted = (
-                ""
-                if check["min_accepted"] is None
-                else f", accepted {check['min_accepted']:g}-{check['max_accepted']:g}"
-            )
-            print(
-                f"Processed city '{city}': scraped {city_count} of {expected_total} "
-                f"reported by site{accepted} ({pages_read} page(s)) [{status}] - {heading_text}"
-            )
-            if status in ("below_range", "above_range", "unknown"):
-                print(f"WARNING: completeness {status} for {base_url}")
             if completeness is not None:
                 completeness.append(
-                    {
-                        "url": base_url,
-                        "city": city,
-                        "heading": heading_text,
-                        "expected": expected_total,
-                        "scraped": city_count,
-                        "gap": gap,
-                        "min_accepted": check["min_accepted"],
-                        "max_accepted": check["max_accepted"],
-                        "tolerance": completeness_tolerance,
-                        "pages": pages_read,
-                        "status": status,
-                    }
+                    build_record(
+                        url=base_url,
+                        city=city,
+                        heading=heading_text,
+                        expected=expected_total,
+                        scraped=city_count,
+                        pages=pages_read,
+                        tolerance=completeness_tolerance,
+                        limited=limit is not None,
+                    )
                 )
+            else:
+                print(f"Processed city '{city}': scraped {city_count} records")
 
         browser.close()
 

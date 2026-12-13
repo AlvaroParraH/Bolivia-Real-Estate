@@ -57,9 +57,11 @@ models:
 
   - name: stg_remax__listings
     description: >
-      RE/MAX Bolivia (remax.bo) listings from the nationwide houses-for-sale
-      search, scraped with Playwright and uploaded to Azure Blob under
-      remax/<batch>/ (one file per city).
+      RE/MAX Bolivia (remax.bo) listings from the whole-site search (all
+      property and transaction types; batches before 2026-12-13 contain houses
+      for sale only), read from the server-rendered page data and uploaded to
+      Azure Blob under remax/<batch>/ (one file per city). Prices are RE/MAX's
+      USD-converted price.
     columns:
       - name: insert_datetime
         description: "UTC timestamp when the scraper captured the row."
@@ -68,9 +70,9 @@ models:
       - name: property_id
         description: "RE/MAX listing identifier."
       - name: property_type
-        description: "Property type, e.g. 'Casa'."
+        description: "Property subtype, e.g. 'Casa', 'Departamento', 'Terreno'."
       - name: transaction_type
-        description: "Operation, e.g. 'Venta'."
+        description: "Operation: 'Venta', 'Alquiler' or 'Anticrético'."
       - name: title
         description: "Listing title."
       - name: location

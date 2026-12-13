@@ -14,11 +14,30 @@ from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
 import pandas as pd
 from playwright.sync_api import sync_playwright
 
+from completeness import DEFAULT_COMPLETENESS_TOLERANCE, build_record
 
-DEFAULT_URL = (
-    "https://remax.bo/search/venta/casa/"
+
+SEARCH_BASE_URL = "https://remax.bo/search/"
+
+# Whole site: every property type and transaction type, all of Bolivia.
+ALL_LISTINGS_URL = SEARCH_BASE_URL
+
+# Category searches mirroring the C21 scraper (houses, apartments, land; sale and
+# rent) plus anticretico for houses and apartments. Use with --scope categories.
+CATEGORY_URLS = (
+    f"{SEARCH_BASE_URL}venta/casa/",
+    f"{SEARCH_BASE_URL}venta/departamento/",
+    f"{SEARCH_BASE_URL}venta/terreno/",
+    f"{SEARCH_BASE_URL}alquiler/casa/",
+    f"{SEARCH_BASE_URL}alquiler/departamento/",
+    f"{SEARCH_BASE_URL}alquiler/terreno/",
+    f"{SEARCH_BASE_URL}anticretico/casa/",
+    f"{SEARCH_BASE_URL}anticretico/departamento/",
 )
-DEFAULT_URLS = (DEFAULT_URL,)
+
+# Kept for backwards compatibility: the previous default (houses for sale).
+DEFAULT_URL = f"{SEARCH_BASE_URL}venta/casa/"
+DEFAULT_URLS = (ALL_LISTINGS_URL,)
 
 DEFAULT_USER_AGENT = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
@@ -255,14 +274,17 @@ def _random_delay(page: object) -> None:
     page.wait_for_timeout(delay_ms)
 
 
-def _safe_goto(page: object, page_url: str) -> bool:
+def _safe_goto(page: object, page_url: str, *, wait_network_idle: bool = False) -> bool:
+    # Listing data is server-rendered into the page's data-page JSON and is
+    # available at DOMContentLoaded, so waiting for network idle is optional.
     for attempt in range(1, DEFAULT_NAVIGATION_RETRIES + 1):
         try:
             page.goto(page_url, wait_until="domcontentloaded")
-            try:
-                page.wait_for_load_state("networkidle", timeout=5000)
-            except Exception:
-                pass
+            if wait_network_idle:
+                try:
+                    page.wait_for_load_state("networkidle", timeout=5000)
+                except Exception:
+                    pass
             return True
         except Exception:
             if attempt == DEFAULT_NAVIGATION_RETRIES:
@@ -408,7 +430,17 @@ def scrape_listings(
     limit: int | None = None,
     pagination_log_file: str | Path | None = None,
     pagination_log_run_id: str = "run",
+    completeness: list[dict] | None = None,
+    completeness_tolerance: float = DEFAULT_COMPLETENESS_TOLERANCE,
 ) -> list[Listing]:
+    """Scrape every result page of each RE/MAX search URL.
+
+    The expected total per search is ``listingsData.total`` from the page's
+    server-rendered data. The visible "Inmuebles en RE/MAX en Bolivia: N
+    Resultado(s)" text is not used: it counts listings inside the map area,
+    which the site sets from the visitor's IP location, not from the URL.
+    If ``completeness`` is a list, one validation record per search is appended.
+    """
     listings: list[Listing] = []
     seen_ids: set[str] = set()
     base_urls = _normalize_urls(url)
@@ -435,7 +467,11 @@ def scrape_listings(
         page.set_default_timeout(30000)
 
         for base_url in base_urls:
-            city = _infer_city_label(base_url)
+            # Fallback city only when the listing itself has none; search paths such
+            # as /search/venta/casa/ end in a property type, not a city.
+            inferred = _infer_city_label(base_url)
+            city = inferred if inferred in CITY_SLUGS else "unknown"
+            search_label = urlparse(base_url).path.strip("/").removeprefix("search").strip("/") or "all"
             city_start_count = len(listings)
 
             if not _safe_goto(page, base_url):
@@ -444,6 +480,9 @@ def scrape_listings(
 
             first_page_data = _get_listings_data(page)
             fallback_mode = first_page_data is None
+            expected_total = _parse_int(first_page_data.get("total")) if first_page_data else None
+            heading_text = f"{expected_total} Resultado(s) en RE/MAX ({search_label})"
+            pages_read = 0
             if first_page_data is not None:
                 raw_last_page = first_page_data.get("last_page")
                 try:
@@ -468,9 +507,6 @@ def scrape_listings(
                     break
                 _random_delay(page)
 
-                if not page.locator('a.sr-only[href*="/propiedad/"]').count():
-                    break
-
                 remaining = None if limit is None else max(limit - len(listings), 0)
                 if remaining == 0:
                     break
@@ -478,6 +514,7 @@ def scrape_listings(
                 listings_data = _get_listings_data(page)
                 if listings_data is None:
                     break
+                pages_read += 1
 
                 records = _extract_records_from_listings_data(listings_data, remaining)
                 page_listings = _records_to_listings(records, seen_ids, city, insert_datetime)
@@ -489,7 +526,21 @@ def scrape_listings(
                     break
 
             city_count = len(listings) - city_start_count
-            print(f"Processed city '{city}': scraped {city_count} records")
+            if completeness is not None:
+                completeness.append(
+                    build_record(
+                        url=base_url,
+                        city=search_label,
+                        heading=heading_text,
+                        expected=expected_total,
+                        scraped=city_count,
+                        pages=pages_read,
+                        tolerance=completeness_tolerance,
+                        limited=limit is not None,
+                    )
+                )
+            else:
+                print(f"Processed city '{city}': scraped {city_count} records")
 
         browser.close()
 

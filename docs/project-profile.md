@@ -45,6 +45,10 @@ row-level data here.
 - 2026-12-13: C21 pagination cap (10 pages = 1,000 listings per search)
   removed; the 2026-12-12 batch is missing 605 Santa Cruz listings. Added a
   completeness check against the total shown on each C21 results page.
+- 2026-12-13: RE/MAX expanded from houses for sale (1,029 of ~5,750 site
+  listings) to the whole site by default (`--scope categories` for per-type
+  searches), with the same +/-5% completeness check as C21 using the
+  server-reported total (the visible count depends on the map/IP location).
 
 ## Open issues
 
