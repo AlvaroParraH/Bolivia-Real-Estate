@@ -59,6 +59,14 @@ count with `validate_completeness()` in `completeness.py`:
   recounts only listings inside the map area (e.g. 3,341 around Santa Cruz),
   regardless of the search URL.
 
+**What is validated:** the number of result **rows** the site returned
+(before de-duplication), because that is what the site's total counts. RE/MAX
+lists a property once per presenting agent, so a shared listing appears as 2-3
+rows with the same id (e.g. 5,762 rows = 5,642 unique listings on
+2026-12-13). The scrapers keep each listing once (by id) and report the
+duplicate rows removed separately. Pagination continues through pages that
+contain only already-seen rows and stops only at a page with no rows.
+
 The acceptance interval is:
 
     accepted = [total x (1 - tolerance), total x (1 + tolerance)]
@@ -80,7 +88,8 @@ an error, so the Airflow task fails. `--allow-incomplete` overrides this.
 
 Results are printed per search and in a run summary, and logged as
 `event=c21_completeness` / `event=remax_completeness` lines in `logs/processed_files.log` (`status`,
-`expected`, `scraped`, `min_accepted`, `max_accepted`, `pages`, `url`).
+`expected`, `rows_read`, `duplicates`, `scraped` = unique listings kept,
+`min_accepted`, `max_accepted`, `pages`, `url`).
 Tests: `tests/test_c21_completeness.py`.
 
 Until 2026-12-13 pagination was capped at 10 pages (1,000 listings per

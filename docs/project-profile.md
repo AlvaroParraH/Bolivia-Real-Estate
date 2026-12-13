@@ -49,6 +49,10 @@ row-level data here.
   listings) to the whole site by default (`--scope categories` for per-type
   searches), with the same +/-5% completeness check as C21 using the
   server-reported total (the visible count depends on the map/IP location).
+- 2026-12-13: RE/MAX's reported total counts rows per presenting agent
+  (~2% duplicate rows). Completeness now validates rows read against the
+  total and reports duplicates removed; pagination no longer stops on a page
+  made only of duplicates.
 
 ## Open issues
 

@@ -649,6 +649,7 @@ def scrape_listings(
         for base_url in base_urls:
             city = _infer_city_label(base_url)
             city_start_count = len(listings)
+            rows_read = 0  # result rows returned by the site, before de-duplication
             expected_total: int | None = None
             heading_text = ""
             pages_read = 0
@@ -671,9 +672,12 @@ def scrape_listings(
                     break
 
                 records = _extract_records(page, remaining)
-                page_listings = _records_to_listings(records, seen_ids, city, insert_datetime)
-                if not page_listings:
+                rows_read += len(records)
+                if not records:
                     break
+                # A page can consist only of rows already seen (duplicates); keep
+                # paginating, and stop only when the site returns no rows at all.
+                page_listings = _records_to_listings(records, seen_ids, city, insert_datetime)
 
                 # Phase 2 (entering each listing page for map detail extraction) disabled.
                 # if enrich_map_details:
@@ -703,6 +707,7 @@ def scrape_listings(
                         pages=pages_read,
                         tolerance=completeness_tolerance,
                         limited=limit is not None,
+                        rows_read=rows_read,
                     )
                 )
             else:

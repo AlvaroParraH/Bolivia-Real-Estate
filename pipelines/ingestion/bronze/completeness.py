@@ -64,16 +64,29 @@ def build_record(
     pages: int,
     tolerance: float,
     limited: bool,
+    rows_read: int | None = None,
 ) -> dict[str, object]:
-    """Validate one search and return the record stored in the completeness list."""
-    check = validate_completeness(expected, scraped, tolerance=tolerance, limited=limited)
+    """Validate one search and return the record stored in the completeness list.
+
+    ``rows_read`` is the number of result rows the site returned before
+    de-duplication. When given, it is what gets validated against ``expected``,
+    because the site's total counts rows (RE/MAX lists a property once per
+    presenting agent), while ``scraped`` counts unique listings kept.
+    """
+    validated = scraped if rows_read is None else rows_read
+    duplicates = None if rows_read is None else rows_read - scraped
+    check = validate_completeness(expected, validated, tolerance=tolerance, limited=limited)
     accepted = (
         "" if check["min_accepted"] is None else f", accepted {check['min_accepted']:g}-{check['max_accepted']:g}"
     )
-    print(
-        f"Processed '{city}': scraped {scraped} of {expected} reported by site{accepted} "
-        f"({pages} page(s)) [{check['status']}] - {heading}"
-    )
+    if rows_read is None:
+        counts = f"scraped {scraped} of {expected} reported by site{accepted}"
+    else:
+        counts = (
+            f"read {rows_read} rows of {expected} reported by site{accepted}; "
+            f"{duplicates} duplicate row(s) removed -> {scraped} unique listings"
+        )
+    print(f"Processed '{city}': {counts} ({pages} page(s)) [{check['status']}] - {heading}")
     if check["status"] in OUT_OF_RANGE_STATUSES:
         print(f"WARNING: completeness {check['status']} for {url}")
     return {
@@ -82,6 +95,9 @@ def build_record(
         "heading": heading,
         "expected": expected,
         "scraped": scraped,
+        "rows_read": rows_read,
+        "duplicates": duplicates,
+        "validated": validated,
         "pages": pages,
         "tolerance": tolerance,
         **check,
@@ -99,20 +115,23 @@ def report_completeness(
     if not completeness:
         return []
     expected = sum(item["expected"] or 0 for item in completeness)
+    validated = sum(item["validated"] for item in completeness)
     scraped = sum(item["scraped"] for item in completeness)
+    duplicates = sum(item["duplicates"] or 0 for item in completeness)
     failed = [item for item in completeness if item["status"] in OUT_OF_RANGE_STATUSES]
     tolerance = completeness[0]["tolerance"]
 
     print(
-        f"Completeness ({source}): scraped {scraped} of {expected} listings reported by the site "
-        f"(tolerance +/-{tolerance:.0%}); {len(completeness) - len(failed)}/{len(completeness)} searches accepted"
+        f"Completeness ({source}): {validated} of {expected} rows reported by the site "
+        f"(tolerance +/-{tolerance:.0%}); {len(completeness) - len(failed)}/{len(completeness)} searches accepted; "
+        f"{duplicates} duplicate row(s) removed -> {scraped} unique listings"
     )
     for item in failed:
         if item["status"] == "unknown":
             print(f"  UNKNOWN total (not found on page): {item['url']}")
         else:
             print(
-                f"  {str(item['status']).upper()} {item['heading'] or item['url']}: scraped {item['scraped']}, "
+                f"  {str(item['status']).upper()} {item['heading'] or item['url']}: counted {item['validated']}, "
                 f"accepted {item['min_accepted']:g}-{item['max_accepted']:g}"
             )
 
@@ -121,7 +140,8 @@ def report_completeness(
         for item in completeness:
             handle.write(
                 f"{run_timestamp}\tevent={source}_completeness\tstatus={item['status']}"
-                f"\tcity={item['city']}\texpected={item['expected']}\tscraped={item['scraped']}"
+                f"\tcity={item['city']}\texpected={item['expected']}\trows_read={item['rows_read']}"
+                f"\tduplicates={item['duplicates']}\tscraped={item['scraped']}"
                 f"\tmin_accepted={item['min_accepted']}\tmax_accepted={item['max_accepted']}"
                 f"\tpages={item['pages']}\turl={item['url']}\n"
             )

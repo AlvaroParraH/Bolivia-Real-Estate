@@ -473,6 +473,7 @@ def scrape_listings(
             city = inferred if inferred in CITY_SLUGS else "unknown"
             search_label = urlparse(base_url).path.strip("/").removeprefix("search").strip("/") or "all"
             city_start_count = len(listings)
+            rows_read = 0  # result rows returned by the site, before de-duplication
 
             if not _safe_goto(page, base_url):
                 print(f"Could not load base URL for city '{city}': {base_url}")
@@ -517,9 +518,12 @@ def scrape_listings(
                 pages_read += 1
 
                 records = _extract_records_from_listings_data(listings_data, remaining)
-                page_listings = _records_to_listings(records, seen_ids, city, insert_datetime)
-                if not page_listings:
+                rows_read += len(records)
+                if not records:
                     break
+                # A page can consist only of rows already seen (duplicates); keep
+                # paginating, and stop only when the site returns no rows at all.
+                page_listings = _records_to_listings(records, seen_ids, city, insert_datetime)
 
                 listings.extend(page_listings)
                 if limit is not None and len(listings) >= limit:
@@ -537,6 +541,7 @@ def scrape_listings(
                         pages=pages_read,
                         tolerance=completeness_tolerance,
                         limited=limit is not None,
+                        rows_read=rows_read,
                     )
                 )
             else:
