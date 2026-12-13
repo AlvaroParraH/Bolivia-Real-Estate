@@ -1,0 +1,17 @@
+# Local tests
+
+Keep Python unit tests here and keep dbt model tests under
+`pipelines/dbt/tests/`. Use mocks or fixtures for external systems; tests should
+not require Snowflake credentials or make account calls unless a separately
+approved integration-test workflow explicitly provides them.
+
+## Current tests
+
+- `test_c21_completeness.py`: C21 completeness validator (±tolerance interval)
+  and results-heading parsing.
+
+Run from the project root:
+
+```bash
+uv run python -m unittest discover -s tests -v
+```

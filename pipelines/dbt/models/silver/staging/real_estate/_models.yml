@@ -1,0 +1,164 @@
+version: 2
+
+# Staging models over the scraper CSV files in the external stage
+# (see macros/scraper_stage.sql). Columns are read by position from the CSVs
+# (see pipelines/ingestion/bronze/README.md). One row per listing per scraped
+# file: the same listing appears again in every later scrape batch.
+
+models:
+  - name: stg_c21__listings
+    description: >
+      Century 21 Bolivia (c21.com.bo) listings scraped with Playwright from 40
+      search pages (8 departments x houses, condominium houses, apartments,
+      land x sale/rent) and uploaded to Azure Blob under c21/<batch>/.
+    columns:
+      - name: insert_datetime
+        description: "UTC timestamp when the scraper captured the row."
+      - name: city
+        description: "Department slug the search page targeted, e.g. la-paz, santa-cruz."
+      - name: property_id
+        description: "C21 listing identifier."
+      - name: property_type
+        description: "Type and operation as shown by C21, e.g. 'Departamento en venta', 'Casa en renta'."
+      - name: title
+        description: "Listing title."
+      - name: location
+        description: "Free-text location/neighbourhood."
+      - name: land_m2
+        description: "Land area in square metres."
+      - name: construction_m2
+        description: "Built area in square metres."
+      - name: bedrooms
+        description: "Number of bedrooms."
+      - name: bathrooms
+        description: "Number of bathrooms."
+      - name: parking_spaces
+        description: "Number of parking spaces."
+      - name: price_text
+        description: "Price as displayed, e.g. '477.011 USD' or 'consultar' (on request)."
+      - name: price_amount
+        description: "Parsed price; NULL when on request. Currency only in price_text (USD so far)."
+      - name: url
+        description: "Listing detail page URL."
+      - name: thumbnail_url
+        description: "Listing image URL."
+      - name: map_google_url
+        description: "Google Maps link. Always NULL while map enrichment is disabled in the scraper."
+      - name: map_latitude
+        description: "Latitude. Always NULL while map enrichment is disabled."
+      - name: map_longitude
+        description: "Longitude. Always NULL while map enrichment is disabled."
+      - name: source_file
+        description: "Stage file the row was read from (METADATA$FILENAME)."
+      - name: batch_timestamp
+        description: "Scrape batch id (YYYYMMDD_HHMMSS) parsed from the file name."
+      - name: loaded_at
+        description: "Timestamp when this dbt model was built."
+
+  - name: stg_remax__listings
+    description: >
+      RE/MAX Bolivia (remax.bo) listings from the nationwide houses-for-sale
+      search, scraped with Playwright and uploaded to Azure Blob under
+      remax/<batch>/ (one file per city).
+    columns:
+      - name: insert_datetime
+        description: "UTC timestamp when the scraper captured the row."
+      - name: city
+        description: "City slug derived from the listing, e.g. santa-cruz-de-la-sierra, el-alto."
+      - name: property_id
+        description: "RE/MAX listing identifier."
+      - name: property_type
+        description: "Property type, e.g. 'Casa'."
+      - name: transaction_type
+        description: "Operation, e.g. 'Venta'."
+      - name: title
+        description: "Listing title."
+      - name: location
+        description: "Free-text location/neighbourhood."
+      - name: land_m2
+        description: "Land area in square metres."
+      - name: construction_m2
+        description: "Built area in square metres."
+      - name: bedrooms
+        description: "Number of bedrooms."
+      - name: bathrooms
+        description: "Number of bathrooms."
+      - name: price_text
+        description: "Price as displayed, e.g. 'USD 345000.00'."
+      - name: price_amount
+        description: "Parsed price. Currency only in price_text (USD so far)."
+      - name: url
+        description: "Listing detail page URL."
+      - name: thumbnail_url
+        description: "Listing image URL."
+      - name: agency_name
+        description: "RE/MAX office that publishes the listing."
+      - name: source_file
+        description: "Stage file the row was read from (METADATA$FILENAME)."
+      - name: batch_timestamp
+        description: "Scrape batch id (YYYYMMDD_HHMMSS) parsed from the file name."
+      - name: loaded_at
+        description: "Timestamp when this dbt model was built."
+
+  - name: stg_firmacasas__listings
+    description: >
+      Firmacasas (firmacasas.com) listings from the public API: all property
+      categories and transaction types, all cities. Uploaded to Azure Blob
+      under firmacasas/<batch>/. Contains agent contact details (personal data).
+    columns:
+      - name: insert_datetime
+        description: "UTC timestamp when the scraper captured the row."
+      - name: city
+        description: "City slug, e.g. la-paz, el-alto, santa-cruz-de-la-sierra."
+      - name: property_id
+        description: "Firmacasas property identifier (string)."
+      - name: listing_id
+        description: "Numeric Firmacasas listing id."
+      - name: property_category
+        description: "Category, e.g. Casa, Departamento, Terreno, Edificio."
+      - name: transaction_type
+        description: "Venta, Alquiler or Anticretico."
+      - name: title
+        description: "Listing title."
+      - name: location
+        description: "Free-text location/neighbourhood."
+      - name: address
+        description: "Street address when provided."
+      - name: land_m2
+        description: "Land area in square metres."
+      - name: construction_m2
+        description: "Built area in square metres."
+      - name: bedrooms
+        description: "Number of bedrooms."
+      - name: bathrooms
+        description: "Number of bathrooms."
+      - name: parking_spaces
+        description: "Number of parking spaces."
+      - name: price_text
+        description: "Price as displayed."
+      - name: price_amount
+        description: "Parsed numeric price; see currency."
+      - name: currency
+        description: "Price currency: USD or Bs. (Bolivianos)."
+      - name: url
+        description: "Listing detail page URL."
+      - name: thumbnail_url
+        description: "Listing image URL."
+      - name: agent_name
+        description: "Listing agent's name. PERSONAL DATA."
+        config:
+          meta:
+            contains_pii: true
+            pii_type: person_name
+      - name: agent_phone
+        description: "Listing agent's phone number. PERSONAL DATA."
+        config:
+          meta:
+            contains_pii: true
+            pii_type: phone_number
+      - name: source_file
+        description: "Stage file the row was read from (METADATA$FILENAME)."
+      - name: batch_timestamp
+        description: "Scrape batch id (YYYYMMDD_HHMMSS) parsed from the file name."
+      - name: loaded_at
+        description: "Timestamp when this dbt model was built."

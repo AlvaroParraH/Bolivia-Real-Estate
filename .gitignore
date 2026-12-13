@@ -1,0 +1,33 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# dbt generated output and local configuration
+pipelines/dbt/target/
+pipelines/dbt/logs/
+pipelines/dbt/dbt_packages/
+pipelines/dbt/.user.yml
+# profiles.yml is committed: it only contains env_var() references, no secrets.
+
+# Airflow local state
+airflow.cfg
+.airflow/
+pipelines/orchestration/airflow/logs/
+pipelines/orchestration/airflow/config/
+pipelines/orchestration/airflow/plugins/
+
+# Scraper output (raw data lives in Azure Blob / Snowflake, not in git)
+data/
+logs/
+
+# Local secrets and private keys
+.env
+.env.*
+!.env.example
+*.pem
+*.p8
+
+# OS/editor
+.DS_Store

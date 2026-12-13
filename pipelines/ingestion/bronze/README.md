@@ -1,0 +1,143 @@
+# Bronze ingestion: listing scrapers
+
+Ported from `Bolivia-Real-Estate-ETL`. Each source has a scraper module (how to
+collect) and a runner script (CLI, output files, optional Azure upload).
+
+| Source | Module | Runner | Method | What it collects by default |
+|---|---|---|---|---|
+| Century 21 (c21.com.bo) | `c21_scraper.py` | `run_c21.py` | Playwright (headless Chromium) | 40 search pages: 8 departments x {house, house in condominium, apartment, land} x {sale, rent} |
+| RE/MAX (remax.bo) | `remax_scraper.py` | `run_remax.py` | Playwright (headless Chromium) | One nationwide search: houses for sale (`/search/venta/casa/`) |
+| Firmacasas (firmacasas.com) | `firmacasas_scraper.py` | `run_firmacasas.py` | Public JSON API | All 10 property categories, all transaction types (sale, rent, anticretico), all cities |
+
+`azure_blob_uploader.py` uploads the generated files when `--upload-azure` is
+passed.
+
+## Run
+
+From the project root, after `uv sync` and `uv run playwright install chromium`:
+
+```bash
+uv run --env-file .env pipelines/ingestion/bronze/run_c21.py --format csv
+uv run --env-file .env pipelines/ingestion/bronze/run_remax.py --format csv --upload-azure
+uv run --env-file .env pipelines/ingestion/bronze/run_firmacasas.py --city-id 1 --format csv
+```
+
+Typical full-run duration (2026-12-12): C21 ~8 min, RE/MAX ~7 min,
+Firmacasas ~1.5 min.
+
+### Options (all runners)
+
+| Option | Meaning |
+|---|---|
+| `--format {json,csv}` | Output format. **Default is `json`**; pass `--format csv` for the files dbt reads. |
+| `--limit N` | Stop after N listings in total (useful for quick tests). |
+| `--output PATH` | Output directory, or `dir/name.ext` to change the directory and file base name. Default: `<project root>/data`. |
+| `--upload-azure` | Upload the files written in this run to Azure Blob Storage. |
+| `--azure-container NAME` | Container (default: `AZURE_STORAGE_CONTAINER`). |
+| `--azure-prefix PATH` | Blob prefix (default: `<source>/<batch>`). |
+| `--url URL` | C21 / RE/MAX only: scrape this search URL instead of the defaults. |
+| `--completeness-tolerance F` | C21 only: accepted deviation from the site total (default `0.05` = ±5%). |
+| `--allow-incomplete` | C21 only: upload and exit 0 even when the completeness check fails. |
+| `--skip-map-details` | C21 only. Currently has no effect: the detail-page map enrichment is commented out in `c21_scraper.py`. |
+| `--city-id ID` | Firmacasas only: restrict to a Firmacasas city id; repeatable. |
+
+## C21 completeness check
+
+Every C21 results page shows the total in its heading, e.g.
+`1.137 Departamentos y Penthouses en Venta Santa Cruz`. The scraper reads that
+number on page 1, follows pagination (100 listings per page) to the last page,
+and validates the scraped count with `validate_completeness()` in
+`c21_scraper.py` against an acceptance interval:
+
+    accepted = [total x (1 - tolerance), total x (1 + tolerance)]
+
+The default tolerance is 5% (`--completeness-tolerance 0.05`): a total of 100
+accepts 95-105 listings; small totals effectively require an exact match.
+
+| Status | Meaning |
+|---|---|
+| `ok` | Inside the interval |
+| `below_range` | Fewer listings than accepted (data missing, e.g. pagination stopped early) |
+| `above_range` | More listings than accepted (duplicates or a changed search) |
+| `limited` | Below range because `--limit` stopped the run on purpose (not a failure) |
+| `unknown` | Total not found in the heading (likely a site change) |
+
+If any search is `below_range`, `above_range` or `unknown`, `run_c21.py`
+still writes the local files, but does **not** upload to Azure and exits with
+an error, so the Airflow task fails. `--allow-incomplete` overrides this.
+
+Results are printed per search and in a run summary, and logged as
+`event=c21_completeness` lines in `logs/processed_files.log` (`status`,
+`expected`, `scraped`, `min_accepted`, `max_accepted`, `pages`, `url`).
+Tests: `tests/test_c21_completeness.py`.
+
+Until 2026-12-13 pagination was capped at 10 pages (1,000 listings per
+search), which dropped 605 Santa Cruz listings in the 2026-12-12 batch.
+
+## Output
+
+- Files: `<project root>/data/<YYYYMMDD_HHMMSS>/<source>_house_listings_<city>_<YYYYMMDD_HHMMSS>.<csv|json>`,
+  one file per city. CSV is UTF-8 with BOM and a header row. `data/` is
+  git-ignored.
+  The `house_listings` file name is historical: C21 and Firmacasas files also
+  contain apartments, land, commercial properties and rentals.
+- Run log: `<project root>/logs/processed_files.log` (one line per file, plus
+  RE/MAX pagination and Azure upload events).
+- Azure Blob: `<container>/<source>/<batch>/<file>`. The dbt staging models
+  read `c21/`, `remax/` and `firmacasas/` from this layout.
+- `PROJECT_ROOT` env var overrides the root used for `data/` and `logs/` (the
+  Airflow DAG sets it to the container mount).
+
+### Environment variables
+
+| Variable | Used for |
+|---|---|
+| `AZURE_STORAGE_CONNECTION_STRING` | Upload auth (preferred; also creates the container if missing) |
+| `AZURE_STORAGE_CONTAINER_SAS_URL` | Alternative auth: container SAS URL |
+| `AZURE_STORAGE_ACCOUNT_URL` + `AZURE_STORAGE_SAS_TOKEN` | Alternative auth: account URL + SAS |
+| `AZURE_STORAGE_CONTAINER` | Default container name |
+| `PROJECT_ROOT` | Optional output root override |
+
+## CSV columns
+
+Column order matters: the dbt staging models read the files by position.
+
+| Column | C21 | RE/MAX | Firmacasas | Notes |
+|---|:-:|:-:|:-:|---|
+| `insert_datetime` | 1 | 1 | 1 | UTC ISO timestamp of capture |
+| `city` | 2 | 2 | 2 | Slug, e.g. `la-paz`, `santa-cruz`, `santa-cruz-de-la-sierra` (naming differs per source) |
+| `property_id` | 3 | 3 | 3 | Source listing id |
+| `listing_id` | | | 4 | Numeric Firmacasas id |
+| `property_type` | 4 | 4 | | C21: e.g. `Departamento en venta`; RE/MAX: `Casa` |
+| `property_category` | | | 5 | e.g. `Casa`, `Departamento`, `Terreno` |
+| `transaction_type` | | 5 | 6 | `Venta`, `Alquiler`, `Anticretico` (C21 encodes it in `property_type`) |
+| `title` | 5 | 6 | 7 | |
+| `location` | 6 | 7 | 8 | Free text |
+| `address` | | | 9 | |
+| `land_m2` | 7 | 8 | 10 | Square metres |
+| `construction_m2` | 8 | 9 | 11 | Square metres |
+| `bedrooms` | 9 | 10 | 12 | |
+| `bathrooms` | 10 | 11 | 13 | |
+| `parking_spaces` | 11 | | 14 | |
+| `price_text` | 12 | 12 | 15 | As displayed, e.g. `477.011 USD`, `USD 345000.00`, `consultar` |
+| `price_amount` | 13 | 13 | 16 | Parsed number; empty when the price is "consultar" (on request) |
+| `currency` | | | 17 | `USD` or `Bs.`; for C21/RE/MAX the currency is only in `price_text` (all USD so far) |
+| `url` | 14 | 14 | 18 | Listing page |
+| `thumbnail_url` | 15 | 15 | 19 | |
+| `agency_name` | | 16 | | |
+| `agent_name` | | | 20 | **Personal data** |
+| `agent_phone` | | | 21 | **Personal data** |
+
+C21 files do not contain the `map_google_url`, `map_latitude` and
+`map_longitude` columns while map enrichment is disabled; the dbt model reads
+those positions as NULL.
+
+## Data notes
+
+- Firmacasas rows include `agent_name` and `agent_phone` (personal data). Keep
+  raw files out of git and restrict access in Snowflake.
+- Every run is a full snapshot: the same listing appears again in each batch.
+  Deduplicate downstream on `(source, property_id)` and `batch_timestamp`.
+- Prices are mixed currency (USD and Bolivianos) across sources.
+- Scraping depends on the sites' current HTML/API; a site redesign shows up as
+  "No listings found" lines or a sharp drop in row counts.
