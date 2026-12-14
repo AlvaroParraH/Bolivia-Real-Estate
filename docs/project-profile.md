@@ -13,7 +13,7 @@ row-level data here.
 - **Primary consumers:** Personal analysis
 - **Initial environment:** dev
 - **Data sensitivity:** personal_data (Firmacasas `agent_name`, `agent_phone`; all other fields are public listing data)
-- **Primary source type:** multiple source types: web scraping (C21, RE/MAX via Playwright) and a public API (Firmacasas)
+- **Primary source type:** multiple source types: web scraping (C21, RE/MAX via Playwright; ALFA via plain HTTP) and a public API (Firmacasas)
 
 ## Confirm before connecting or deploying
 
@@ -53,6 +53,10 @@ row-level data here.
   (~2% duplicate rows). Completeness now validates rows read against the
   total and reports duplicates removed; pagination no longer stops on a page
   made only of duplicates.
+- 2026-12-14: added ALFA Inmobiliaria (alfa.bo): one search per site property
+  type (7 searches, ~5,100 listings), same +/-5% completeness check against
+  "N propiedades encontradas", staging model `stg_alfa__listings`. Reads only
+  public result pages, checks robots.txt and waits 1-2 s between requests.
 
 ## Open issues
 
@@ -64,5 +68,10 @@ row-level data here.
 - C21 map columns are empty (detail-page enrichment disabled in the scraper).
 - C21 searches cover 5 type/operation combinations in 8 departments; Pando,
   commercial property types and land for rent are not scraped.
-- No dbt tests, Python tests, intermediate or Gold models; no schedule on
+- ALFA cards show one area without saying land or built; prices mix BOB and
+  USD (see `currency`).
+- Older staging models cast areas and prices with `try_to_number` without a
+  scale, which rounds to whole numbers (e.g. 203.37 -> 203); `stg_alfa__listings` uses
+  scale 2.
+- No dbt tests, intermediate or Gold models; no schedule on
   the Airflow DAG (manual trigger only).

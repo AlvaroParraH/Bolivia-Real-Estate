@@ -12,6 +12,7 @@ dbt-snowflake adapter (installed by `uv sync`), package `dbt_utils` 1.3.3.
 | `stg_c21__listings` | `<stage>/c21/` |
 | `stg_remax__listings` | `<stage>/remax/` |
 | `stg_firmacasas__listings` | `<stage>/firmacasas/` (contains agent PII) |
+| `stg_alfa__listings` | `<stage>/alfa/` |
 
 Each model reads every CSV under its folder directly from the external stage,
 casting columns by position. Column meanings are in
