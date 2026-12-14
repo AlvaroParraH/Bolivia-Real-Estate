@@ -75,6 +75,9 @@ row-level data here.
   `el`, `santa`, ...). The slug is now only a fallback for known city names.
   The RE/MAX batch uploaded on 2026-12-14 (`remax/20261214_163917/`) predates
   this fix.
+- 2026-12-14: restored the original Silver/Gold layer folders
+  (`pipelines/dbt/models/silver/staging`, `.../silver/intermediate`,
+  `.../gold/marts`) as empty placeholders; dbt itself stays removed.
 
 ## Open issues
 

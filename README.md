@@ -16,6 +16,7 @@ Collect and analyze Bolivian real estate listings and prices
 | Path | Contents |
 |---|---|
 | `pipelines/ingestion/bronze/` | Scrapers and runners ([README](pipelines/ingestion/bronze/README.md)) |
+| `pipelines/dbt/models/silver/{staging,intermediate}/`, `pipelines/dbt/models/gold/marts/` | Silver and Gold layer folders from the original scaffold; empty for now (no transformation tool chosen) |
 | `pipelines/orchestration/airflow/` | Local Airflow (Docker) and the pipeline DAG ([README](pipelines/orchestration/airflow/README.md)) |
 | `infra/snowflake/governance/` | Roles, grants, ownership SQL (empty so far) |
 | `infra/snowflake/migrations/` | Snowflake objects by layer and type ([README](infra/snowflake/migrations/README.md)) |
