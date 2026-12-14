@@ -12,11 +12,11 @@ from alfa_scraper import (
     DEFAULT_TYPE_IDS,
     PROPERTY_TYPES,
     export_json,
-    listings_to_dataframe,
     scrape_listings,
 )
 from azure_blob_uploader import upload_files_to_azure_blob
 from completeness import report_completeness
+from parquet_export import write_parquet
 
 
 # Project root is three levels above pipelines/ingestion/bronze/; PROJECT_ROOT env var overrides it
@@ -67,7 +67,9 @@ def build_parser() -> argparse.ArgumentParser:
         help="Do not fail (and still upload) when a search is outside the accepted range",
     )
     parser.add_argument("--output", help="Output folder, or a file name whose stem is used as the base name")
-    parser.add_argument("--format", choices=("json", "csv"), default="json", help="Output file format")
+    parser.add_argument(
+        "--format", choices=("parquet", "json"), default="parquet", help="Output file format (default: parquet)"
+    )
     parser.add_argument("--upload-azure", action="store_true", help="Upload generated files to Azure Blob Storage")
     parser.add_argument(
         "--azure-container",
@@ -107,9 +109,8 @@ def main() -> None:
     total_rows_written = 0
     for city, grouped in sorted(city_buckets.items()):
         output_path = run_output_dir / f"{base_name}_{city}_{timestamp}.{args.format}"
-        if args.format == "csv":
-            # UTF-8 BOM so spreadsheet tools reliably detect Unicode accents.
-            listings_to_dataframe(grouped).to_csv(output_path, index=False, encoding="utf-8-sig")
+        if args.format == "parquet":
+            write_parquet(grouped, output_path)
         else:
             export_json(grouped, output_path)
         _log_line(DEFAULT_LOG_FILE, f"{timestamp}\tcity={city}\trows={len(grouped)}\tfile={output_path}")

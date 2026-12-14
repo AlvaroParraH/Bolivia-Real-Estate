@@ -14,9 +14,9 @@ from remax_scraper import (
     ALL_LISTINGS_URL,
     CATEGORY_URLS,
     export_json,
-    listings_to_dataframe,
     scrape_listings,
 )
+from parquet_export import write_parquet
 
 
 # Project root is three levels above pipelines/ingestion/bronze/; PROJECT_ROOT env var overrides it
@@ -115,9 +115,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--output", help="Write results to a file instead of stdout")
     parser.add_argument(
         "--format",
-        choices=("json", "csv"),
-        default="json",
-        help="Output format when --output is provided",
+        choices=("parquet", "json"),
+        default="parquet",
+        help="Output file format (default: parquet)",
     )
     parser.add_argument(
         "--upload-azure",
@@ -190,12 +190,11 @@ def main() -> None:
             remaining_limit -= len(city_listings)
 
     for city_name, grouped_listings in sorted(city_buckets.items()):
-        city_frame = listings_to_dataframe(grouped_listings)
         city_slug = _slugify_city(city_name)
         output_path = run_output_dir / f"{base_name}_{city_slug}_{timestamp}.{args.format}"
 
-        if args.format == "csv":
-            city_frame.to_csv(output_path, index=False, encoding="utf-8-sig")
+        if args.format == "parquet":
+            write_parquet(grouped_listings, output_path)
         else:
             export_json(grouped_listings, str(output_path))
 
@@ -203,13 +202,13 @@ def main() -> None:
             DEFAULT_LOG_FILE,
             run_timestamp=timestamp,
             city=city_name,
-            row_count=len(city_frame),
+            row_count=len(grouped_listings),
             output_path=output_path,
         )
 
-        print(f"Wrote city file: {output_path} ({len(city_frame)} rows)")
+        print(f"Wrote city file: {output_path} ({len(grouped_listings)} rows)")
         written_files.append(output_path)
-        total_rows_written += len(city_frame)
+        total_rows_written += len(grouped_listings)
 
     completeness_failures = report_completeness(
         DEFAULT_LOG_FILE, source="remax", run_timestamp=timestamp, completeness=completeness

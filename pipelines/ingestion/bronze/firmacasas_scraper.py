@@ -11,7 +11,6 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urlparse
 from urllib.request import Request, urlopen
 
-import pandas as pd
 
 from completeness import DEFAULT_COMPLETENESS_TOLERANCE, build_record
 
@@ -331,10 +330,6 @@ def scrape_listings(
             )
         )
     return listings
-
-
-def listings_to_dataframe(listings: list[Listing]) -> pd.DataFrame:
-    return pd.DataFrame(asdict(listing) for listing in listings)
 
 
 def export_json(listings: list[Listing], output_path: str | Path) -> None:

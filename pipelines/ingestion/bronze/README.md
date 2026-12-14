@@ -19,10 +19,10 @@ scrapers.
 From the project root, after `uv sync` and `uv run playwright install chromium`:
 
 ```bash
-uv run --env-file .env pipelines/ingestion/bronze/run_c21.py --format csv
-uv run --env-file .env pipelines/ingestion/bronze/run_remax.py --format csv --upload-azure
-uv run --env-file .env pipelines/ingestion/bronze/run_firmacasas.py --city-id 1 --format csv
-uv run --env-file .env pipelines/ingestion/bronze/run_alfa.py --format csv
+uv run --env-file .env pipelines/ingestion/bronze/run_c21.py
+uv run --env-file .env pipelines/ingestion/bronze/run_remax.py --upload-azure
+uv run --env-file .env pipelines/ingestion/bronze/run_firmacasas.py --city-id 1
+uv run --env-file .env pipelines/ingestion/bronze/run_alfa.py
 ```
 
 Typical full-run duration: C21 ~8 min, Firmacasas ~1.5 min, ALFA ~15 min
@@ -34,7 +34,7 @@ the whole-site run is faster per page).
 
 | Option | Meaning |
 |---|---|
-| `--format {json,csv}` | Output format. **Default is `json`**; pass `--format csv` for CSV (the Airflow DAG uses CSV). |
+| `--format {parquet,json}` | Output format. **Default is `parquet`**; `json` is for inspecting a run by eye. CSV output was removed on 2026-12-14. |
 | `--limit N` | Stop after N listings in total (useful for quick tests). |
 | `--output PATH` | Output directory, or `dir/name.ext` to change the directory and file base name. Default: `<project root>/data`. |
 | `--upload-azure` | Upload the files written in this run to Azure Blob Storage. |
@@ -110,9 +110,9 @@ search), which dropped 605 Santa Cruz listings in the 2026-12-12 batch.
 
 ## Output
 
-- Files: `<project root>/data/<YYYYMMDD_HHMMSS>/<source>_house_listings_<city>_<YYYYMMDD_HHMMSS>.<csv|json>`,
-  one file per city. CSV is UTF-8 with BOM and a header row. `data/` is
-  git-ignored.
+- Files: `<project root>/data/<YYYYMMDD_HHMMSS>/<source>_house_listings_<city>_<YYYYMMDD_HHMMSS>.<parquet|json>`,
+  one file per city. Parquet files are Snappy-compressed and typed (see
+  [Parquet types](#parquet-types)). `data/` is git-ignored.
   The `house_listings` file name is historical: C21 and Firmacasas files also
   contain apartments, land, commercial properties and rentals.
 - Run log: `<project root>/logs/processed_files.log` (one line per file, plus
@@ -132,10 +132,25 @@ search), which dropped 605 Santa Cruz listings in the 2026-12-12 batch.
 | `AZURE_STORAGE_CONTAINER` | Default container name |
 | `PROJECT_ROOT` | Optional output root override |
 
-## CSV columns
+## Parquet types
 
-Column order is stable per source; keep it that way so downstream loaders
-can read the files by position.
+`parquet_export.py` builds each source's schema from its `Listing` dataclass,
+so every file of a source has the same columns, order and types, even for a
+city where a column is entirely empty:
+
+| Python field type | Parquet type |
+|---|---|
+| `insert_datetime` | `timestamp[us, tz=UTC]` |
+| `int` / `int \| None` | `int64` (nullable) |
+| `float` / `float \| None` | `float64` (nullable) |
+| `str` / `str \| None` | `string` (nullable) |
+
+A value that does not fit its column type fails the write instead of
+producing a mistyped file.
+
+## Columns
+
+Column order is stable per source; keep it that way.
 
 | Column | C21 | RE/MAX | Firmacasas | Notes |
 |---|:-:|:-:|:-:|---|

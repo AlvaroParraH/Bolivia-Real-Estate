@@ -12,7 +12,7 @@ USER airflow
 RUN pip install --no-cache-dir \
     playwright \
     azure-storage-blob \
-    pandas
+    pyarrow
 
 USER root
 

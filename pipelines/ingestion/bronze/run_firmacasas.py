@@ -3,16 +3,17 @@ from __future__ import annotations
 import argparse
 import os
 import re
+from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 from time import perf_counter
 
 from azure_blob_uploader import upload_files_to_azure_blob
 from completeness import report_completeness
+from parquet_export import write_parquet
 from firmacasas_scraper import (
     DEFAULT_COMPLETENESS_TOLERANCE,
     export_json,
-    listings_to_dataframe,
     scrape_listings,
 )
 
@@ -88,9 +89,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--output", help="Write results to a file instead of stdout")
     parser.add_argument(
         "--format",
-        choices=("json", "csv"),
-        default="json",
-        help="Output format when --output is provided",
+        choices=("parquet", "json"),
+        default="parquet",
+        help="Output file format (default: parquet)",
     )
     parser.add_argument(
         "--upload-azure",
@@ -139,32 +140,33 @@ def main() -> None:
             raise SystemExit("Firmacasas completeness check failed: no listings scraped.")
         return
 
-    frame = listings_to_dataframe(listings)
+    city_buckets: dict[str, list] = defaultdict(list)
+    for listing in listings:
+        city_buckets[listing.city or "unknown"].append(listing)
+
     written_files: list[Path] = []
     total_rows_written = 0
 
-    for city, city_frame in frame.groupby("city", dropna=False):
-        city_name = str(city) if city else "unknown"
+    for city_name, city_listings in sorted(city_buckets.items()):
         city_slug = _slugify_city(city_name)
         output_path = run_output_dir / f"{base_name}_{city_slug}_{timestamp}.{args.format}"
 
-        if args.format == "csv":
-            city_frame.to_csv(output_path, index=False, encoding="utf-8-sig")
+        if args.format == "parquet":
+            write_parquet(city_listings, output_path)
         else:
-            city_listings = [listing for listing in listings if listing.city == city_name]
             export_json(city_listings, output_path)
 
         _log_processed_file(
             DEFAULT_LOG_FILE,
             run_timestamp=timestamp,
             city=city_name,
-            row_count=len(city_frame),
+            row_count=len(city_listings),
             output_path=output_path,
         )
 
-        print(f"Wrote city file: {output_path} ({len(city_frame)} rows)")
+        print(f"Wrote city file: {output_path} ({len(city_listings)} rows)")
         written_files.append(output_path)
-        total_rows_written += len(city_frame)
+        total_rows_written += len(city_listings)
 
     completeness_failures = report_completeness(
         DEFAULT_LOG_FILE, source="firmacasas", run_timestamp=timestamp, completeness=completeness

@@ -2,7 +2,7 @@
 
 Local Airflow 3.1.7 (CeleryExecutor, Postgres, Redis) ported from
 `Bolivia-Real-Estate-ETL/Airflow`. The custom image (`Dockerfile`) adds
-Playwright + Chromium, pandas and azure-storage-blob.
+Playwright + Chromium, azure-storage-blob and pyarrow.
 
 ## DAG `bolivia_real_estate_pipeline`
 
@@ -21,7 +21,7 @@ Scrapers upload to Azure Blob when Azure credentials are present.
   `AIRFLOW_FERNET_KEY` / `AIRFLOW_UID`) and into the containers (`env_file`).
 - Set `AIRFLOW_UID` in `.env` (Compose warns when it is missing; `50000`
   works on macOS).
-- Scraper CSVs are written to the repository's `data/` folder through the
+- Scraper Parquet files are written to the repository's `data/` folder through the
   mount, so they appear on the host as with local runs.
 - Each task retries once after 5 minutes; the DAG has no schedule (manual
   trigger only).
