@@ -13,6 +13,8 @@ from urllib.request import Request, urlopen
 
 import pandas as pd
 
+from completeness import DEFAULT_COMPLETENESS_TOLERANCE, build_record
+
 
 DEFAULT_LISTINGS_URL = "https://firmacasas.com/propiedades"
 DEFAULT_FILTER_API_URL = "https://firmacasas.com/api/properties/property/filter-properties/"
@@ -38,6 +40,7 @@ PROPERTY_CATEGORY_LABELS = {
     8: "Edificio",
     9: "Quinta",
     10: "Terreno",
+    11: "Depósito",
 }
 
 PROPERTY_TYPE_LABELS = {
@@ -51,7 +54,9 @@ CURRENCY_LABELS = {
     1: "Bs.",
 }
 
-DEFAULT_CATEGORY_IDS = tuple(sorted(PROPERTY_CATEGORY_LABELS.keys()))
+# Empty means no filter: the API then returns every category and transaction
+# type, including categories added to the site later (labelled 'Unknown (<id>)').
+DEFAULT_CATEGORY_IDS: tuple[int, ...] = ()
 DEFAULT_TYPE_IDS: tuple[int, ...] = ()
 
 NUMBER_RE = re.compile(r"[\d.,]+")
@@ -199,6 +204,12 @@ def _extract_city_name(record: dict) -> str:
     return city_name or "Unknown"
 
 
+def _label(labels: dict[int, str], value: int | None) -> str:
+    if value in labels:
+        return labels[value]
+    return "Unknown" if value is None else f"Unknown ({value})"
+
+
 def _build_listing_url(listing_id: int) -> str:
     return f"https://firmacasas.com/propiedad/{listing_id}"
 
@@ -218,8 +229,8 @@ def _record_to_listing(record: dict, insert_datetime: str) -> Listing:
         city=city_name,
         property_id=_clean_text(record.get("code")) or str(listing_id),
         listing_id=listing_id,
-        property_category=PROPERTY_CATEGORY_LABELS.get(property_category_id, "Unknown"),
-        transaction_type=PROPERTY_TYPE_LABELS.get(property_type_id, "Unknown"),
+        property_category=_label(PROPERTY_CATEGORY_LABELS, property_category_id),
+        transaction_type=_label(PROPERTY_TYPE_LABELS, property_type_id),
         title=_clean_text(record.get("property_title")),
         location=location,
         address=_clean_text(record.get("address")),
@@ -247,12 +258,19 @@ def scrape_listings(
     bathrooms: int | None = None,
     parking_spaces: int | None = None,
     limit: int | None = None,
+    completeness: list[dict] | None = None,
+    completeness_tolerance: float = DEFAULT_COMPLETENESS_TOLERANCE,
 ) -> list[Listing]:
+    """Page through the filter API until it reports no next page.
+
+    One record is appended to ``completeness``: rows read vs. the API's
+    ``count`` for the same filter, before de-duplication by listing id.
+    """
     insert_datetime = datetime.now(timezone.utc).isoformat()
     payload = _build_filter_payload(
         city_ids=city_ids,
-        property_category_ids=property_category_ids or list(DEFAULT_CATEGORY_IDS),
-        property_type_ids=property_type_ids or list(DEFAULT_TYPE_IDS),
+        property_category_ids=property_category_ids or list(DEFAULT_CATEGORY_IDS) or None,
+        property_type_ids=property_type_ids or list(DEFAULT_TYPE_IDS) or None,
         bedrooms=bedrooms,
         bathrooms=bathrooms,
         parking_spaces=parking_spaces,
@@ -260,6 +278,10 @@ def scrape_listings(
 
     page_number = 1
     listings: list[Listing] = []
+    seen_ids: set[int] = set()
+    expected: int | None = None
+    rows_read = 0
+    limited = False
 
     while True:
         query = urlencode({"page": page_number})
@@ -268,21 +290,46 @@ def scrape_listings(
         if not isinstance(response, dict):
             raise RuntimeError("Unexpected listings payload from Firmacasas API")
 
+        if page_number == 1:
+            expected = _parse_int(response.get("count"))
+            print(f"Firmacasas API reports {expected} listings for this filter")
+
         records = response.get("results") or []
         if not records:
             break
 
+        rows_read += len(records)
         for record in records:
-            listings.append(_record_to_listing(record, insert_datetime))
+            listing = _record_to_listing(record, insert_datetime)
+            if listing.listing_id in seen_ids:
+                continue
+            seen_ids.add(listing.listing_id)
+            listings.append(listing)
             if limit is not None and len(listings) >= limit:
-                return listings[:limit]
+                limited = True
+                break
 
-        if not response.get("next"):
+        if limited or not response.get("next"):
             break
 
         page_number += 1
         _random_delay()
 
+    if completeness is not None:
+        label = "all" if not city_ids else "city_ids=" + ",".join(map(str, city_ids))
+        completeness.append(
+            build_record(
+                url=DEFAULT_FILTER_API_URL,
+                city=label,
+                heading=f"API count {expected} ({label})",
+                expected=expected,
+                scraped=len(listings),
+                rows_read=rows_read,
+                pages=page_number,
+                tolerance=completeness_tolerance,
+                limited=limited,
+            )
+        )
     return listings
 
 

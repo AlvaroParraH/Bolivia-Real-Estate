@@ -7,12 +7,12 @@ collect) and a runner script (CLI, output files, optional Azure upload).
 |---|---|---|---|---|
 | Century 21 (c21.com.bo) | `c21_scraper.py` | `run_c21.py` | Playwright (headless Chromium) | 40 search pages: 8 departments x {house, house in condominium, apartment, land} x {sale, rent} |
 | RE/MAX (remax.bo) | `remax_scraper.py` | `run_remax.py` | Playwright, reads the server-rendered page data | Whole site (`/search/`): every property and transaction type, all of Bolivia (~5,750 listings). `--scope categories` instead runs 8 searches: houses/apartments/land for sale and rent, houses/apartments in anticretico |
-| Firmacasas (firmacasas.com) | `firmacasas_scraper.py` | `run_firmacasas.py` | Public JSON API | All 10 property categories, all transaction types (sale, rent, anticretico), all cities |
+| Firmacasas (firmacasas.com) | `firmacasas_scraper.py` | `run_firmacasas.py` | Public JSON API | Everything: no category or transaction-type filter, so all categories (including `Depósito`, and any category the site adds later, labelled `Unknown (<id>)`) and sale, rent and anticretico, all cities |
 | ALFA (alfa.bo) | `alfa_scraper.py` | `run_alfa.py` | Plain HTTP, parses the server-rendered results grid (no browser) | 7 searches, one per site property type (Departamento, Casa, Terreno, Oficina, Local Comercial, Galpón o Industrial, Otro); together they cover the whole catalogue (~5,100 listings) |
 
 `azure_blob_uploader.py` uploads the generated files when `--upload-azure` is
-passed. `completeness.py` holds the completeness validator shared by C21,
-RE/MAX and ALFA.
+passed. `completeness.py` holds the completeness validator shared by all four
+scrapers.
 
 ## Run
 
@@ -43,12 +43,12 @@ the whole-site run is faster per page).
 | `--url URL` | C21 / RE/MAX only: scrape this search URL instead of the defaults (RE/MAX: repeatable). |
 | `--scope {all,categories}` | RE/MAX only: whole-site search (default) or the 8 category searches. |
 | `--type ID` | ALFA only: scrape only this property type id (1-7, see `PROPERTY_TYPES` in `alfa_scraper.py`); repeatable. |
-| `--completeness-tolerance F` | C21 / RE/MAX / ALFA: accepted deviation from the site total (default `0.05` = ±5%). |
-| `--allow-incomplete` | C21 / RE/MAX / ALFA: upload and exit 0 even when the completeness check fails. |
+| `--completeness-tolerance F` | All runners: accepted deviation from the site total (default `0.05` = ±5%). |
+| `--allow-incomplete` | All runners: upload and exit 0 even when the completeness check fails. |
 | `--skip-map-details` | C21 only. Currently has no effect: the detail-page map enrichment is commented out in `c21_scraper.py`. |
 | `--city-id ID` | Firmacasas only: restrict to a Firmacasas city id; repeatable. |
 
-## Completeness check (C21, RE/MAX and ALFA)
+## Completeness check (all sources)
 
 These sites report how many listings match a search. The scrapers read that
 total on page 1, follow pagination to the last page, and validate the scraped
@@ -66,6 +66,10 @@ count with `validate_completeness()` in `completeness.py`:
   filtered grid (12 listings per page), per property-type search. The
   unfiltered `/propiedades` page shows carousels instead of the grid, which
   is why the scraper always filters by type.
+- **Firmacasas:** `count` in the filter API response (10 listings per page),
+  for the same filter the scraper sends (none by default; `--city-id` narrows
+  both). Until 2026-12-14 the scraper filtered on categories 1-10 and missed
+  category 11 (`Depósito`, 6 listings).
 
 **What is validated:** the number of result **rows** the site returned
 (before de-duplication), because that is what the site's total counts. RE/MAX
@@ -95,11 +99,11 @@ still writes the local files, but does **not** upload to Azure and exits with
 an error, so the Airflow task fails. `--allow-incomplete` overrides this.
 
 Results are printed per search and in a run summary, and logged as
-`event=<source>_completeness` lines (`c21`, `remax`, `alfa`) in `logs/processed_files.log` (`status`,
+`event=<source>_completeness` lines (`c21`, `remax`, `alfa`, `firmacasas`) in `logs/processed_files.log` (`status`,
 `expected`, `rows_read`, `duplicates`, `scraped` = unique listings kept,
 `min_accepted`, `max_accepted`, `pages`, `url`).
 Tests: `tests/test_c21_completeness.py`, `tests/test_remax_searches.py`,
-`tests/test_alfa_parsing.py`.
+`tests/test_alfa_parsing.py`, `tests/test_firmacasas_completeness.py`.
 
 Until 2026-12-13 pagination was capped at 10 pages (1,000 listings per
 search), which dropped 605 Santa Cruz listings in the 2026-12-12 batch.

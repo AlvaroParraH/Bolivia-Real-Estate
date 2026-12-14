@@ -57,6 +57,9 @@ row-level data here.
   type (7 searches, ~5,100 listings), same +/-5% completeness check against
   "N propiedades encontradas", staging model `stg_alfa__listings`. Reads only
   public result pages, checks robots.txt and waits 1-2 s between requests.
+- 2026-12-14: Firmacasas no longer filters on categories 1-10 (missed
+  category 11, Depósito, 6 of 723 listings) and now has the same +/-5%
+  completeness check against the API `count`.
 
 ## Open issues
 
