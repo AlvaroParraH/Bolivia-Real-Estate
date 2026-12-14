@@ -30,7 +30,8 @@ row-level data here.
 
 - 2026-12-12: ported scrapers, Airflow DAG and dbt staging models from the
   previous `Bolivia-Real-Estate-ETL` project into the `pipelines/` layout.
-- Flow: scrapers -> Parquet in `data/<batch>/` -> Azure Blob (`<source>/<batch>/`).
+- Flow: scrapers -> Parquet (temporary folder) -> ±5% completeness check ->
+  Azure Blob (`<source>/<batch>/`) only when the check passes.
 - Connection settings come from the project-root `.env` (`.env.example` lists
   the names).
 - Firmacasas agent columns are kept and documented as PII; masking policy TBD.
@@ -62,9 +63,19 @@ row-level data here.
   parquet`; `json` kept for inspection). Schemas are typed from each source's
   `Listing` dataclass; pandas was dropped in favour of pyarrow. Earlier
   batches in `data/` are CSV.
+- 2026-12-14: runners no longer store files in `data/`. Each batch is written
+  to a temporary folder, uploaded to Azure Blob only when every search passes
+  the ±5% check, then deleted. Upload is always on (`--upload-azure` removed);
+  `--no-upload --output DIR` is for local tests, and `--limit` runs cannot
+  upload. Logged blob URLs no longer include the SAS query string.
 
 ## Open issues
 
+- The local `.env` Azure container still points at another project's
+  container; set `AZURE_STORAGE_CONTAINER` to a real-estate container before
+  the next full run.
+- RE/MAX city is often taken from the wrong word of the location (files for
+  `anticretico`, `penthouse`, `de`, `san`, ...).
 - No masking policy on Firmacasas `agent_name` / `agent_phone`.
 - C21 map columns are empty (detail-page enrichment disabled in the scraper).
 - C21 searches cover 5 type/operation combinations in 8 departments; Pando,

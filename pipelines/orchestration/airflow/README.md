@@ -21,8 +21,9 @@ Scrapers upload to Azure Blob when Azure credentials are present.
   `AIRFLOW_FERNET_KEY` / `AIRFLOW_UID`) and into the containers (`env_file`).
 - Set `AIRFLOW_UID` in `.env` (Compose warns when it is missing; `50000`
   works on macOS).
-- Scraper Parquet files are written to the repository's `data/` folder through the
-  mount, so they appear on the host as with local runs.
+- Scraper files are written to a temporary folder inside the container and
+  uploaded to Azure Blob only when the ±5% completeness check passes; nothing
+  is kept in `data/`. A failed check or missing Azure settings fails the task.
 - Each task retries once after 5 minutes; the DAG has no schedule (manual
   trigger only).
 - Example DAGs are disabled. `config/`, `logs/`, `plugins/` are created on

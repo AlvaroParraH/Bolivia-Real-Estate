@@ -21,7 +21,7 @@ Collect and analyze Bolivian real estate listings and prices
 | `infra/snowflake/migrations/` | Snowflake objects by layer and type ([README](infra/snowflake/migrations/README.md)) |
 | `tests/` | Python unit tests ([README](tests/README.md)) |
 | `docs/project-profile.md` | Project context, decisions and open issues |
-| `data/`, `logs/` | Scraper output and run log (git-ignored, created on first run) |
+| `logs/` | Run log (git-ignored). Scraped files are not stored locally; they go to Azure Blob |
 | `pyproject.toml`, `uv.lock` | Python dependencies (managed with uv) |
 | `.env.example` | Names of all environment variables; copy to `.env` |
 
@@ -30,7 +30,7 @@ Collect and analyze Bolivian real estate listings and prices
 ```text
 C21 / RE/MAX (Playwright)  ┐
 ALFA (HTTP, HTML)          ┤
-Firmacasas (public API)    ┴─> Parquet data/<batch>/ ─> Azure Blob <source>/<batch>/
+Firmacasas (public API)    ┴─> Parquet (temp) ─> ±5% check ─> Azure Blob <source>/<batch>/
 ```
 
 Sources: https://c21.com.bo, https://remax.bo, https://firmacasas.com, https://alfa.bo.
@@ -56,7 +56,8 @@ command with `uv run --env-file .env ...` rather than exporting it globally.
 ## Run locally
 
 ```bash
-# Scrapers (write to data/<YYYYMMDD_HHMMSS>/; add --upload-azure to upload)
+# Scrapers: scrape, check completeness (±5%), upload to Azure Blob only if it passes.
+# Local test without upload: add --limit 25 --no-upload --output /tmp/test
 uv run --env-file .env pipelines/ingestion/bronze/run_c21.py
 uv run --env-file .env pipelines/ingestion/bronze/run_remax.py
 uv run --env-file .env pipelines/ingestion/bronze/run_firmacasas.py

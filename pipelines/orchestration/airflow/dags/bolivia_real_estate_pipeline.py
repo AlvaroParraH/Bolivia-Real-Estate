@@ -31,15 +31,13 @@ SCRAPERS = {
 }
 
 def _scraper_command(script_name: str) -> str:
-    # Upload to Azure Blob only when Azure credentials are present in the environment.
+    # Each runner writes Parquet to a temporary folder, runs the +/-5% completeness
+    # check and uploads to Azure Blob only when it passes. A failed check, or missing
+    # Azure settings, exits non-zero and fails the task; nothing is kept in data/.
     return f"""
 set -euo pipefail
 cd "$PROJECT_ROOT"
-upload_flag=""
-if [[ -n "${{AZURE_STORAGE_CONNECTION_STRING:-}}" || -n "${{AZURE_STORAGE_CONTAINER_SAS_URL:-}}" || ( -n "${{AZURE_STORAGE_ACCOUNT_URL:-}}" && -n "${{AZURE_STORAGE_SAS_TOKEN:-}}" ) ]]; then
-    upload_flag=" --upload-azure"
-fi
-python {BRONZE_DIR}/{script_name} --format parquet${{upload_flag}}
+python {BRONZE_DIR}/{script_name}
 """.strip()
 
 

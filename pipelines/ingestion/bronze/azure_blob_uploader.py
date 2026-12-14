@@ -19,6 +19,33 @@ def _normalize_prefix(prefix: str | None) -> str:
     return prefix.strip().strip("/")
 
 
+def check_azure_settings(container_name: str | None) -> None:
+    """Fail fast, before any scraping, when the upload could not run.
+
+    Checks only that the environment names a usable auth method (and a
+    container where the method needs one); it makes no network call, so bad
+    credentials still surface on upload.
+    """
+    try:
+        import azure.storage.blob  # noqa: F401
+    except ImportError as exc:
+        raise RuntimeError("azure-storage-blob is not installed. Run `uv sync` first.") from exc
+
+    if os.getenv("AZURE_STORAGE_CONTAINER_SAS_URL", "").strip():
+        return
+    has_connection_string = bool(os.getenv("AZURE_STORAGE_CONNECTION_STRING", "").strip())
+    has_account_sas = bool(
+        os.getenv("AZURE_STORAGE_ACCOUNT_URL", "").strip() and _sanitize_sas_token(os.getenv("AZURE_STORAGE_SAS_TOKEN"))
+    )
+    if not (has_connection_string or has_account_sas):
+        raise RuntimeError(
+            "Missing Azure credentials. Set one of: AZURE_STORAGE_CONNECTION_STRING, "
+            "AZURE_STORAGE_CONTAINER_SAS_URL, or AZURE_STORAGE_ACCOUNT_URL + AZURE_STORAGE_SAS_TOKEN."
+        )
+    if not container_name:
+        raise RuntimeError("Missing Azure container name. Set --azure-container or AZURE_STORAGE_CONTAINER.")
+
+
 def upload_files_to_azure_blob(
     *,
     file_paths: list[Path],
@@ -30,7 +57,7 @@ def upload_files_to_azure_blob(
         from azure.storage.blob import BlobServiceClient, ContainerClient
     except ImportError as exc:
         raise RuntimeError(
-            "azure-storage-blob is not installed. Install dependencies before using --upload-azure."
+            "azure-storage-blob is not installed. Run `uv sync` first."
         ) from exc
 
     connection_string = os.getenv("AZURE_STORAGE_CONNECTION_STRING", "").strip()
