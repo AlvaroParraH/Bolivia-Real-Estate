@@ -68,14 +68,19 @@ row-level data here.
   the ±5% check, then deleted. Upload is always on (`--upload-azure` removed);
   `--no-upload --output DIR` is for local tests, and `--limit` runs cannot
   upload. Logged blob URLs no longer include the SAS query string.
+- 2026-12-14: RE/MAX `city` now comes from the listing's structured
+  `location.city.name` (slugified, accents removed). It used to be guessed from
+  the URL slug, falling back to its first word, which gave 1,500 of 5,636
+  listings in the 2026-12-13 batch a wrong city (`anticretico`, `penthouse`,
+  `el`, `santa`, ...). The slug is now only a fallback for known city names.
+  The RE/MAX batch uploaded on 2026-12-14 (`remax/20261214_163917/`) predates
+  this fix.
 
 ## Open issues
 
 - The local `.env` Azure container still points at another project's
   container; set `AZURE_STORAGE_CONTAINER` to a real-estate container before
   the next full run.
-- RE/MAX city is often taken from the wrong word of the location (files for
-  `anticretico`, `penthouse`, `de`, `san`, ...).
 - No masking policy on Firmacasas `agent_name` / `agent_phone`.
 - C21 map columns are empty (detail-page enrichment disabled in the scraper).
 - C21 searches cover 5 type/operation combinations in 8 departments; Pando,

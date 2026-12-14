@@ -4,6 +4,7 @@ import html
 import json
 import random
 import re
+import unicodedata
 from datetime import datetime, timezone
 from collections.abc import Sequence
 from dataclasses import asdict, dataclass
@@ -231,16 +232,14 @@ def _infer_city_label(base_url: str) -> str:
     return match.group(1).replace("_", "-").lower()
 
 
-def _city_from_location_text(location: str | None) -> str | None:
-    cleaned = _clean_text(location)
+def _slugify_place(name: str | None) -> str | None:
+    """'Santa Cruz de la Sierra' -> 'santa-cruz-de-la-sierra', 'Potosí' -> 'potosi'."""
+    cleaned = _clean_text(name)
     if not cleaned:
         return None
-
-    parts = [part.strip() for part in cleaned.split(",") if part.strip()]
-    if not parts:
-        return None
-
-    return parts[-1].lower().replace(" ", "-")
+    ascii_name = unicodedata.normalize("NFKD", cleaned).encode("ascii", "ignore").decode("ascii")
+    slug = re.sub(r"[^a-z0-9]+", "-", ascii_name.lower()).strip("-")
+    return slug or None
 
 
 def _city_from_property_id(property_id: str | None) -> str | None:
@@ -264,7 +263,9 @@ def _city_from_property_id(property_id: str | None) -> str | None:
         if candidate in CITY_SLUGS:
             return candidate
 
-    return tokens[0]
+    # Never guess from an unknown first word: slugs such as
+    # "anticretico-penthouse-..." or "venta-terreno-el-torno-..." are not cities.
+    return None
 
 
 def _random_delay(page: object) -> None:
@@ -362,6 +363,7 @@ def _extract_records_from_listings_data(
                 "transaction_type": _clean_text(str(transaction_type.get("name") or "")),
                 "title": property_type,
                 "location": location_text,
+                "city_name": _clean_text(str(city.get("name") or "")),
                 "land_m2": listing_information.get("land_m2"),
                 "construction_m2": listing_information.get("construction_area_m"),
                 "bedrooms": listing_information.get("number_bedrooms"),
@@ -394,9 +396,11 @@ def _records_to_listings(
         listings.append(
             Listing(
                 insert_datetime=insert_datetime,
+                # The structured location.city.name is present on every listing; the
+                # slug is only a fallback and accepts known city names only.
                 city=(
-                    _city_from_property_id(property_id)
-                    or _city_from_location_text(record.get("location"))
+                    _slugify_place(record.get("city_name"))
+                    or _city_from_property_id(property_id)
                     or fallback_city
                 ),
                 property_id=property_id,
