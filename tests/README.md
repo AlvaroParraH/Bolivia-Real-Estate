@@ -14,6 +14,11 @@ approved integration-test workflow explicitly provides them.
   parsing (including sale-and-rent cards) and results-page total/last page.
 - `test_firmacasas_completeness.py`: Firmacasas unfiltered request, category
   labels and completeness against the API `count` (API mocked).
+- `test_completeness_all_sources.py`: the shared ±5% tolerance and its
+  boundaries, the ±5% default in all four scrapers and runners, and ALFA
+  completeness (complete, missing page, `--limit`).
+- `test_parquet_export.py`: typed Parquet schema per source, round trip, empty
+  columns keep their type, mistyped values fail the write.
 
 Run from the project root:
 
