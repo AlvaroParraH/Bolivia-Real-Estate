@@ -187,7 +187,7 @@ Column order is stable per source; keep it that way.
 | Column | C21 | RE/MAX | Firmacasas | Notes |
 |---|:-:|:-:|:-:|---|
 | `insert_datetime` | 1 | 1 | 1 | UTC ISO timestamp of capture |
-| `city` | 2 | 2 | 2 | Slug, e.g. `la-paz`, `santa-cruz`, `santa-cruz-de-la-sierra` (naming differs per source) |
+| `city` | 2 | 2 | 2 | Slug, e.g. `la-paz`, `santa-cruz`, `santa-cruz-de-la-sierra` (naming differs per source). RE/MAX: the listing's own municipality from `location.city.name` (e.g. `cotoca`, `el-torno`), accents removed |
 | `property_id` | 3 | 3 | 3 | Source listing id |
 | `listing_id` | | | 4 | Numeric Firmacasas id |
 | `property_type` | 4 | 4 | | C21: e.g. `Departamento en venta`; RE/MAX: `Casa` |
