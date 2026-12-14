@@ -39,7 +39,7 @@ upload_flag=""
 if [[ -n "${{AZURE_STORAGE_CONNECTION_STRING:-}}" || -n "${{AZURE_STORAGE_CONTAINER_SAS_URL:-}}" || ( -n "${{AZURE_STORAGE_ACCOUNT_URL:-}}" && -n "${{AZURE_STORAGE_SAS_TOKEN:-}}" ) ]]; then
     upload_flag=" --upload-azure"
 fi
-python {BRONZE_DIR}/{script_name} --format csv${{upload_flag}}
+python {BRONZE_DIR}/{script_name} --format parquet${{upload_flag}}
 """.strip()
 
 

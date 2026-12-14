@@ -30,7 +30,7 @@ Collect and analyze Bolivian real estate listings and prices
 ```text
 C21 / RE/MAX (Playwright)  ┐
 ALFA (HTTP, HTML)          ┤
-Firmacasas (public API)    ┴─> CSV data/<batch>/ ─> Azure Blob <source>/<batch>/
+Firmacasas (public API)    ┴─> Parquet data/<batch>/ ─> Azure Blob <source>/<batch>/
 ```
 
 Sources: https://c21.com.bo, https://remax.bo, https://firmacasas.com, https://alfa.bo.
@@ -57,10 +57,10 @@ command with `uv run --env-file .env ...` rather than exporting it globally.
 
 ```bash
 # Scrapers (write to data/<YYYYMMDD_HHMMSS>/; add --upload-azure to upload)
-uv run --env-file .env pipelines/ingestion/bronze/run_c21.py --format csv
-uv run --env-file .env pipelines/ingestion/bronze/run_remax.py --format csv
-uv run --env-file .env pipelines/ingestion/bronze/run_firmacasas.py --format csv
-uv run --env-file .env pipelines/ingestion/bronze/run_alfa.py --format csv
+uv run --env-file .env pipelines/ingestion/bronze/run_c21.py
+uv run --env-file .env pipelines/ingestion/bronze/run_remax.py
+uv run --env-file .env pipelines/ingestion/bronze/run_firmacasas.py
+uv run --env-file .env pipelines/ingestion/bronze/run_alfa.py
 ```
 
 Airflow: see `pipelines/orchestration/airflow/README.md`.
@@ -69,7 +69,7 @@ Airflow: see `pipelines/orchestration/airflow/README.md`.
 
 - Scrapers: working locally (first full run 2026-12-12: 6,533 listings).
 - Transformation layer: none yet. The dbt staging models were removed on
-  2026-12-14; the pipeline currently ends at the CSV files in Azure Blob.
+  2026-12-14; the pipeline currently ends at the Parquet files in Azure Blob.
 - Airflow: ported, not yet started in this project; set `AIRFLOW_UID` in `.env`.
 - Tests: Python unit tests for the scrapers and completeness checks (`tests/`).
 

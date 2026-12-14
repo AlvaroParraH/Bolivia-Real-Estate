@@ -6,8 +6,8 @@ readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "azure-storage-blob>=12.27.0",
-    "pandas>=3.0.3",
     "playwright>=1.61.0",
+    "pyarrow>=26.0.1",
 ]
 
 [tool.uv]

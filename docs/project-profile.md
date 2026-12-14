@@ -30,7 +30,7 @@ row-level data here.
 
 - 2026-12-12: ported scrapers, Airflow DAG and dbt staging models from the
   previous `Bolivia-Real-Estate-ETL` project into the `pipelines/` layout.
-- Flow: scrapers -> CSV in `data/<batch>/` -> Azure Blob (`<source>/<batch>/`).
+- Flow: scrapers -> Parquet in `data/<batch>/` -> Azure Blob (`<source>/<batch>/`).
 - Connection settings come from the project-root `.env` (`.env.example` lists
   the names).
 - Firmacasas agent columns are kept and documented as PII; masking policy TBD.
@@ -56,8 +56,12 @@ row-level data here.
   category 11, Depósito, 6 of 723 listings) and now has the same +/-5%
   completeness check against the API `count`.
 - 2026-12-14: removed dbt (project, staging models, Airflow tasks and
-  dependencies); it will not be used. The pipeline ends at the CSV files in
+  dependencies); it will not be used. The pipeline ends at the scraper files in
   Azure Blob; the old models remain in git history (PR #4 and earlier).
+- 2026-12-14: scrapers write Parquet instead of CSV (default `--format
+  parquet`; `json` kept for inspection). Schemas are typed from each source's
+  `Listing` dataclass; pandas was dropped in favour of pyarrow. Earlier
+  batches in `data/` are CSV.
 
 ## Open issues
 

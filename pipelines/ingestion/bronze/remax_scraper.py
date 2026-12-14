@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import csv
 import html
 import json
 import random
@@ -11,7 +10,6 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
 
-import pandas as pd
 from playwright.sync_api import sync_playwright
 
 from completeness import DEFAULT_COMPLETENESS_TOLERANCE, build_record
@@ -557,17 +555,3 @@ def export_json(listings: list[Listing], output_path: str) -> None:
         json.dumps([asdict(listing) for listing in listings], ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
-
-
-def export_csv(listings: list[Listing], output_path: str) -> None:
-    rows = [asdict(listing) for listing in listings]
-    fieldnames = list(rows[0].keys()) if rows else [field.name for field in Listing.__dataclass_fields__.values()]
-
-    with Path(output_path).open("w", newline="", encoding="utf-8-sig") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fieldnames)
-        writer.writeheader()
-        writer.writerows(rows)
-
-
-def listings_to_dataframe(listings: list[Listing]) -> pd.DataFrame:
-    return pd.DataFrame([asdict(listing) for listing in listings])

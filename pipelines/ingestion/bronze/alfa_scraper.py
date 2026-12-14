@@ -26,7 +26,6 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from urllib.robotparser import RobotFileParser
 
-import pandas as pd
 
 from completeness import DEFAULT_COMPLETENESS_TOLERANCE, build_record
 
@@ -360,10 +359,6 @@ def scrape_listings(
         _random_delay()
 
     return listings
-
-
-def listings_to_dataframe(listings: list[Listing]) -> pd.DataFrame:
-    return pd.DataFrame(asdict(listing) for listing in listings)
 
 
 def export_json(listings: list[Listing], output_path: str | Path) -> None:
