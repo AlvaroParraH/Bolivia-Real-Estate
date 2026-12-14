@@ -48,7 +48,7 @@
 #   docker compose --env-file ../../../.env up airflow-init
 #   docker compose --env-file ../../../.env up -d
 # The same .env is injected into the containers (env_file below) so the scrapers
-# (AZURE_*) and dbt (AIRFLOW_SNOWFLAKE_*) read their connection settings from it.
+# read their Azure (AZURE_*) settings from it.
 ---
 x-airflow-common:
   &airflow-common
@@ -85,7 +85,7 @@ x-airflow-common:
     - ${AIRFLOW_PROJ_DIR:-.}/logs:/opt/airflow/logs
     - ${AIRFLOW_PROJ_DIR:-.}/config:/opt/airflow/config
     - ${AIRFLOW_PROJ_DIR:-.}/plugins:/opt/airflow/plugins
-    # Whole repository (scrapers + dbt project); dbt profiles.yml lives in pipelines/dbt.
+    # Whole repository (scrapers).
     - ${AIRFLOW_PROJ_DIR:-.}/../../..:/opt/bolivia-real-estate
   user: "${AIRFLOW_UID:-50000}:0"
   depends_on:

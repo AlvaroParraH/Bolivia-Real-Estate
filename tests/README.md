@@ -1,7 +1,6 @@
 # Local tests
 
-Keep Python unit tests here and keep dbt model tests under
-`pipelines/dbt/tests/`. Use mocks or fixtures for external systems; tests should
+Keep Python unit tests here. Use mocks or fixtures for external systems; tests should
 not require Snowflake credentials or make account calls unless a separately
 approved integration-test workflow explicitly provides them.
 
