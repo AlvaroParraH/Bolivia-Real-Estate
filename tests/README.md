@@ -17,6 +17,9 @@ approved integration-test workflow explicitly provides them.
 - `test_completeness_all_sources.py`: the shared ±5% tolerance and its
   boundaries, the ±5% default in all four scrapers and runners, and ALFA
   completeness (complete, missing page, `--limit`).
+- `test_publish.py`: upload only when the ±5% check passes (Azure mocked),
+  temporary files deleted, `--limit` and missing Azure settings refused before
+  scraping, SAS token never logged.
 - `test_parquet_export.py`: typed Parquet schema per source, round trip, empty
   columns keep their type, mistyped values fail the write.
 

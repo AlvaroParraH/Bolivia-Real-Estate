@@ -1,7 +1,7 @@
 # Bronze ingestion: listing scrapers
 
 Ported from `Bolivia-Real-Estate-ETL`. Each source has a scraper module (how to
-collect) and a runner script (CLI, output files, optional Azure upload).
+collect) and a runner script (CLI). All runners publish through `publish.py`.
 
 | Source | Module | Runner | Method | What it collects by default |
 |---|---|---|---|---|
@@ -10,20 +10,33 @@ collect) and a runner script (CLI, output files, optional Azure upload).
 | Firmacasas (firmacasas.com) | `firmacasas_scraper.py` | `run_firmacasas.py` | Public JSON API | Everything: no category or transaction-type filter, so all categories (including `Depósito`, and any category the site adds later, labelled `Unknown (<id>)`) and sale, rent and anticretico, all cities |
 | ALFA (alfa.bo) | `alfa_scraper.py` | `run_alfa.py` | Plain HTTP, parses the server-rendered results grid (no browser) | 7 searches, one per site property type (Departamento, Casa, Terreno, Oficina, Local Comercial, Galpón o Industrial, Otro); together they cover the whole catalogue (~5,100 listings) |
 
-`azure_blob_uploader.py` uploads the generated files when `--upload-azure` is
-passed. `completeness.py` holds the completeness validator shared by all four
-scrapers.
+Shared modules:
+
+- `publish.py`: writes the batch to a temporary folder, runs the completeness
+  check and uploads to Azure Blob only when it passes (see
+  [Publishing](#publishing-upload-only-when-the-check-passes)).
+- `completeness.py`: the ±5% completeness validator.
+- `parquet_export.py`: typed Parquet writer.
+- `azure_blob_uploader.py`: Azure settings check and upload.
 
 ## Run
 
 From the project root, after `uv sync` and `uv run playwright install chromium`:
 
 ```bash
+# Full run: scrape, check, upload to Azure Blob (needs the AZURE_* settings)
 uv run --env-file .env pipelines/ingestion/bronze/run_c21.py
-uv run --env-file .env pipelines/ingestion/bronze/run_remax.py --upload-azure
-uv run --env-file .env pipelines/ingestion/bronze/run_firmacasas.py --city-id 1
+uv run --env-file .env pipelines/ingestion/bronze/run_remax.py
+uv run --env-file .env pipelines/ingestion/bronze/run_firmacasas.py
 uv run --env-file .env pipelines/ingestion/bronze/run_alfa.py
+
+# Local test run: no upload, files kept in a folder of your choice
+uv run pipelines/ingestion/bronze/run_alfa.py --limit 25 --no-upload --output /tmp/alfa_test
 ```
+
+`UV_ENV_FILE` may be set in your shell so that `uv run` loads `.env` on its
+own; leaving out `--env-file` does **not** keep a run away from Azure. Use
+`--no-upload` for any run that must not upload.
 
 Typical full-run duration: C21 ~8 min, Firmacasas ~1.5 min, ALFA ~15 min
 (about 430 pages with a deliberate 1-2 s pause between requests), RE/MAX ~7 min
@@ -35,16 +48,16 @@ the whole-site run is faster per page).
 | Option | Meaning |
 |---|---|
 | `--format {parquet,json}` | Output format. **Default is `parquet`**; `json` is for inspecting a run by eye. CSV output was removed on 2026-12-14. |
-| `--limit N` | Stop after N listings in total (useful for quick tests). |
-| `--output PATH` | Output directory, or `dir/name.ext` to change the directory and file base name. Default: `<project root>/data`. |
-| `--upload-azure` | Upload the files written in this run to Azure Blob Storage. |
+| `--limit N` | Stop after N listings in total (quick tests). Must be combined with `--no-upload`: a partial batch is never uploaded. |
+| `--output DIR` | Also keep the files in `DIR/<timestamp>/`. Default: none; files go to a temporary folder that is deleted after the upload. |
+| `--no-upload` | Skip the Azure upload (requires `--output`). |
 | `--azure-container NAME` | Container (default: `AZURE_STORAGE_CONTAINER`). |
 | `--azure-prefix PATH` | Blob prefix (default: `<source>/<batch>`). |
 | `--url URL` | C21 / RE/MAX only: scrape this search URL instead of the defaults (RE/MAX: repeatable). |
 | `--scope {all,categories}` | RE/MAX only: whole-site search (default) or the 8 category searches. |
 | `--type ID` | ALFA only: scrape only this property type id (1-7, see `PROPERTY_TYPES` in `alfa_scraper.py`); repeatable. |
 | `--completeness-tolerance F` | All runners: accepted deviation from the site total (default `0.05` = ±5%). |
-| `--allow-incomplete` | All runners: upload and exit 0 even when the completeness check fails. |
+| `--allow-incomplete` | All runners: upload even when the completeness check fails (also allows uploading a `--limit` run). |
 | `--skip-map-details` | C21 only. Currently has no effect: the detail-page map enrichment is commented out in `c21_scraper.py`. |
 | `--city-id ID` | Firmacasas only: restrict to a Firmacasas city id; repeatable. |
 
@@ -94,33 +107,52 @@ accepts 95-105 listings; small totals effectively require an exact match.
 | `limited` | Below range because `--limit` stopped the run on purpose (not a failure) |
 | `unknown` | Total not found in the heading (likely a site change) |
 
-If any search is `below_range`, `above_range` or `unknown`, the runner
-still writes the local files, but does **not** upload to Azure and exits with
-an error, so the Airflow task fails. `--allow-incomplete` overrides this.
+If any search is `below_range`, `above_range` or `unknown`, nothing is
+uploaded and the runner exits with an error, so the Airflow task fails.
+`--allow-incomplete` overrides this.
+
+### Publishing: upload only when the check passes
+
+`publish.py` applies the same rules to every runner:
+
+1. **Before scraping:** the Azure settings are checked (credentials and
+   container), and a `--limit` run without `--no-upload` is refused. A run that
+   could not upload fails at once instead of after a long scrape.
+2. **After scraping:** one file per city is written to a temporary folder.
+3. **Check passes** (every search `ok`, i.e. within ±5%): the files are
+   uploaded to `<container>/<source>/<timestamp>/`, logged as
+   `event=blob_upload_success`, and the temporary folder is deleted.
+4. **Check fails** (or no listings): nothing is uploaded
+   (`event=blob_upload_skipped`), the temporary folder is deleted and the run
+   exits non-zero.
 
 Results are printed per search and in a run summary, and logged as
 `event=<source>_completeness` lines (`c21`, `remax`, `alfa`, `firmacasas`) in `logs/processed_files.log` (`status`,
 `expected`, `rows_read`, `duplicates`, `scraped` = unique listings kept,
 `min_accepted`, `max_accepted`, `pages`, `url`).
 Tests: `tests/test_c21_completeness.py`, `tests/test_remax_searches.py`,
-`tests/test_alfa_parsing.py`, `tests/test_firmacasas_completeness.py`.
+`tests/test_alfa_parsing.py`, `tests/test_firmacasas_completeness.py`,
+`tests/test_completeness_all_sources.py`, `tests/test_publish.py`.
 
 Until 2026-12-13 pagination was capped at 10 pages (1,000 listings per
 search), which dropped 605 Santa Cruz listings in the 2026-12-12 batch.
 
 ## Output
 
-- Files: `<project root>/data/<YYYYMMDD_HHMMSS>/<source>_house_listings_<city>_<YYYYMMDD_HHMMSS>.<parquet|json>`,
+- Files: `<source>_house_listings_<city>_<YYYYMMDD_HHMMSS>.<parquet|json>`,
   one file per city. Parquet files are Snappy-compressed and typed (see
-  [Parquet types](#parquet-types)). `data/` is git-ignored.
+  [Parquet types](#parquet-types)). They are written to a temporary folder
+  and deleted after the upload; nothing is stored in `data/` (since
+  2026-12-14). `--output DIR` keeps a copy.
   The `house_listings` file name is historical: C21 and Firmacasas files also
   contain apartments, land, commercial properties and rentals.
-- Run log: `<project root>/logs/processed_files.log` (one line per file, plus
-  RE/MAX pagination and Azure upload events).
+- Run log: `<project root>/logs/processed_files.log` (one line per file,
+  completeness results, RE/MAX pagination and Azure upload events). Blob URLs
+  are logged without their query string, so a SAS token is never written.
 - Azure Blob: `<container>/<source>/<batch>/<file>`, with sources `c21/`,
   `remax/`, `firmacasas/` and `alfa/`.
-- `PROJECT_ROOT` env var overrides the root used for `data/` and `logs/` (the
-  Airflow DAG sets it to the container mount).
+- `PROJECT_ROOT` env var overrides the root used for `logs/` (the Airflow DAG
+  sets it to the container mount).
 
 ### Environment variables
 
