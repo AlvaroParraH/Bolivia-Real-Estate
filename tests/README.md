@@ -9,6 +9,10 @@ approved integration-test workflow explicitly provides them.
 
 - `test_c21_completeness.py`: C21 completeness validator (±tolerance interval)
   and results-heading parsing.
+- `test_remax_searches.py`: RE/MAX search configuration and rows-read
+  validation.
+- `test_alfa_parsing.py`: ALFA price/area number parsing, listing-card
+  parsing (including sale-and-rent cards) and results-page total/last page.
 
 Run from the project root:
 

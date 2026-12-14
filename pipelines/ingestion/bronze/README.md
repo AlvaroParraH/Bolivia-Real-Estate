@@ -8,10 +8,11 @@ collect) and a runner script (CLI, output files, optional Azure upload).
 | Century 21 (c21.com.bo) | `c21_scraper.py` | `run_c21.py` | Playwright (headless Chromium) | 40 search pages: 8 departments x {house, house in condominium, apartment, land} x {sale, rent} |
 | RE/MAX (remax.bo) | `remax_scraper.py` | `run_remax.py` | Playwright, reads the server-rendered page data | Whole site (`/search/`): every property and transaction type, all of Bolivia (~5,750 listings). `--scope categories` instead runs 8 searches: houses/apartments/land for sale and rent, houses/apartments in anticretico |
 | Firmacasas (firmacasas.com) | `firmacasas_scraper.py` | `run_firmacasas.py` | Public JSON API | All 10 property categories, all transaction types (sale, rent, anticretico), all cities |
+| ALFA (alfa.bo) | `alfa_scraper.py` | `run_alfa.py` | Plain HTTP, parses the server-rendered results grid (no browser) | 7 searches, one per site property type (Departamento, Casa, Terreno, Oficina, Local Comercial, Galpón o Industrial, Otro); together they cover the whole catalogue (~5,100 listings) |
 
 `azure_blob_uploader.py` uploads the generated files when `--upload-azure` is
-passed. `completeness.py` holds the completeness validator shared by C21 and
-RE/MAX.
+passed. `completeness.py` holds the completeness validator shared by C21,
+RE/MAX and ALFA.
 
 ## Run
 
@@ -21,9 +22,11 @@ From the project root, after `uv sync` and `uv run playwright install chromium`:
 uv run --env-file .env pipelines/ingestion/bronze/run_c21.py --format csv
 uv run --env-file .env pipelines/ingestion/bronze/run_remax.py --format csv --upload-azure
 uv run --env-file .env pipelines/ingestion/bronze/run_firmacasas.py --city-id 1 --format csv
+uv run --env-file .env pipelines/ingestion/bronze/run_alfa.py --format csv
 ```
 
-Typical full-run duration: C21 ~8 min, Firmacasas ~1.5 min, RE/MAX ~7 min
+Typical full-run duration: C21 ~8 min, Firmacasas ~1.5 min, ALFA ~15 min
+(about 430 pages with a deliberate 1-2 s pause between requests), RE/MAX ~7 min
 for 52 pages before 2026-12-13 (pages no longer wait for the map to load, so
 the whole-site run is faster per page).
 
@@ -39,14 +42,15 @@ the whole-site run is faster per page).
 | `--azure-prefix PATH` | Blob prefix (default: `<source>/<batch>`). |
 | `--url URL` | C21 / RE/MAX only: scrape this search URL instead of the defaults (RE/MAX: repeatable). |
 | `--scope {all,categories}` | RE/MAX only: whole-site search (default) or the 8 category searches. |
-| `--completeness-tolerance F` | C21 / RE/MAX: accepted deviation from the site total (default `0.05` = ±5%). |
-| `--allow-incomplete` | C21 / RE/MAX: upload and exit 0 even when the completeness check fails. |
+| `--type ID` | ALFA only: scrape only this property type id (1-7, see `PROPERTY_TYPES` in `alfa_scraper.py`); repeatable. |
+| `--completeness-tolerance F` | C21 / RE/MAX / ALFA: accepted deviation from the site total (default `0.05` = ±5%). |
+| `--allow-incomplete` | C21 / RE/MAX / ALFA: upload and exit 0 even when the completeness check fails. |
 | `--skip-map-details` | C21 only. Currently has no effect: the detail-page map enrichment is commented out in `c21_scraper.py`. |
 | `--city-id ID` | Firmacasas only: restrict to a Firmacasas city id; repeatable. |
 
-## Completeness check (C21 and RE/MAX)
+## Completeness check (C21, RE/MAX and ALFA)
 
-Both sites report how many listings match a search. The scrapers read that
+These sites report how many listings match a search. The scrapers read that
 total on page 1, follow pagination to the last page, and validate the scraped
 count with `validate_completeness()` in `completeness.py`:
 
@@ -58,6 +62,10 @@ count with `validate_completeness()` in `completeness.py`:
   is not used: after loading, the site geolocates the visitor by IP and
   recounts only listings inside the map area (e.g. 3,341 around Santa Cruz),
   regardless of the search URL.
+- **ALFA:** the results indicator `5105 propiedades encontradas` above the
+  filtered grid (12 listings per page), per property-type search. The
+  unfiltered `/propiedades` page shows carousels instead of the grid, which
+  is why the scraper always filters by type.
 
 **What is validated:** the number of result **rows** the site returned
 (before de-duplication), because that is what the site's total counts. RE/MAX
@@ -87,10 +95,11 @@ still writes the local files, but does **not** upload to Azure and exits with
 an error, so the Airflow task fails. `--allow-incomplete` overrides this.
 
 Results are printed per search and in a run summary, and logged as
-`event=c21_completeness` / `event=remax_completeness` lines in `logs/processed_files.log` (`status`,
+`event=<source>_completeness` lines (`c21`, `remax`, `alfa`) in `logs/processed_files.log` (`status`,
 `expected`, `rows_read`, `duplicates`, `scraped` = unique listings kept,
 `min_accepted`, `max_accepted`, `pages`, `url`).
-Tests: `tests/test_c21_completeness.py`.
+Tests: `tests/test_c21_completeness.py`, `tests/test_remax_searches.py`,
+`tests/test_alfa_parsing.py`.
 
 Until 2026-12-13 pagination was capped at 10 pages (1,000 listings per
 search), which dropped 605 Santa Cruz listings in the 2026-12-12 batch.
@@ -105,7 +114,7 @@ search), which dropped 605 Santa Cruz listings in the 2026-12-12 batch.
 - Run log: `<project root>/logs/processed_files.log` (one line per file, plus
   RE/MAX pagination and Azure upload events).
 - Azure Blob: `<container>/<source>/<batch>/<file>`. The dbt staging models
-  read `c21/`, `remax/` and `firmacasas/` from this layout.
+  read `c21/`, `remax/`, `firmacasas/` and `alfa/` from this layout.
 - `PROJECT_ROOT` env var overrides the root used for `data/` and `logs/` (the
   Airflow DAG sets it to the container mount).
 
@@ -162,3 +171,36 @@ those positions as NULL.
 - Prices are mixed currency (USD and Bolivianos) across sources.
 - Scraping depends on the sites' current HTML/API; a site redesign shows up as
   "No listings found" lines or a sharp drop in row counts.
+
+### ALFA columns
+
+ALFA files use their own order (read by position in `stg_alfa__listings`):
+
+| # | Column | Notes |
+|--:|---|---|
+| 1 | `insert_datetime` | UTC ISO timestamp of capture |
+| 2 | `city` | Department slug from the card location, e.g. `cochabamba`, `santa-cruz` |
+| 3 | `property_id` | Listing slug from the URL (unique per listing) |
+| 4 | `property_type` | Site type filter the listing was found under, e.g. `Departamento`, `Galpón o Industrial` |
+| 5 | `transaction_type` | `Venta`, `Alquiler`, `Anticrético`, or several joined by ` / ` |
+| 6 | `title` | |
+| 7 | `location` | `Locality, Department` |
+| 8 | `area_m2` | Single area shown on the card; land vs built area is not specified |
+| 9 | `bedrooms` | |
+| 10 | `bathrooms` | |
+| 11 | `price_text` | As displayed, e.g. `Bs 95.000`, `$ 149,800`; sale-and-rent listings keep both: `Venta: Bs 5.250.000 \| Alquiler: Bs 25.000` |
+| 12 | `price_amount` | First price shown, parsed (Bs uses `.` and $ uses `,` as thousands separator) |
+| 13 | `currency` | `BOB` or `USD` |
+| 14 | `url` | Listing page |
+| 15 | `thumbnail_url` | Empty when the site shows its placeholder logo |
+
+Card fields only: coordinates, street address and posting date exist on each
+listing's detail page but are not collected, to avoid ~5,100 extra requests.
+
+### Crawling etiquette (ALFA)
+
+alfa.bo's `robots.txt` allows `/propiedades/` for general crawlers, disallows
+`/api/`, and blocks a list of bulk-scraping bots. The scraper reads only the
+public `/propiedades` result pages, checks `robots.txt` before each run
+(`assert_allowed_by_robots`) and waits 1-2 s between requests.
+

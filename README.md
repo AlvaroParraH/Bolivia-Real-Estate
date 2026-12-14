@@ -9,7 +9,7 @@ Collect and analyze Bolivian real estate listings and prices
 - **Data sensitivity:** personal_data (Firmacasas agent name/phone)
 - **Primary consumers:** Personal analysis
 - **Initial environment:** dev
-- **Primary sources:** C21 and RE/MAX (web scraping), Firmacasas (public API)
+- **Primary sources:** C21, RE/MAX and ALFA (web scraping), Firmacasas (public API)
 
 ## Project layout
 
@@ -30,11 +30,12 @@ Collect and analyze Bolivian real estate listings and prices
 
 ```text
 C21 / RE/MAX (Playwright)  ┐
+ALFA (HTTP, HTML)          ┤
 Firmacasas (public API)    ┴─> CSV data/<batch>/ ─> Azure Blob <source>/<batch>/
    ─> Snowflake external stage ─> dbt stg_<source>__listings (tables)
 ```
 
-Sources: https://c21.com.bo, https://remax.bo, https://firmacasas.com.
+Sources: https://c21.com.bo, https://remax.bo, https://firmacasas.com, https://alfa.bo.
 
 ## Prerequisites
 
@@ -64,6 +65,7 @@ connection profiles.
 uv run --env-file .env pipelines/ingestion/bronze/run_c21.py --format csv
 uv run --env-file .env pipelines/ingestion/bronze/run_remax.py --format csv
 uv run --env-file .env pipelines/ingestion/bronze/run_firmacasas.py --format csv
+uv run --env-file .env pipelines/ingestion/bronze/run_alfa.py --format csv
 
 # dbt (target "dev"); running dbt creates/replaces tables in Snowflake
 uv run --env-file .env dbt deps  --project-dir pipelines/dbt --profiles-dir pipelines/dbt

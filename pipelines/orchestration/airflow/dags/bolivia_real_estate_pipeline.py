@@ -30,12 +30,14 @@ SCRAPERS = {
     "c21": "run_c21.py",
     "remax": "run_remax.py",
     "firmacasas": "run_firmacasas.py",
+    "alfa": "run_alfa.py",
 }
 
 DBT_MODELS = {
     "c21": "stg_c21__listings",
     "remax": "stg_remax__listings",
     "firmacasas": "stg_firmacasas__listings",
+    "alfa": "stg_alfa__listings",
 }
 
 
@@ -62,7 +64,7 @@ dbt {args} --project-dir {DBT_DIR} --profiles-dir {DBT_DIR}
 
 with DAG(
     dag_id="bolivia_real_estate_pipeline",
-    description="Scrape C21, RE/MAX and Firmacasas listings, then build dbt staging models",
+    description="Scrape C21, RE/MAX, Firmacasas and ALFA listings, then build dbt staging models",
     start_date=datetime(2026, 1, 1),
     schedule=None,
     catchup=False,

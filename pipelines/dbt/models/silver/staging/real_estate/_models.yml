@@ -164,3 +164,48 @@ models:
         description: "Scrape batch id (YYYYMMDD_HHMMSS) parsed from the file name."
       - name: loaded_at
         description: "Timestamp when this dbt model was built."
+
+  - name: stg_alfa__listings
+    description: >
+      ALFA Inmobiliaria (alfa.bo) listings, all property and transaction types,
+      scraped from the server-rendered results grid with one search per
+      property type, and uploaded to Azure Blob under alfa/<batch>/ (one file
+      per department). Prices are shown in bolivianos or US dollars; see
+      currency.
+    columns:
+      - name: insert_datetime
+        description: "UTC timestamp when the scraper captured the row."
+      - name: city
+        description: "Department slug from the card location, e.g. cochabamba, santa-cruz, la-paz."
+      - name: property_id
+        description: "Listing slug from the URL, e.g. casa-santa-cruz-andres-ibanez-2629-84. Unique per listing."
+      - name: property_type
+        description: "Site property-type filter the listing was found under: Departamento, Casa, Terreno, Oficina, Local Comercial, Galpón o Industrial or Otro."
+      - name: transaction_type
+        description: "Operation badge: 'Venta', 'Alquiler', 'Anticrético', or several joined by ' / ' (e.g. 'Venta / Alquiler')."
+      - name: title
+        description: "Listing title."
+      - name: location
+        description: "'Locality, Department' as shown on the card, e.g. 'La Guardia, Santa Cruz'."
+      - name: area_m2
+        description: "Area in square metres shown on the card. The site doesn't say whether it is land or built area (for Terreno it is land)."
+      - name: bedrooms
+        description: "Number of bedrooms."
+      - name: bathrooms
+        description: "Number of bathrooms."
+      - name: price_text
+        description: "Price as displayed, e.g. 'Bs 95.000' or '$ 149,800'. Listings offered for several operations keep every price: 'Venta: Bs 5.250.000 | Alquiler: Bs 25.000'."
+      - name: price_amount
+        description: "Parsed first price shown (the sale price for sale-and-rent listings), in the unit given by currency."
+      - name: currency
+        description: "'BOB' (bolivianos, shown as Bs) or 'USD' (shown as $)."
+      - name: url
+        description: "Listing detail page URL."
+      - name: thumbnail_url
+        description: "Listing image URL; empty when the site shows its placeholder logo."
+      - name: source_file
+        description: "Stage file the row was read from (METADATA$FILENAME)."
+      - name: batch_timestamp
+        description: "Scrape batch id (YYYYMMDD_HHMMSS) parsed from the file name."
+      - name: loaded_at
+        description: "Timestamp when this dbt model was built."

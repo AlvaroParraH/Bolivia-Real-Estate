@@ -26,5 +26,5 @@ The dbt staging models depend on objects that are not defined here yet (see
 `pipelines/dbt/README.md` for required settings):
 
 - `bronze/storage_integrations/`: Azure storage integration for the scraper container.
-- `bronze/stages/`: external stage over that container (`c21/`, `remax/`, `firmacasas/`).
+- `bronze/stages/`: external stage over that container (`c21/`, `remax/`, `firmacasas/`, `alfa/`).
 - `bronze/file_formats/`: CSV file format for the scraper files.
