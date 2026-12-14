@@ -117,7 +117,7 @@ models:
       - name: listing_id
         description: "Numeric Firmacasas listing id."
       - name: property_category
-        description: "Category, e.g. Casa, Departamento, Terreno, Edificio."
+        description: "Category, e.g. Casa, Departamento, Terreno, Edificio, Depósito (from 2026-12-14). 'Unknown (<id>)' for a category id the scraper has no label for."
       - name: transaction_type
         description: "Venta, Alquiler or Anticretico."
       - name: title

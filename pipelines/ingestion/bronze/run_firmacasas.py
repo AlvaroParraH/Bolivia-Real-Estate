@@ -8,7 +8,13 @@ from pathlib import Path
 from time import perf_counter
 
 from azure_blob_uploader import upload_files_to_azure_blob
-from firmacasas_scraper import export_json, listings_to_dataframe, scrape_listings
+from completeness import report_completeness
+from firmacasas_scraper import (
+    DEFAULT_COMPLETENESS_TOLERANCE,
+    export_json,
+    listings_to_dataframe,
+    scrape_listings,
+)
 
 
 # Project root is three levels above pipelines/ingestion/bronze/; PROJECT_ROOT env var overrides it
@@ -16,8 +22,6 @@ from firmacasas_scraper import export_json, listings_to_dataframe, scrape_listin
 PROJECT_ROOT = Path(os.getenv("PROJECT_ROOT") or Path(__file__).resolve().parents[3])
 DEFAULT_OUTPUT_DIR = PROJECT_ROOT / "data"
 DEFAULT_LOG_FILE = PROJECT_ROOT / "logs" / "processed_files.log"
-DEFAULT_CATEGORY_IDS = tuple(range(1, 11))
-DEFAULT_TYPE_IDS: tuple[int, ...] = ()
 NON_ALNUM_RE = re.compile(r"[^a-z0-9_-]+")
 
 
@@ -69,6 +73,18 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Scrape Firmacasas listings")
     parser.add_argument("--limit", type=int, default=None, help="Optional max number of listings to collect")
     parser.add_argument("--city-id", action="append", type=int, default=None, help="Optional Firmacasas city id filter. Repeat to include multiple cities")
+    parser.add_argument(
+        "--completeness-tolerance",
+        type=float,
+        default=DEFAULT_COMPLETENESS_TOLERANCE,
+        help="Accepted deviation from the listing count reported by the API, as a fraction "
+        "(default 0.05: a count of 100 accepts 95-105)",
+    )
+    parser.add_argument(
+        "--allow-incomplete",
+        action="store_true",
+        help="Do not fail (and still upload) when the scrape is outside the accepted range",
+    )
     parser.add_argument("--output", help="Write results to a file instead of stdout")
     parser.add_argument(
         "--format",
@@ -107,15 +123,20 @@ def main() -> None:
     run_output_dir = output_dir / timestamp
     run_output_dir.mkdir(parents=True, exist_ok=True)
 
+    # No category/type filter: the API returns every category, including new ones.
+    completeness: list[dict] = []
     listings = scrape_listings(
         city_ids=args.city_id,
-        property_category_ids=list(DEFAULT_CATEGORY_IDS),
-        property_type_ids=list(DEFAULT_TYPE_IDS),
         limit=args.limit,
+        completeness=completeness,
+        completeness_tolerance=args.completeness_tolerance,
     )
 
     if not listings:
+        report_completeness(DEFAULT_LOG_FILE, source="firmacasas", run_timestamp=timestamp, completeness=completeness)
         print("No listings found. No files were written.")
+        if not args.allow_incomplete:
+            raise SystemExit("Firmacasas completeness check failed: no listings scraped.")
         return
 
     frame = listings_to_dataframe(listings)
@@ -145,6 +166,10 @@ def main() -> None:
         written_files.append(output_path)
         total_rows_written += len(city_frame)
 
+    completeness_failures = report_completeness(
+        DEFAULT_LOG_FILE, source="firmacasas", run_timestamp=timestamp, completeness=completeness
+    )
+
     ended_at = datetime.now()
     elapsed_seconds = perf_counter() - started_perf
     print(f"Script finished at {ended_at.strftime('%Y-%m-%d %H:%M:%S')}")
@@ -154,6 +179,14 @@ def main() -> None:
         print(f"- {file_path}")
     print(f"Run output directory: {run_output_dir}")
     print(f"Processed-files log updated at {DEFAULT_LOG_FILE}")
+
+    if completeness_failures and not args.allow_incomplete:
+        # Files stay in the local run folder for inspection, but are not uploaded,
+        # and the non-zero exit marks the Airflow task as failed.
+        raise SystemExit(
+            f"Firmacasas completeness check failed (tolerance +/-{args.completeness_tolerance:.0%}); "
+            "not uploading. Use --allow-incomplete to override."
+        )
 
     if args.upload_azure:
         container_name = args.azure_container or os.getenv("AZURE_STORAGE_CONTAINER", "")
