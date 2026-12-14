@@ -4,13 +4,6 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 
-# dbt generated output and local configuration
-pipelines/dbt/target/
-pipelines/dbt/logs/
-pipelines/dbt/dbt_packages/
-pipelines/dbt/.user.yml
-# profiles.yml is committed: it only contains env_var() references, no secrets.
-
 # Airflow local state
 airflow.cfg
 .airflow/

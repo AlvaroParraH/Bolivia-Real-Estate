@@ -2,20 +2,17 @@
 
 Local Airflow 3.1.7 (CeleryExecutor, Postgres, Redis) ported from
 `Bolivia-Real-Estate-ETL/Airflow`. The custom image (`Dockerfile`) adds
-Playwright + Chromium, pandas, azure-storage-blob, dbt-core and dbt-snowflake.
+Playwright + Chromium, pandas and azure-storage-blob.
 
 ## DAG `bolivia_real_estate_pipeline`
 
 `dags/bolivia_real_estate_pipeline.py`, manual trigger only (`schedule=None`):
 
 ```text
-scrape_c21 >> scrape_remax >> scrape_firmacasas >> scrape_alfa >> dbt_deps
-  >> dbt_stg_c21__listings >> dbt_stg_remax__listings >> dbt_stg_firmacasas__listings
-  >> dbt_stg_alfa__listings
+scrape_c21 >> scrape_remax >> scrape_firmacasas >> scrape_alfa
 ```
 
-Scrapers upload to Azure Blob when Azure credentials are present. dbt runs
-with `DBT_TARGET=airflow`, so it uses the `AIRFLOW_SNOWFLAKE_*` variables.
+Scrapers upload to Azure Blob when Azure credentials are present.
 
 ## Configuration
 

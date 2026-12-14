@@ -34,7 +34,7 @@ the whole-site run is faster per page).
 
 | Option | Meaning |
 |---|---|
-| `--format {json,csv}` | Output format. **Default is `json`**; pass `--format csv` for the files dbt reads. |
+| `--format {json,csv}` | Output format. **Default is `json`**; pass `--format csv` for CSV (the Airflow DAG uses CSV). |
 | `--limit N` | Stop after N listings in total (useful for quick tests). |
 | `--output PATH` | Output directory, or `dir/name.ext` to change the directory and file base name. Default: `<project root>/data`. |
 | `--upload-azure` | Upload the files written in this run to Azure Blob Storage. |
@@ -117,8 +117,8 @@ search), which dropped 605 Santa Cruz listings in the 2026-12-12 batch.
   contain apartments, land, commercial properties and rentals.
 - Run log: `<project root>/logs/processed_files.log` (one line per file, plus
   RE/MAX pagination and Azure upload events).
-- Azure Blob: `<container>/<source>/<batch>/<file>`. The dbt staging models
-  read `c21/`, `remax/`, `firmacasas/` and `alfa/` from this layout.
+- Azure Blob: `<container>/<source>/<batch>/<file>`, with sources `c21/`,
+  `remax/`, `firmacasas/` and `alfa/`.
 - `PROJECT_ROOT` env var overrides the root used for `data/` and `logs/` (the
   Airflow DAG sets it to the container mount).
 
@@ -134,7 +134,8 @@ search), which dropped 605 Santa Cruz listings in the 2026-12-12 batch.
 
 ## CSV columns
 
-Column order matters: the dbt staging models read the files by position.
+Column order is stable per source; keep it that way so downstream loaders
+can read the files by position.
 
 | Column | C21 | RE/MAX | Firmacasas | Notes |
 |---|:-:|:-:|:-:|---|
@@ -163,8 +164,7 @@ Column order matters: the dbt staging models read the files by position.
 | `agent_phone` | | | 21 | **Personal data** |
 
 C21 files do not contain the `map_google_url`, `map_latitude` and
-`map_longitude` columns while map enrichment is disabled; the dbt model reads
-those positions as NULL.
+`map_longitude` columns while map enrichment is disabled.
 
 ## Data notes
 

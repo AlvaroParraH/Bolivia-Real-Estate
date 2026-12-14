@@ -12,9 +12,7 @@ USER airflow
 RUN pip install --no-cache-dir \
     playwright \
     azure-storage-blob \
-    pandas \
-    dbt-core \
-    dbt-snowflake
+    pandas
 
 USER root
 

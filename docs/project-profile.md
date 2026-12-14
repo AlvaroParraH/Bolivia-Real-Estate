@@ -22,7 +22,7 @@ row-level data here.
   ownership for each environment; use the approved local authentication
   mechanism without recording connection values here.
 - Data classification, retention, masking, sharing, and consumer access rules.
-- dbt adapter/version, profile strategy, selected models, and deployment owner.
+- Transformation tool for Silver/Gold (dbt was removed on 2026-12-14).
 - Airflow runtime, provider versions, authentication, and release process.
 - Testing, CI/CD approvals, rollback, and operational monitoring.
 
@@ -30,14 +30,9 @@ row-level data here.
 
 - 2026-12-12: ported scrapers, Airflow DAG and dbt staging models from the
   previous `Bolivia-Real-Estate-ETL` project into the `pipelines/` layout.
-- Flow: scrapers -> CSV in `data/<batch>/` -> Azure Blob (`<source>/<batch>/`)
-  -> Snowflake external stage -> dbt staging tables `stg_<source>__listings`.
+- Flow: scrapers -> CSV in `data/<batch>/` -> Azure Blob (`<source>/<batch>/`).
 - Connection settings come from the project-root `.env` (`.env.example` lists
-  the names). dbt `profiles.yml` holds only `env_var()` references; targets
-  `dev` (local) and `airflow` (containers).
-- The external stage, file format and storage integration were created
-  manually in the previous project and are not yet in
-  `infra/snowflake/migrations/`.
+  the names).
 - Firmacasas agent columns are kept and documented as PII; masking policy TBD.
 - 2026-12-12: first full local scrape: C21 4,789, RE/MAX 1,026, Firmacasas
   718 listings. RE/MAX runner fixed to write one file per city (previously
@@ -55,26 +50,22 @@ row-level data here.
   made only of duplicates.
 - 2026-12-14: added ALFA Inmobiliaria (alfa.bo): one search per site property
   type (7 searches, ~5,100 listings), same +/-5% completeness check against
-  "N propiedades encontradas", staging model `stg_alfa__listings`. Reads only
+  "N propiedades encontradas". Reads only
   public result pages, checks robots.txt and waits 1-2 s between requests.
 - 2026-12-14: Firmacasas no longer filters on categories 1-10 (missed
   category 11, Depósito, 6 of 723 listings) and now has the same +/-5%
   completeness check against the API `count`.
+- 2026-12-14: removed dbt (project, staging models, Airflow tasks and
+  dependencies); it will not be used. The pipeline ends at the CSV files in
+  Azure Blob; the old models remain in git history (PR #4 and earlier).
 
 ## Open issues
 
-- Local `.env` Snowflake values must point at the real-estate database and a
-  least-privilege dbt role (not an administrator role).
-- External stage, CSV file format and Azure storage integration do not yet
-  exist in the current Snowflake account and are not in `infra/snowflake/migrations/`.
 - No masking policy on Firmacasas `agent_name` / `agent_phone`.
 - C21 map columns are empty (detail-page enrichment disabled in the scraper).
 - C21 searches cover 5 type/operation combinations in 8 departments; Pando,
   commercial property types and land for rent are not scraped.
 - ALFA cards show one area without saying land or built; prices mix BOB and
   USD (see `currency`).
-- Older staging models cast areas and prices with `try_to_number` without a
-  scale, which rounds to whole numbers (e.g. 203.37 -> 203); `stg_alfa__listings` uses
-  scale 2.
-- No dbt tests, intermediate or Gold models; no schedule on
-  the Airflow DAG (manual trigger only).
+- No transformation layer (Silver/Gold) yet; no schedule on the Airflow DAG
+  (manual trigger only).
