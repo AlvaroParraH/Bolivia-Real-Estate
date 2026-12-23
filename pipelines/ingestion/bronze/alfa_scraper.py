@@ -6,6 +6,11 @@ paginated grid of 12 listing cards per page and a results indicator such as
 (tipo_inmueble_id), which labels every listing with a reliable type and gives a
 site-reported total per search for the completeness check.
 
+The site serves at most 50 pages (600 listings) per search: since December
+2026 every page number past 50 returns page 50 again. A search reporting more
+than that is split by department (departamento_id) and then by halving the
+price range (precio_min/precio_max) until every piece fits under the cap.
+
 Only public listing pages are read. robots.txt disallows /api/ (not used) and is
 checked before crawling; requests are spaced by a random 1-2 s delay.
 """
@@ -43,6 +48,25 @@ DEFAULT_MIN_DELAY_MS = 1000
 DEFAULT_MAX_DELAY_MS = 2000
 RESULTS_PER_PAGE = 12
 DEFAULT_MAX_PAGES = 400
+# alfa.bo serves pages 1-50 only; any later page number returns page 50 again.
+SITE_MAX_PAGES = 50
+MAX_RESULTS_PER_SEARCH = SITE_MAX_PAGES * RESULTS_PER_PAGE
+# First price cut when a department is still above the cap. Prices are raw
+# numbers in each listing's currency (Bs or USD); the filter compares them as is.
+INITIAL_PRICE_SPLIT = 100_000
+
+# Values of the site's "Ciudad / Departamento" filter (departamento_id).
+DEPARTMENTS = {
+    1: "Chuquisaca",
+    2: "La Paz",
+    3: "Cochabamba",
+    4: "Oruro",
+    5: "Potosí",
+    6: "Tarija",
+    7: "Santa Cruz",
+    8: "Beni",
+    9: "Pando",
+}
 
 # Values of the site's "Tipo Inmueble" filter (tipo_inmueble_id).
 PROPERTY_TYPES = {
@@ -250,8 +274,8 @@ def parse_results_page(html: str) -> tuple[list[str], int | None, int | None]:
     return ARTICLE_RE.findall(grid), total, last_page
 
 
-def build_search_url(type_id: int, page: int = 1) -> str:
-    params = {"tipo_inmueble_id": type_id}
+def build_search_url(type_id: int, page: int = 1, filters: dict[str, int] | None = None) -> str:
+    params: dict[str, int] = {"tipo_inmueble_id": type_id, **(filters or {})}
     if page > 1:
         params["page"] = page
     return f"{SEARCH_URL}?{urlencode(params)}"
@@ -284,6 +308,68 @@ def assert_allowed_by_robots(urls: list[str]) -> None:
         raise RuntimeError(f"robots.txt disallows: {', '.join(blocked)}")
 
 
+def split_filters(filters: dict[str, int]) -> list[dict[str, int]]:
+    """Narrower searches that together cover ``filters``; empty when it cannot be split.
+
+    First by department, then by halving the price range. Price bounds are
+    inclusive on both sides, so a listing priced exactly at a cut appears in
+    both halves; it is kept once (by id).
+    """
+    if "departamento_id" not in filters:
+        return [{**filters, "departamento_id": dep_id} for dep_id in DEPARTMENTS]
+    low = filters.get("precio_min", 0)
+    high = filters.get("precio_max")
+    if high is None:
+        middle = max(low * 2, low + INITIAL_PRICE_SPLIT)
+        return [{**filters, "precio_min": low, "precio_max": middle}, {**filters, "precio_min": middle}]
+    if high - low < 2:
+        return []
+    middle = (low + high) // 2
+    return [{**filters, "precio_min": low, "precio_max": middle}, {**filters, "precio_min": middle, "precio_max": high}]
+
+
+def _collect_search(
+    type_id: int,
+    filters: dict[str, int],
+    stats: dict[str, int],
+    *,
+    first_page: tuple[list[str], int | None, int | None] | None = None,
+    max_pages: int,
+) -> list[str]:
+    """Card HTML for every listing of one search, splitting it while it is above the site cap."""
+    if first_page is None:
+        _random_delay()
+        first_page = parse_results_page(_request_html(build_search_url(type_id, 1, filters)))
+        stats["pages"] += 1
+    cards, total, last_page = first_page
+
+    if total is not None and total > MAX_RESULTS_PER_SEARCH:
+        narrower = split_filters(filters)
+        if narrower:
+            stats["splits"] += 1
+            collected: list[str] = []
+            for child in narrower:
+                collected.extend(_collect_search(type_id, child, stats, max_pages=max_pages))
+            return collected
+        print(f"WARNING: cannot split {build_search_url(type_id, 1, filters)} below {MAX_RESULTS_PER_SEARCH} results")
+
+    collected = list(cards)
+    previous = cards
+    page = 2
+    while cards and last_page is not None and page <= min(last_page, max_pages):
+        _random_delay()
+        cards, _, _ = parse_results_page(_request_html(build_search_url(type_id, page, filters)))
+        stats["pages"] += 1
+        if not cards or cards == previous:
+            # Past the site cap the same page comes back; stop instead of re-reading it.
+            break
+        collected.extend(cards)
+        previous = cards
+        page += 1
+    stats["leaf_searches"] += 1
+    return collected
+
+
 def scrape_listings(
     *,
     type_ids: tuple[int, ...] | list[int] = DEFAULT_TYPE_IDS,
@@ -292,10 +378,12 @@ def scrape_listings(
     completeness: list[dict] | None = None,
     completeness_tolerance: float = DEFAULT_COMPLETENESS_TOLERANCE,
 ) -> list[Listing]:
-    """Scrape every page of each property-type search.
+    """Scrape every listing of each property-type search.
 
-    One record per search is appended to ``completeness`` (rows read vs. the
-    site total, before de-duplication).
+    A search above the site's 600-result cap is split into narrower searches
+    (see ``split_filters``). One completeness record per property type is
+    appended to ``completeness``: the unique listings found for that type are
+    checked against the total the site reports for the unfiltered type search.
     """
     insert_datetime = datetime.now(timezone.utc).isoformat()
     assert_allowed_by_robots([build_search_url(type_id) for type_id in type_ids])
@@ -303,42 +391,36 @@ def scrape_listings(
     listings: list[Listing] = []
     seen: set[str] = set()
 
-    for type_id in type_ids:
+    for index, type_id in enumerate(type_ids):
+        if index:
+            _random_delay()
         property_type = PROPERTY_TYPES[type_id]
         search_url = build_search_url(type_id)
-        expected: int | None = None
-        last_page: int | None = None
-        rows_read = 0
-        unique_in_search = 0
-        pages = 0
+        first_page = parse_results_page(_request_html(search_url))
+        expected, last_page = first_page[1], first_page[2]
+        print(f"Search '{property_type}': {expected} listings reported, {last_page} page(s)")
+
+        stats = {"pages": 1, "splits": 0, "leaf_searches": 0}
+        cards = _collect_search(type_id, {}, stats, first_page=first_page, max_pages=max_pages)
+        if stats["splits"]:
+            print(
+                f"Search '{property_type}': above the {MAX_RESULTS_PER_SEARCH}-result site cap, "
+                f"split into {stats['leaf_searches']} narrower searches"
+            )
+
+        in_type: set[str] = set()
         limited = False
-
-        page = 1
-        while page <= max_pages:
-            if pages:
-                _random_delay()
-            cards, total, page_last = parse_results_page(_request_html(build_search_url(type_id, page)))
-            pages += 1
-            if page == 1:
-                expected, last_page = total, page_last
-                print(f"Search '{property_type}': {expected} listings reported, {last_page} page(s)")
-            if not cards:
-                break
-
-            rows_read += len(cards)
-            for card in cards:
-                listing = parse_card(card, property_type=property_type, insert_datetime=insert_datetime)
-                if listing is None or listing.property_id in seen:
-                    continue
+        for card in cards:
+            listing = parse_card(card, property_type=property_type, insert_datetime=insert_datetime)
+            if listing is None or listing.property_id in in_type:
+                continue
+            in_type.add(listing.property_id)
+            if listing.property_id not in seen:
                 seen.add(listing.property_id)
                 listings.append(listing)
-                unique_in_search += 1
-                if limit is not None and len(listings) >= limit:
-                    limited = True
-                    break
-            if limited or (last_page is not None and page >= last_page):
+            if limit is not None and len(listings) >= limit:
+                limited = True
                 break
-            page += 1
 
         if completeness is not None:
             completeness.append(
@@ -347,16 +429,16 @@ def scrape_listings(
                     city=property_type,
                     heading=f"{expected} propiedades encontradas ({property_type})",
                     expected=expected,
-                    scraped=unique_in_search,
-                    rows_read=rows_read,
-                    pages=pages,
+                    scraped=len(in_type),
+                    rows_read=len(cards),
+                    pages=stats["pages"],
                     tolerance=completeness_tolerance,
                     limited=limited,
+                    validate_unique=True,
                 )
             )
         if limited:
             break
-        _random_delay()
 
     return listings
 

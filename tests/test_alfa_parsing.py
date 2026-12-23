@@ -122,6 +122,10 @@ class ParseResultsPageTest(unittest.TestCase):
     def test_search_urls(self) -> None:
         self.assertEqual(alfa_scraper.build_search_url(3), "https://alfa.bo/propiedades?tipo_inmueble_id=3")
         self.assertEqual(alfa_scraper.build_search_url(3, 2), "https://alfa.bo/propiedades?tipo_inmueble_id=3&page=2")
+        self.assertEqual(
+            alfa_scraper.build_search_url(1, 3, {"departamento_id": 3, "precio_min": 0, "precio_max": 100000}),
+            "https://alfa.bo/propiedades?tipo_inmueble_id=1&departamento_id=3&precio_min=0&precio_max=100000&page=3",
+        )
 
     def test_types_cover_the_site_filter(self) -> None:
         self.assertEqual(alfa_scraper.DEFAULT_TYPE_IDS, (1, 2, 3, 4, 5, 6, 7))

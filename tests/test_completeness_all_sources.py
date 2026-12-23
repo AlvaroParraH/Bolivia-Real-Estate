@@ -89,5 +89,91 @@ class AlfaCompletenessTests(unittest.TestCase):
         self.assertEqual(record["status"], "limited")
 
 
+    def test_repeated_pages_fail_the_check(self):
+        # The site cap: past the last real page the same page is served again.
+        # Rows read still match the total, but unique listings do not.
+        repeated = [f"z{i}" for i in range(12)]
+        pages = {1: [f"a{i}" for i in range(12)], 2: repeated, 3: repeated, 4: repeated}
+        (record,) = self._scrape(pages, total=48)
+        self.assertEqual(record["scraped"], 24)
+        self.assertEqual(record["status"], "below_range")
+
+
+class AlfaSiteCapTests(unittest.TestCase):
+    """ALFA: searches above the 600-result cap are split until each piece fits."""
+
+    def test_split_order_department_then_price(self):
+        by_department = alfa_scraper.split_filters({})
+        self.assertEqual([f["departamento_id"] for f in by_department], list(alfa_scraper.DEPARTMENTS))
+        self.assertEqual(
+            alfa_scraper.split_filters({"departamento_id": 3}),
+            [
+                {"departamento_id": 3, "precio_min": 0, "precio_max": 100_000},
+                {"departamento_id": 3, "precio_min": 100_000},
+            ],
+        )
+        self.assertEqual(
+            alfa_scraper.split_filters({"departamento_id": 3, "precio_min": 100_000}),
+            [
+                {"departamento_id": 3, "precio_min": 100_000, "precio_max": 200_000},
+                {"departamento_id": 3, "precio_min": 200_000},
+            ],
+        )
+        self.assertEqual(
+            alfa_scraper.split_filters({"departamento_id": 3, "precio_min": 0, "precio_max": 100_000}),
+            [
+                {"departamento_id": 3, "precio_min": 0, "precio_max": 50_000},
+                {"departamento_id": 3, "precio_min": 50_000, "precio_max": 100_000},
+            ],
+        )
+        self.assertEqual(alfa_scraper.split_filters({"departamento_id": 3, "precio_min": 5, "precio_max": 6}), [])
+
+    def test_large_search_is_split_and_complete(self):
+        # 700 listings for the type: 650 in Cochabamba (still above the cap, so
+        # split by price) and 50 in Santa Cruz; one listing sits on the price cut.
+        cochabamba_low = [f"cbb{i}" for i in range(325)]
+        cochabamba_high = ["cbb324"] + [f"cbb{i}" for i in range(325, 650)]
+        santa_cruz = [f"scz{i}" for i in range(50)]
+        searches = {
+            (): 700,
+            (("departamento_id", "3"),): cochabamba_low + cochabamba_high[1:],
+            (("departamento_id", "3"), ("precio_max", "100000"), ("precio_min", "0")): cochabamba_low,
+            (("departamento_id", "3"), ("precio_min", "100000")): cochabamba_high,
+            (("departamento_id", "7"),): santa_cruz,
+        }
+
+        def fake_parse_results_page(url: str):
+            from urllib.parse import parse_qsl, urlsplit
+
+            params = dict(parse_qsl(urlsplit(url).query))
+            params.pop("tipo_inmueble_id")
+            page = int(params.pop("page", 1))
+            listing_ids = searches.get(tuple(sorted(params.items())), [])
+            if isinstance(listing_ids, int):  # unfiltered search: only its total matters
+                return [f"top{i}" for i in range(12)], listing_ids, 59
+            total = len(listing_ids)
+            last_page = max(1, -(-total // 12))
+            capped = min(page, alfa_scraper.SITE_MAX_PAGES)
+            return listing_ids[(capped - 1) * 12 : capped * 12], total, last_page
+
+        completeness: list[dict] = []
+        with (
+            mock.patch.object(alfa_scraper, "assert_allowed_by_robots"),
+            mock.patch.object(alfa_scraper, "_random_delay"),
+            mock.patch.object(alfa_scraper, "_request_html", side_effect=lambda url: url),
+            mock.patch.object(alfa_scraper, "parse_results_page", side_effect=fake_parse_results_page),
+            mock.patch.object(alfa_scraper, "parse_card", side_effect=lambda card, **_: SimpleNamespace(property_id=card)),
+        ):
+            listings = alfa_scraper.scrape_listings(type_ids=(1,), completeness=completeness)
+
+        ids = {listing.property_id for listing in listings}
+        self.assertEqual(len(ids), 700)
+        self.assertFalse(any(listing_id.startswith("top") for listing_id in ids))
+        (record,) = completeness
+        self.assertEqual(record["status"], "ok")
+        self.assertEqual(record["scraped"], 700)
+        self.assertEqual(record["duplicates"], 1)  # the listing on the price cut
+
+
 if __name__ == "__main__":
     unittest.main()

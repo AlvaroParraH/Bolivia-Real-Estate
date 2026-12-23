@@ -92,3 +92,9 @@ row-level data here.
   USD (see `currency`).
 - No transformation layer (Silver/Gold) yet; no schedule on the Airflow DAG
   (manual trigger only).
+- 2026-12-23: alfa.bo now serves at most 50 pages (600 listings) per search;
+  later page numbers repeat page 50. The 2026-12-23 ALFA batch kept 2,819 of
+  ~5,100 listings yet passed the check (it counted rows, not unique listings)
+  and was moved to `archive/alfa/20261223_111843_incomplete/`. The scraper now
+  splits searches above the cap by department, then by price range, and ALFA
+  validates unique listings per property type.

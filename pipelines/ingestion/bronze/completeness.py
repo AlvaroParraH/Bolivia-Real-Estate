@@ -65,6 +65,7 @@ def build_record(
     tolerance: float,
     limited: bool,
     rows_read: int | None = None,
+    validate_unique: bool = False,
 ) -> dict[str, object]:
     """Validate one search and return the record stored in the completeness list.
 
@@ -72,8 +73,12 @@ def build_record(
     de-duplication. When given, it is what gets validated against ``expected``,
     because the site's total counts rows (RE/MAX lists a property once per
     presenting agent), while ``scraped`` counts unique listings kept.
+
+    ``validate_unique`` validates ``scraped`` instead, for sites whose total
+    counts unique listings (ALFA): there, repeated rows mean pages were served
+    twice, not that a listing has several agents.
     """
-    validated = scraped if rows_read is None else rows_read
+    validated = scraped if rows_read is None or validate_unique else rows_read
     duplicates = None if rows_read is None else rows_read - scraped
     check = validate_completeness(expected, validated, tolerance=tolerance, limited=limited)
     accepted = (
