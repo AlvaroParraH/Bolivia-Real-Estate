@@ -8,7 +8,7 @@ collect) and a runner script (CLI). All runners publish through `publish.py`.
 | Century 21 (c21.com.bo) | `c21_scraper.py` | `run_c21.py` | Playwright (headless Chromium) | 40 search pages: 8 departments x {house, house in condominium, apartment, land} x {sale, rent} |
 | RE/MAX (remax.bo) | `remax_scraper.py` | `run_remax.py` | Playwright, reads the server-rendered page data | Whole site (`/search/`): every property and transaction type, all of Bolivia (~5,750 listings). `--scope categories` instead runs 8 searches: houses/apartments/land for sale and rent, houses/apartments in anticretico |
 | Firmacasas (firmacasas.com) | `firmacasas_scraper.py` | `run_firmacasas.py` | Public JSON API | Everything: no category or transaction-type filter, so all categories (including `Depósito`, and any category the site adds later, labelled `Unknown (<id>)`) and sale, rent and anticretico, all cities |
-| ALFA (alfa.bo) | `alfa_scraper.py` | `run_alfa.py` | Plain HTTP, parses the server-rendered results grid (no browser) | 7 searches, one per site property type (Departamento, Casa, Terreno, Oficina, Local Comercial, Galpón o Industrial, Otro); together they cover the whole catalogue (~5,100 listings) |
+| ALFA (alfa.bo) | `alfa_scraper.py` | `run_alfa.py` | Plain HTTP, parses the server-rendered results grid (no browser) | 7 searches, one per site property type (Departamento, Casa, Terreno, Oficina, Local Comercial, Galpón o Industrial, Otro); together they cover the whole catalogue (~5,100 listings). A type above the site's 600-result cap is split by department and price range ([site cap](#alfa-600-result-site-cap)) |
 
 Shared modules:
 
@@ -39,7 +39,8 @@ own; leaving out `--env-file` does **not** keep a run away from Azure. Use
 `--no-upload` for any run that must not upload.
 
 Typical full-run duration: C21 ~8 min, Firmacasas ~1.5 min, ALFA ~15 min
-(about 430 pages with a deliberate 1-2 s pause between requests), RE/MAX ~7 min
+(about 430 pages plus a few dozen split-search first pages, with a deliberate
+1-2 s pause between requests), RE/MAX ~7 min
 for 52 pages before 2026-12-13 (pages no longer wait for the map to load, so
 the whole-site run is faster per page).
 
@@ -78,13 +79,15 @@ count with `validate_completeness()` in `completeness.py`:
 - **ALFA:** the results indicator `5105 propiedades encontradas` above the
   filtered grid (12 listings per page), per property-type search. The
   unfiltered `/propiedades` page shows carousels instead of the grid, which
-  is why the scraper always filters by type.
+  is why the scraper always filters by type. ALFA's total counts unique
+  listings, so ALFA validates **unique** listings per type, not rows read
+  (see [ALFA: 600-result site cap](#alfa-600-result-site-cap)).
 - **Firmacasas:** `count` in the filter API response (10 listings per page),
   for the same filter the scraper sends (none by default; `--city-id` narrows
   both). Until 2026-12-14 the scraper filtered on categories 1-10 and missed
   category 11 (`Depósito`, 6 listings).
 
-**What is validated:** the number of result **rows** the site returned
+**What is validated** (C21, RE/MAX, Firmacasas): the number of result **rows** the site returned
 (before de-duplication), because that is what the site's total counts. RE/MAX
 lists a property once per presenting agent, so a shared listing appears as 2-3
 rows with the same id (e.g. 5,762 rows = 5,642 unique listings on
@@ -110,6 +113,27 @@ accepts 95-105 listings; small totals effectively require an exact match.
 If any search is `below_range`, `above_range` or `unknown`, nothing is
 uploaded and the runner exits with an error, so the Airflow task fails.
 `--allow-incomplete` overrides this.
+
+### ALFA: 600-result site cap
+
+Since December 2026 alfa.bo serves only pages 1-50 of a search (600
+listings); every later page number returns page 50 again. The 2026-12-23 run
+read the right number of rows but kept only 600 unique listings for each of
+Departamento, Terreno, Casa and Local Comercial (2,819 of ~5,100), and still
+passed because the check counted rows. That batch was moved to
+`archive/alfa/20261223_111843_incomplete/` in the container.
+
+The scraper now:
+
+- splits any search that reports more than 600 listings, first by department
+  (`departamento_id` 1-9) and then by halving the price range
+  (`precio_min`/`precio_max`, starting at 100,000) until each piece fits.
+  Price bounds are inclusive, so a listing priced exactly at a cut is read
+  twice and kept once. Prices are compared as raw numbers in each listing's
+  currency (Bs or USD);
+- stops paginating when a page repeats the previous one;
+- validates the unique listings found per property type against the total of
+  the unfiltered type search, so repeated pages fail the check.
 
 ### Publishing: upload only when the check passes
 
