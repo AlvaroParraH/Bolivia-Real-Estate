@@ -16,9 +16,9 @@ Collect and analyze Bolivian real estate listings and prices
 | Path | Contents |
 |---|---|
 | `pipelines/ingestion/bronze/` | Scrapers and runners ([README](pipelines/ingestion/bronze/README.md)) |
-| `pipelines/dbt/models/silver/{staging,intermediate}/`, `pipelines/dbt/models/gold/marts/` | Silver and Gold layer folders from the original scaffold; empty for now (no transformation tool chosen) |
+| `pipelines/dbt/` | dbt project for Silver and Gold, run as a dbt Project on Snowflake ([README](pipelines/dbt/README.md)) |
 | `pipelines/orchestration/airflow/` | Local Airflow (Docker) and the pipeline DAG ([README](pipelines/orchestration/airflow/README.md)) |
-| `infra/snowflake/governance/` | Roles, grants, ownership SQL (empty so far) |
+| `infra/snowflake/governance/` | Roles, grants and setup SQL (ingestor, transformer, MCP server) |
 | `infra/snowflake/migrations/` | Snowflake objects by layer and type ([README](infra/snowflake/migrations/README.md)) |
 | `tests/` | Python unit tests ([README](tests/README.md)) |
 | `docs/project-profile.md` | Project context, decisions and open issues |
@@ -70,8 +70,8 @@ Airflow: see `pipelines/orchestration/airflow/README.md`.
 ## Status and known issues
 
 - Scrapers: working locally (first full run 2026-12-12: 6,533 listings).
-- Transformation layer: none yet. The dbt staging models were removed on
-  2026-12-14; the pipeline currently ends at the Parquet files in Azure Blob.
+- Transformation layer: dbt on Snowflake (`pipelines/dbt/`), started
+  2026-12-24 with the C21 Silver model; other sources and Gold to follow.
 - Airflow: ported, not yet started in this project; set `AIRFLOW_UID` in `.env`.
 - Tests: Python unit tests for the scrapers and completeness checks (`tests/`).
 

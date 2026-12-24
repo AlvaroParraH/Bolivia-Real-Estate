@@ -1,0 +1,43 @@
+name: bolivia_real_estate
+version: "1.0.0"
+config-version: 2
+profile: bolivia_real_estate
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+vars:
+  # Fixed BOB per USD rate used to convert boliviano prices.
+  usd_bob_rate: 12
+  # Plausibility limits for IS_PRICE_PLAUSIBLE (USD); rows outside keep their price but are flagged.
+  min_sale_price_usd: 5000
+  min_rent_price_usd: 50
+  max_rent_price_usd: 10000
+  # Built areas above this (m2) are treated as entry errors for PRICE_USD_PER_M2.
+  max_built_m2: 100000
+
+models:
+  bolivia_real_estate:
+    # Model and column descriptions become Snowflake comments.
+    +persist_docs:
+      relation: true
+      columns: true
+    silver:
+      +schema: SILVER
+      staging:
+        # One cleaned view per Bronze table; cheap at current volumes (~5k rows per batch).
+        +materialized: view
+        +tags: ["silver", "staging"]
+      intermediate:
+        +materialized: view
+        +tags: ["silver", "intermediate"]
+    gold:
+      +schema: GOLD
+      marts:
+        +materialized: table
+        +tags: ["gold"]
