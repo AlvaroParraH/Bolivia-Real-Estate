@@ -17,4 +17,5 @@ package = false
 dev = [
     "dbt-core==1.12.3",
     "dbt-snowflake>=1.12.6",
+    "sqlfluff>=4.6.1",
 ]
