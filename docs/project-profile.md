@@ -22,7 +22,6 @@ row-level data here.
   ownership for each environment; use the approved local authentication
   mechanism without recording connection values here.
 - Data classification, retention, masking, sharing, and consumer access rules.
-- Transformation tool for Silver/Gold (dbt was removed on 2026-12-14).
 - Airflow runtime, provider versions, authentication, and release process.
 - Testing, CI/CD approvals, rollback, and operational monitoring.
 
@@ -90,8 +89,8 @@ row-level data here.
   commercial property types and land for rent are not scraped.
 - ALFA cards show one area without saying land or built; prices mix BOB and
   USD (see `currency`).
-- No transformation layer (Silver/Gold) yet; no schedule on the Airflow DAG
-  (manual trigger only).
+- Silver covers C21 only so far; no Gold models; no schedule on the Airflow
+  DAG (manual trigger only).
 - 2026-12-23: alfa.bo now serves at most 50 pages (600 listings) per search;
   later page numbers repeat page 50. The 2026-12-23 ALFA batch kept 2,819 of
   ~5,100 listings yet passed the check (it counted rows, not unique listings)
@@ -119,3 +118,13 @@ row-level data here.
   scrapers. The account time zone is America/Los_Angeles: convert
   `INSERT_DATETIME` in Silver. The July 2026 batches and the archived
   incomplete ALFA batch were no longer in the container on 2026-12-23.
+- 2026-12-24: dbt is back for Silver and Gold, now as a dbt Project on
+  Snowflake (reverses the 2026-12-14 removal). Project in `pipelines/dbt/`
+  (dbt 2.0.0, the Fusion engine, on Snowflake; dbt Core 1.12.3
+  locally for `dbt parse --use-v2-parser`; no packages), deployed with `snow dbt deploy` as object
+  `BOLIVIA_REAL_ESTATE.SILVER.BOLIVIA_REAL_ESTATE_DBT` and run as role
+  `REAL_ESTATE_DEV_TRANSFORMER` (SELECT on Bronze, CREATE VIEW/TABLE in SILVER
+  and GOLD) on `COMPUTE_WH`. `profiles.yml` holds no credentials. Models build
+  in the schema named by `+schema` (custom `generate_schema_name`). First model:
+  `SILVER.STG_C21__LISTINGS` (view; one row per listing per batch). BOB prices
+  convert to USD at the fixed `usd_bob_rate` variable (12).

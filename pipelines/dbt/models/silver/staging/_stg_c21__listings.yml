@@ -1,0 +1,92 @@
+version: 2
+
+models:
+  - name: stg_c21__listings
+    description: >
+      Silver: Century 21 (c21.com.bo) listings, cleaned and typed. One row per listing per scrape
+      batch (grain LISTING_ID x BATCH_ID), built by dbt as a view over BRONZE.RAW_C21_LISTINGS.
+      Covers 8 departments (no Pando), houses, apartments and land; commercial property is not scraped.
+    data_tests:
+      - unique:
+          arguments:
+            column_name: "listing_id || '|' || batch_id"
+    columns:
+      - name: source
+        description: "Source site code, always 'c21'."
+      - name: listing_id
+        description: "Century 21 listing id; with BATCH_ID identifies a row."
+        data_tests:
+          - not_null
+      - name: batch_id
+        description: "Scrape batch (YYYYMMDD_HHMMSS, local run time) from the Azure Blob folder name."
+        data_tests:
+          - not_null
+      - name: scraped_at_utc
+        description: "When the scraper captured the listing, UTC."
+      - name: department
+        description: "Bolivian department, official name (e.g. 'Santa Cruz', 'Potosí'), from the search the listing came from."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["Chuquisaca", "La Paz", "Cochabamba", "Oruro", "Potosí", "Tarija", "Santa Cruz", "Beni", "Pando"]
+      - name: location_text
+        description: "Free-text neighbourhood/location as shown on the card."
+      - name: property_type
+        description: "Normalized type: casa, departamento (includes penthouse), terreno, or otro."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["casa", "departamento", "terreno", "otro"]
+      - name: operation
+        description: "Normalized operation: venta (sale), alquiler (rent) or anticretico."
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: property_type_raw
+        description: "Type and operation as shown by C21, e.g. 'Departamento en venta'."
+      - name: price_text
+        description: "Price as displayed, e.g. '477.011 USD' or 'consultar'."
+      - name: price_amount
+        description: "Price in PRICE_CURRENCY; NULL when the price is on request."
+      - name: price_currency
+        description: "USD or BOB, read from PRICE_TEXT; NULL when there is no price."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["USD", "BOB"]
+      - name: price_usd
+        description: "Price in US dollars; BOB prices divided by the usd_bob_rate dbt variable (12)."
+      - name: is_price_plausible
+        description: >
+          FALSE for likely placeholder or mis-entered prices: sale under 5,000 USD, rent under 50 or
+          over 10,000 USD/month (dbt vars min_sale_price_usd, min_rent_price_usd, max_rent_price_usd).
+          NULL when there is no price. Filter on TRUE for price statistics.
+      - name: land_m2
+        description: "Land area, square metres; NULL when missing or 0."
+      - name: built_m2
+        description: "Built area, square metres; NULL when missing or 0."
+      - name: price_usd_per_m2
+        description: >
+          PRICE_USD per square metre of land (terreno) or built area (other types). NULL when the price
+          is not plausible or the built area exceeds max_built_m2 (100,000). Mixes sale and rent: filter on OPERATION.
+      - name: bedrooms
+        description: "Bedrooms."
+      - name: bathrooms
+        description: "Bathrooms."
+      - name: parking_spaces
+        description: "Parking spaces."
+      - name: title
+        description: "Listing title."
+      - name: url
+        description: "Listing page on c21.com.bo."
+      - name: thumbnail_url
+        description: "Listing thumbnail image."
+      - name: source_file
+        description: "Stage path of the Parquet file the row came from (c21/<batch>/<file>.parquet)."
+      - name: source_file_row_number
+        description: "Row number within SOURCE_FILE."
+      - name: loaded_at
+        description: "When the row was loaded into Bronze."

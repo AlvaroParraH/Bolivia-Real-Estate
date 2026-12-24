@@ -1,0 +1,17 @@
+# Profile for dbt Projects on Snowflake. Contains no credentials: runs execute inside Snowflake as the
+# calling user, so account and user are placeholders that Snowflake ignores. The role below defines what
+# a run can read and build (see infra/snowflake/governance/real_estate_dev_transformer.sql).
+# Locally, use this profile only for `dbt parse` (no connection); build and test run in Snowflake.
+bolivia_real_estate:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: not_used
+      user: not_used
+      role: REAL_ESTATE_DEV_TRANSFORMER
+      warehouse: COMPUTE_WH
+      database: BOLIVIA_REAL_ESTATE
+      schema: SILVER
+      threads: 4
+      query_tag: bolivia_real_estate_dbt_dev

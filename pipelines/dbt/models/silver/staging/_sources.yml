@@ -1,0 +1,28 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: >
+      Raw scraper snapshots loaded by COPY INTO from Azure Blob
+      (infra/snowflake/migrations/bronze/pipelines/load_bronze_listings.sql).
+      Append-only: one row per listing per scrape batch; grain is source id x _BATCH_ID.
+    database: BOLIVIA_REAL_ESTATE
+    schema: BRONZE
+    config:
+      loaded_at_field: _LOADED_AT
+      freshness:
+        warn_after: {count: 10, period: day}
+        error_after: {count: 21, period: day}
+    tables:
+      - name: raw_c21_listings
+        identifier: RAW_C21_LISTINGS
+        description: "Century 21 Bolivia (c21.com.bo): 5 type/operation searches in 8 departments (no Pando)."
+      - name: raw_remax_listings
+        identifier: RAW_REMAX_LISTINGS
+        description: "RE/MAX Bolivia (remax.bo): whole-site search; a listing can repeat per presenting agent."
+      - name: raw_alfa_listings
+        identifier: RAW_ALFA_LISTINGS
+        description: "ALFA Inmobiliaria (alfa.bo): prices in BOB or USD; one unlabeled area per card."
+      - name: raw_firmacasas_listings
+        identifier: RAW_FIRMACASAS_LISTINGS
+        description: "Firmacasas public API. AGENT_NAME and AGENT_PHONE are personal data."
