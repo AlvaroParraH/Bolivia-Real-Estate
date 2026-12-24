@@ -98,3 +98,11 @@ row-level data here.
   and was moved to `archive/alfa/20261223_111843_incomplete/`. The scraper now
   splits searches above the cap by department, then by price range, and ALFA
   validates unique listings per property type.
+- 2026-12-23: Snowflake-managed MCP server for Claude Code (dev):
+  `BOLIVIA_REAL_ESTATE.AI.REAL_ESTATE_MCP`, one read-only SQL tool on warehouse
+  `REAL_ESTATE_DEV_MCP_WH` (X-Small, 60 s auto-suspend, 5 credits/month via
+  `REAL_ESTATE_DEV_MCP_RM`). Access is the service user
+  `REAL_ESTATE_DEV_MCP_SVC` with a 30-day PAT restricted to the read-only role
+  `REAL_ESTATE_DEV_MCP_READER` (SELECT on `GOLD` only) and an IP network policy.
+  Added schemas `GOLD` and `AI` to the existing `BOLIVIA_REAL_ESTATE` database.
+  Setup SQL: `infra/snowflake/governance/real_estate_dev_mcp_setup.sql`.
