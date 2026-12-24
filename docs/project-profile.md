@@ -106,3 +106,16 @@ row-level data here.
   `REAL_ESTATE_DEV_MCP_READER` (SELECT on `GOLD` only) and an IP network policy.
   Added schemas `GOLD` and `AI` to the existing `BOLIVIA_REAL_ESTATE` database.
   Setup SQL: `infra/snowflake/governance/real_estate_dev_mcp_setup.sql`.
+- 2026-12-23: Bronze load from Azure Blob into Snowflake (dev). External stage
+  `BOLIVIA_REAL_ESTATE.BRONZE.STG_AZURE_LISTINGS` on the existing storage
+  integration `AZURE_BOLIVIA_REAL_ESTATE`, Parquet format `BRONZE.FF_PARQUET`,
+  and one append-only table per source: `BRONZE.RAW_C21_LISTINGS`,
+  `RAW_REMAX_LISTINGS`, `RAW_ALFA_LISTINGS`, `RAW_FIRMACASAS_LISTINGS` (source
+  columns plus `_SOURCE_FILE`, `_FILE_ROW_NUMBER`, `_FILE_LAST_MODIFIED`,
+  `_BATCH_ID`, `_LOADED_AT`; grain `PROPERTY_ID` x `_BATCH_ID`). Loaded with
+  `infra/snowflake/migrations/bronze/pipelines/load_bronze_listings.sql` as role
+  `REAL_ESTATE_DEV_INGESTOR` on `COMPUTE_WH`; reruns skip loaded files. First
+  load: batches 2026-12-14 and 2026-12-23 (32,086 rows), counts match the
+  scrapers. The account time zone is America/Los_Angeles: convert
+  `INSERT_DATETIME` in Silver. The July 2026 batches and the archived
+  incomplete ALFA batch were no longer in the container on 2026-12-23.
