@@ -18,8 +18,10 @@ vars:
   min_sale_price_usd: 5000
   min_rent_price_usd: 50
   max_rent_price_usd: 10000
-  # Built areas above this (m2) are treated as entry errors for PRICE_USD_PER_M2.
-  max_built_m2: 100000
+  # Area bounds (m2) for PRICE_USD_PER_M2: smaller areas are placeholders, larger built areas are
+  # entry errors (land has no upper bound). Outside the bounds PRICE_USD_PER_M2 is NULL.
+  min_area_m2: 20
+  max_built_m2: 10000
 
 models:
   bolivia_real_estate:

@@ -71,7 +71,8 @@ models:
       - name: price_usd_per_m2
         description: >
           PRICE_USD per square metre of land (terreno) or built area (other types). NULL when the price
-          is not plausible or the built area exceeds max_built_m2 (100,000). Mixes sale and rent: filter on OPERATION.
+          is not plausible, the area is under min_area_m2 (20), or the built area exceeds max_built_m2 (10,000;
+          land has no upper bound). Mixes sale and rent: filter on OPERATION.
       - name: bedrooms
         description: "Bedrooms."
       - name: bathrooms

@@ -39,6 +39,14 @@ uv run dbt parse --use-v2-parser --project-dir pipelines/dbt --profiles-dir pipe
 `dbt compile`/`build` need a connection: run them in Snowflake, which compiles
 the project with dbt 2.0.0 on each deploy.
 
+Lint the SQL with SQLFluff (Snowflake dialect, Jinja templater with dbt builtins and
+this project's macros; settings in `.sqlfluff`). It runs offline, so it checks style and
+syntax but not whether Snowflake accepts the compiled SQL:
+
+```bash
+uv run sqlfluff lint pipelines/dbt/models pipelines/dbt/macros
+```
+
 Deploy and run in Snowflake (Snowflake CLI, connection `bolivia-real-estate-dev`):
 
 ```bash

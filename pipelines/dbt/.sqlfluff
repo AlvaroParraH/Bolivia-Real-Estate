@@ -1,0 +1,39 @@
+# SQLFluff config for the dbt project. Run from the repo root:
+#   env -u VIRTUAL_ENV uv run sqlfluff lint pipelines/dbt/models pipelines/dbt/macros
+# Uses the Jinja templater with dbt builtins (ref, source, var, config) and this project's macros,
+# so linting works offline. It does not prove the SQL compiles in Snowflake.
+
+[sqlfluff]
+dialect = snowflake
+templater = jinja
+max_line_length = 110
+# The scraper's raw columns and dbt conventions trigger these; keep them out of the noise.
+#   AM04: SELECT * is used in intermediate CTEs; the final CTE lists columns explicitly.
+#   ST06: column order follows the shared listings layout, not "simple columns first".
+exclude_rules = AM04, ST06
+
+[sqlfluff:templater:jinja]
+apply_dbt_builtins = True
+load_macros_from_path = macros
+
+[sqlfluff:rules:capitalisation.keywords]
+capitalisation_policy = lower
+
+[sqlfluff:rules:capitalisation.functions]
+extended_capitalisation_policy = lower
+
+[sqlfluff:rules:capitalisation.literals]
+capitalisation_policy = lower
+
+[sqlfluff:rules:capitalisation.identifiers]
+extended_capitalisation_policy = lower
+
+[sqlfluff:rules:references.keywords]
+# Published column names shared by all listings models.
+ignore_words = title, url
+
+[sqlfluff:rules:aliasing.table]
+aliasing = explicit
+
+[sqlfluff:rules:aliasing.column]
+aliasing = explicit
