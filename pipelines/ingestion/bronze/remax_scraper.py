@@ -107,6 +107,12 @@ class Listing:
     url: str
     thumbnail_url: str | None
     agency_name: str | None
+    # Structured location from the search page data (location.*), present on every listing.
+    address: str | None
+    zone: str | None
+    province: str | None
+    latitude: float | None
+    longitude: float | None
 
 
 def _clean_text(value: str | None) -> str:
@@ -124,6 +130,19 @@ def _parse_int(value: str | int | float | None) -> int | None:
         return int(value)
     digits = re.sub(r"[^\d]", "", value)
     return int(digits) if digits else None
+
+
+def _parse_coordinate(value: str | int | float | None) -> float | None:
+    """'-17.39500573' -> -17.39500573; empty, invalid, 0 or out-of-range values -> None."""
+    if value is None or value == "":
+        return None
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    if number == 0 or not -180 <= number <= 180:
+        return None
+    return number
 
 
 def _parse_price(value: str | None) -> int | None:
@@ -344,6 +363,7 @@ def _extract_records_from_listings_data(
         location = row.get("location") if isinstance(row.get("location"), dict) else {}
         zone = location.get("zone") if isinstance(location.get("zone"), dict) else {}
         city = location.get("city") if isinstance(location.get("city"), dict) else {}
+        province = city.get("province") if isinstance(city.get("province"), dict) else {}
         agent = row.get("agent") if isinstance(row.get("agent"), dict) else {}
         user = agent.get("user") if isinstance(agent.get("user"), dict) else {}
         office = agent.get("office") if isinstance(agent.get("office"), dict) else {}
@@ -373,6 +393,18 @@ def _extract_records_from_listings_data(
                 "url": f"https://remax.bo/propiedad/{slug}" if slug else "",
                 "thumbnail_url": _clean_text(str(default_image.get("url") or "")) or None,
                 "agency_name": _clean_text(str(office.get("name") or "")),
+                "address": ", ".join(
+                    part
+                    for part in [
+                        _clean_text(str(location.get("first_address") or "")),
+                        _clean_text(str(location.get("second_address") or "")),
+                    ]
+                    if part
+                ),
+                "zone": _clean_text(str(zone.get("name") or "")),
+                "province": _clean_text(str(province.get("name") or "")),
+                "latitude": location.get("latitude"),
+                "longitude": location.get("longitude"),
             }
         )
 
@@ -421,6 +453,11 @@ def _records_to_listings(
                 url=_clean_text(record.get("url")),
                 thumbnail_url=_clean_text(record.get("thumbnail_url")) or None,
                 agency_name=_clean_text(record.get("agency_name")) or None,
+                address=_clean_text(record.get("address")) or None,
+                zone=_clean_text(record.get("zone")) or None,
+                province=_clean_text(record.get("province")) or None,
+                latitude=_parse_coordinate(record.get("latitude")),
+                longitude=_parse_coordinate(record.get("longitude")),
             )
         )
 

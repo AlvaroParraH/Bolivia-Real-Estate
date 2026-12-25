@@ -219,7 +219,7 @@ Column order is stable per source; keep it that way.
 | `transaction_type` | | 5 | 6 | `Venta`, `Alquiler`, `Anticretico` (C21 encodes it in `property_type`) |
 | `title` | 5 | 6 | 7 | |
 | `location` | 6 | 7 | 8 | Free text |
-| `address` | | | 9 | |
+| `address` | | 17 | 9 | RE/MAX: `location.first_address` (+ `second_address`), from batches of 2026-12-25 on |
 | `land_m2` | 7 | 8 | 10 | Square metres |
 | `construction_m2` | 8 | 9 | 11 | Square metres |
 | `bedrooms` | 9 | 10 | 12 | |
@@ -233,6 +233,13 @@ Column order is stable per source; keep it that way.
 | `agency_name` | | 16 | | |
 | `agent_name` | | | 20 | **Personal data** |
 | `agent_phone` | | | 21 | **Personal data** |
+| `zone` | | 18 | | RE/MAX: `location.zone.name`, e.g. `Villa Busch` |
+| `province` | | 19 | | RE/MAX: `location.city.province.name` as given, e.g. `Cercado(Cb)` |
+| `latitude` | | 20 | | RE/MAX: decimal degrees; empty when missing or 0 |
+| `longitude` | | 21 | | RE/MAX: decimal degrees; empty when missing or 0 |
+
+RE/MAX `address`, `zone`, `province`, `latitude` and `longitude` come from the
+search page data with no extra requests; files before 2026-12-25 lack them.
 
 C21 files do not contain the `map_google_url`, `map_latitude` and
 `map_longitude` columns while map enrichment is disabled.
