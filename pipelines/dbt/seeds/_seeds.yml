@@ -1,0 +1,26 @@
+version: 2
+
+seeds:
+  - name: place_departments
+    description: >
+      Silver reference: Bolivian municipality or city name -> department, used where a source
+      gives a municipality instead of a department (RE/MAX, Firmacasas). PLACE_KEY is the
+      normalize_place_key form (lowercase, no accents, dashes as spaces). Maintained by hand in
+      pipelines/dbt/seeds/place_departments.csv; places not listed get a NULL department.
+    config:
+      column_types:
+        place_key: varchar
+        department: varchar
+    columns:
+      - name: place_key
+        description: "Normalized municipality/city name, e.g. 'santa cruz de la sierra'."
+        data_tests:
+          - unique
+          - not_null
+      - name: department
+        description: "Official department name, as in the staging models (e.g. 'Potosí')."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["Chuquisaca", "La Paz", "Cochabamba", "Oruro", "Potosí", "Tarija", "Santa Cruz", "Beni", "Pando"]

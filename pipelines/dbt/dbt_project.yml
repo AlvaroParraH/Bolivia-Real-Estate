@@ -6,6 +6,7 @@ profile: bolivia_real_estate
 model-paths: ["models"]
 macro-paths: ["macros"]
 test-paths: ["tests"]
+seed-paths: ["seeds"]
 
 clean-targets:
   - "target"
@@ -43,3 +44,12 @@ models:
       marts:
         +materialized: table
         +tags: ["gold"]
+
+seeds:
+  bolivia_real_estate:
+    # Small hand-maintained reference tables, loaded as tables in SILVER.
+    +schema: SILVER
+    +tags: ["silver", "seed"]
+    +persist_docs:
+      relation: true
+      columns: true

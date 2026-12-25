@@ -1,0 +1,96 @@
+version: 2
+
+models:
+  - name: stg_alfa__listings
+    description: >
+      Silver: ALFA Inmobiliaria (alfa.bo) listings, cleaned and typed. One row per listing per scrape
+      batch (grain LISTING_ID x BATCH_ID), built by dbt as a view over BRONZE.RAW_ALFA_LISTINGS.
+      Prices in BOB or USD. Listings offered for several operations keep the first one and its price.
+    data_tests:
+      - unique:
+          arguments:
+            column_name: "listing_id || '|' || batch_id"
+    columns:
+      - name: source
+        description: "Source site code, always 'alfa'."
+      - name: listing_id
+        description: "ALFA listing id; with BATCH_ID identifies a row."
+        data_tests:
+          - not_null
+      - name: batch_id
+        description: "Scrape batch (YYYYMMDD_HHMMSS, local run time) from the Azure Blob folder name."
+        data_tests:
+          - not_null
+      - name: scraped_at_utc
+        description: "When the scraper captured the listing, UTC."
+      - name: department
+        description: "Bolivian department, official name, from the department search the listing came from."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["Chuquisaca", "La Paz", "Cochabamba", "Oruro", "Potosí", "Tarija", "Santa Cruz", "Beni", "Pando"]
+      - name: location_text
+        description: "Municipality and department as shown on the card, e.g. 'Sacaba, Cochabamba'."
+      - name: property_type
+        description: "Normalized type: casa, departamento, terreno, or otro (local comercial, oficina, galpón, otro)."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["casa", "departamento", "terreno", "otro"]
+      - name: operation
+        description: "Normalized operation: venta, alquiler or anticretico; the first one when the listing offers several."
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+          - accepted_values:
+              arguments:
+                values: ["venta", "alquiler", "anticretico"]
+      - name: property_type_raw
+        description: "Property type as shown by ALFA, e.g. 'Local Comercial'. Operation is in OPERATION."
+      - name: price_text
+        description: "Price as displayed, e.g. '$ 85,000', 'Bs 3.500', or 'Venta: Bs 1.225.000 | Alquiler: Bs 3.200' for several operations."
+      - name: price_amount
+        description: "Price in PRICE_CURRENCY; NULL when the price is on request."
+      - name: price_currency
+        description: "USD or BOB, read from PRICE_TEXT; NULL when there is no price."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["USD", "BOB"]
+      - name: price_usd
+        description: "Price in US dollars; BOB prices divided by the usd_bob_rate dbt variable (12)."
+      - name: is_price_plausible
+        description: >
+          FALSE for likely placeholder or mis-entered prices: sale under 5,000 USD, rent under 50 or
+          over 10,000 USD/month (dbt vars min_sale_price_usd, min_rent_price_usd, max_rent_price_usd).
+          NULL when there is no price. Filter on TRUE for price statistics.
+      - name: land_m2
+        description: "Land area, square metres: ALFA's single unlabeled area for terreno; NULL for other types, when missing, 0 or the 999,999.99 placeholder."
+      - name: built_m2
+        description: "Built area, square metres: ALFA's single unlabeled area for types other than terreno (may be land area for some houses); NULL when missing, 0 or the 999,999.99 placeholder."
+      - name: price_usd_per_m2
+        description: >
+          PRICE_USD per square metre of land (terreno) or built area (other types). NULL when the price
+          is not plausible, the area is under min_area_m2 (20), or the built area exceeds max_built_m2 (10,000;
+          land has no upper bound). Mixes sale and rent: filter on OPERATION.
+      - name: bedrooms
+        description: "Bedrooms."
+      - name: bathrooms
+        description: "Bathrooms."
+      - name: parking_spaces
+        description: "Parking spaces; not published by ALFA, always NULL."
+      - name: title
+        description: "Listing title."
+      - name: url
+        description: "Listing page on alfa.bo."
+      - name: thumbnail_url
+        description: "Listing thumbnail image."
+      - name: source_file
+        description: "Stage path of the Parquet file the row came from (alfa/<batch>/<file>.parquet)."
+      - name: source_file_row_number
+        description: "Row number within SOURCE_FILE."
+      - name: loaded_at
+        description: "When the row was loaded into Bronze."

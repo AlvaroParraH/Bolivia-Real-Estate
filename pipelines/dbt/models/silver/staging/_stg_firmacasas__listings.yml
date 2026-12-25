@@ -1,0 +1,99 @@
+version: 2
+
+models:
+  - name: stg_firmacasas__listings
+    description: >
+      Silver: Firmacasas (firmacasas.com) listings from its public API, cleaned and typed. One row per
+      listing per scrape batch (grain LISTING_ID x BATCH_ID), built by dbt as a view over
+      BRONZE.RAW_FIRMACASAS_LISTINGS. Mostly La Paz and El Alto. DEPARTMENT comes from the city via
+      the place_departments seed. Agent name and phone (personal data) are not exposed.
+    data_tests:
+      - unique:
+          arguments:
+            column_name: "listing_id || '|' || batch_id"
+    columns:
+      - name: source
+        description: "Source site code, always 'firmacasas'."
+      - name: listing_id
+        description: "Firmacasas property id (PROPERTY_ID in Bronze); with BATCH_ID identifies a row."
+        data_tests:
+          - not_null
+      - name: batch_id
+        description: "Scrape batch (YYYYMMDD_HHMMSS, local run time) from the Azure Blob folder name."
+        data_tests:
+          - not_null
+      - name: scraped_at_utc
+        description: "When the scraper captured the listing, UTC."
+      - name: department
+        description: "Bolivian department, official name, mapped from the city (e.g. 'El Alto') by the place_departments seed. NULL for cities not in the seed."
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+          - accepted_values:
+              arguments:
+                values: ["Chuquisaca", "La Paz", "Cochabamba", "Oruro", "Potosí", "Tarija", "Santa Cruz", "Beni", "Pando"]
+      - name: location_text
+        description: "City and zone as shown, e.g. 'La Paz - Achumani'."
+      - name: property_type
+        description: "Normalized type: departamento, casa (includes quinta), terreno, or otro (edificio, casa comercial, local, galpón, depósito)."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["casa", "departamento", "terreno", "otro"]
+      - name: operation
+        description: "Normalized operation: venta (sale), alquiler (rent) or anticretico."
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+          - accepted_values:
+              arguments:
+                values: ["venta", "alquiler", "anticretico"]
+      - name: property_type_raw
+        description: "Property category as given by Firmacasas, e.g. 'Casa comercial'. Operation is in OPERATION."
+      - name: price_text
+        description: "Price as displayed, e.g. 'USD 120.000,00' or 'Bs, 3.500,00'."
+      - name: price_amount
+        description: "Price in PRICE_CURRENCY; NULL when the price is on request."
+      - name: price_currency
+        description: "USD or BOB, read from PRICE_TEXT; NULL when there is no price."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["USD", "BOB"]
+      - name: price_usd
+        description: "Price in US dollars; BOB prices divided by the usd_bob_rate dbt variable (12)."
+      - name: is_price_plausible
+        description: >
+          FALSE for likely placeholder or mis-entered prices: sale under 5,000 USD, rent under 50 or
+          over 10,000 USD/month (dbt vars min_sale_price_usd, min_rent_price_usd, max_rent_price_usd).
+          NULL when there is no price. Filter on TRUE for price statistics.
+      - name: land_m2
+        description: "Land area, square metres; NULL when missing or 0."
+      - name: built_m2
+        description: "Built area, square metres; NULL when missing or 0."
+      - name: price_usd_per_m2
+        description: >
+          PRICE_USD per square metre of land (terreno) or built area (other types). NULL when the price
+          is not plausible, the area is under min_area_m2 (20), or the built area exceeds max_built_m2 (10,000;
+          land has no upper bound). Mixes sale and rent: filter on OPERATION.
+      - name: bedrooms
+        description: "Bedrooms."
+      - name: bathrooms
+        description: "Bathrooms."
+      - name: parking_spaces
+        description: "Parking spaces."
+      - name: title
+        description: "Listing title."
+      - name: url
+        description: "Listing page on firmacasas.com."
+      - name: thumbnail_url
+        description: "Listing thumbnail image."
+      - name: source_file
+        description: "Stage path of the Parquet file the row came from (firmacasas/<batch>/<file>.parquet)."
+      - name: source_file_row_number
+        description: "Row number within SOURCE_FILE."
+      - name: loaded_at
+        description: "When the row was loaded into Bronze."

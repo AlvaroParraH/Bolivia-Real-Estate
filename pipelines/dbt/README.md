@@ -17,11 +17,13 @@ stored and nothing runs on a local warehouse connection.
 
 | Path | Contents |
 |---|---|
-| `models/silver/staging/` | `stg_<source>__listings`: one cleaned view per Bronze table, grain listing x batch |
+| `models/silver/staging/` | `stg_<source>__listings` for c21, remax, alfa and firmacasas: one cleaned view per Bronze table, grain listing x batch, same columns |
 | `models/silver/intermediate/` | Current listing state and all sources combined (to do) |
 | `models/gold/marts/` | Consumer tables, readable by the MCP server role (to do) |
 | `macros/generate_schema_name.sql` | Builds in `SILVER`/`GOLD` exactly, not `SILVER_GOLD` |
 | `macros/normalize_department.sql` | Department slug or label to official name |
+| `macros/listings.sql` | Shared listings logic: place key, operation, USD price, plausibility flag, price per m² |
+| `seeds/place_departments.csv` | Municipality/city to department (RE/MAX, Firmacasas), loaded as `SILVER.PLACE_DEPARTMENTS` |
 
 Models set their schema with `+schema` in `dbt_project.yml`. Descriptions in the
 `.yml` files become Snowflake comments (`persist_docs`).
