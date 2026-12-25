@@ -2,9 +2,10 @@
   Map a department label as a source writes it (slug, accents, spacing or case vary)
   to its official name. Returns NULL for anything that is not one of Bolivia's nine departments.
   Examples: 'santa-cruz' -> 'Santa Cruz', 'potosi' -> 'Potosí', 'La Paz' -> 'La Paz'.
+  For municipality or city labels, join the place_departments seed instead.
 #}
 {% macro normalize_department(expr) -%}
-    case regexp_replace(translate(lower(trim({{ expr }})), 'áéíóú', 'aeiou'), '[-_ ]+', ' ')
+    case {{ normalize_place_key(expr) }}
         when 'chuquisaca' then 'Chuquisaca'
         when 'la paz' then 'La Paz'
         when 'cochabamba' then 'Cochabamba'
