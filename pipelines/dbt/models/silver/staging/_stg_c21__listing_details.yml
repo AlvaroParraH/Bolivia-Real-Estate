@@ -1,0 +1,160 @@
+version: 2
+
+models:
+  - name: stg_c21__listing_details
+    description: >
+      Silver: Century 21 (c21.com.bo) listing details, cleaned and typed. One row per listing
+      (grain LISTING_ID), built by dbt as a view over BRONZE.RAW_C21_LISTING_DETAILS. Details are
+      fetched once per listing, so they describe the listing when it was first fetched; listing status
+      and days counters are not refreshed afterwards. Join to stg_c21__listings on LISTING_ID.
+    columns:
+      - name: listing_id
+        description: "Century 21 listing id; one row per id."
+        data_tests:
+          - not_null
+          - unique
+      - name: url
+        description: "Listing page the details were fetched from."
+      - name: fetch_status
+        description: "'ok', or 'not_found' when the site answered 404 (detail columns are then NULL)."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["ok", "not_found"]
+      - name: fetched_at_utc
+        description: "When the details were fetched, UTC."
+        data_tests:
+          - not_null
+      - name: batch_id
+        description: "Detail run (YYYYMMDD_HHMMSS, local run time) from the Azure Blob folder name."
+      - name: listing_status
+        description: >
+          C21 status at fetch time, as sent: e.g. enPromocion (on offer), cerrada (closed), expirada
+          (expired), cancelada (cancelled). The full list of values is not documented by C21.
+      - name: is_published
+        description: "TRUE when C21 showed the listing on its website at fetch time."
+      - name: property_category
+        description: "C21 category, lower case, e.g. habitacional, comercial."
+      - name: property_subtype
+        description: "C21 subtype, lower case, e.g. casa, departamento, terreno."
+      - name: operation
+        description: "Normalized operation: venta, alquiler (C21 'renta') or anticretico."
+      - name: department
+        description: "Bolivian department, official name, from the listing's estado."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Chuquisaca", "La Paz", "Cochabamba", "Oruro", "Potosí", "Tarija", "Santa Cruz", "Beni", "Pando"]
+              config:
+                severity: warn
+      - name: municipality
+        description: "C21 municipio as sent; often a city area such as 'Zona Sur' or 'Centro'."
+      - name: street
+        description: "Street description; NULL when the listing hides the street."
+      - name: street_number
+        description: "Street number; NULL when the listing hides the street or the number."
+      - name: latitude
+        description: "Latitude (WGS84); NULL when hidden by the listing, missing, or outside Bolivia."
+      - name: longitude
+        description: "Longitude (WGS84); NULL when hidden by the listing, missing, or outside Bolivia."
+      - name: land_m2
+        description: "Land area, m²; NULL when 0 or missing."
+      - name: built_m2
+        description: "Built area, m²; NULL when 0 or missing."
+      - name: garden_m2
+        description: "Garden area, m²."
+      - name: front_m
+        description: "Lot frontage, metres."
+      - name: depth_m
+        description: "Lot depth, metres."
+      - name: bedrooms
+        description: "Bedrooms."
+      - name: bathrooms
+        description: "Full bathrooms."
+      - name: half_bathrooms
+        description: "Half bathrooms."
+      - name: rooms
+        description: "Total rooms (C21 'ambientes')."
+      - name: parking_spaces
+        description: "Parking spaces."
+      - name: floors_built
+        description: "Number of built floors."
+      - name: floor_number
+        description: "Floor the unit is on (apartments)."
+      - name: elevators
+        description: "Number of elevators."
+      - name: year_built
+        description: "Construction year as entered by the agent; NULL when before 1900 or more than 5 years after the fetch."
+      - name: construction_quality
+        description: "Agent-entered construction quality, as sent (e.g. 'Media Alta')."
+      - name: condition
+        description: "Agent-entered condition, as sent (e.g. 'Muy Bueno', 'Nuevo')."
+      - name: floor_type
+        description: "Agent-entered floor type, free text."
+      - name: kitchen
+        description: "Agent-entered kitchen type (e.g. 'integral', 'cocineta')."
+      - name: building_class
+        description: "Agent-entered building classification."
+      - name: land_shape
+        description: "Lot shape (e.g. 'regular')."
+      - name: land_use
+        description: "Zoning / land use."
+      - name: maintenance_fee
+        description: "Monthly maintenance fee as entered, in the listing currency."
+      - name: days_on_site
+        description: "C21 'dias' counter at fetch time; appears to be days since the listing was created (not confirmed by C21)."
+      - name: days_since_modified
+        description: "Days since the listing was last modified, at fetch time."
+      - name: modified_at_utc
+        description: "Last modification time of the listing, UTC."
+      - name: last_remodel_on
+        description: "Last remodel date entered by the agent."
+      - name: features
+        description: >
+          Filled-in checklist items (VARIANT object): ticked boxes as true, other filled values as sent.
+          Empty object = checklist present but nothing filled in; NULL = no checklist.
+      - name: photo_urls
+        description: "Full-size (1200x900) photo URLs in display order (VARIANT array); floor plans excluded."
+      - name: photo_count
+        description: "Number of listing photos."
+      - name: source_file
+        description: "Bronze file the row was loaded from."
+      - name: source_file_row_number
+        description: "Row number within SOURCE_FILE."
+      - name: loaded_at
+        description: "When the row was loaded into Bronze."
+      - name: has_feature_checklist
+        description: "TRUE when the listing has the amenity checklist; the has_*/is_* columns are NULL otherwise."
+      - name: has_private_pool
+        description: "Checklist: private pool. NULL when the listing has no checklist."
+      - name: has_jacuzzi
+        description: "Checklist: jacuzzi. NULL when the listing has no checklist."
+      - name: has_sauna
+        description: "Checklist: sauna. NULL when the listing has no checklist."
+      - name: has_elevator
+        description: "Checklist: elevator. NULL when the listing has no checklist."
+      - name: is_furnished
+        description: "Checklist: furnished. NULL when the listing has no checklist."
+      - name: has_equipped_kitchen
+        description: "Checklist: equipped kitchen. NULL when the listing has no checklist."
+      - name: has_terrace
+        description: "Checklist: terrace. NULL when the listing has no checklist."
+      - name: has_air_conditioning
+        description: "Checklist: air conditioning. NULL when the listing has no checklist."
+      - name: has_covered_parking
+        description: "Checklist: covered parking. NULL when the listing has no checklist."
+      - name: has_visitor_parking
+        description: "Checklist: visitor parking. NULL when the listing has no checklist."
+      - name: has_play_area
+        description: "Checklist: children's play area. NULL when the listing has no checklist."
+      - name: has_clubhouse
+        description: "Checklist: clubhouse. NULL when the listing has no checklist."
+      - name: has_social_area
+        description: "Checklist: social area. NULL when the listing has no checklist."
+      - name: has_barbecue
+        description: "Checklist: barbecue oven. NULL when the listing has no checklist."
+      - name: has_walk_in_closet
+        description: "Checklist: walk-in closet. NULL when the listing has no checklist."
+      - name: has_service_area
+        description: "Checklist: service area. NULL when the listing has no checklist."

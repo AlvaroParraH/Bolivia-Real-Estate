@@ -100,6 +100,7 @@ dependencies = [
     { name = "azure-storage-blob" },
     { name = "playwright" },
     { name = "pyarrow" },
+    { name = "snowflake-connector-python" },
 ]
 
 [package.dev-dependencies]
@@ -114,6 +115,7 @@ requires-dist = [
     { name = "azure-storage-blob", specifier = ">=12.27.0" },
     { name = "playwright", specifier = ">=1.61.0" },
     { name = "pyarrow", specifier = ">=26.0.1" },
+    { name = "snowflake-connector-python", specifier = ">=5.4.0" },
 ]
 
 [package.metadata.requires-dev]

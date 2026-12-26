@@ -17,6 +17,13 @@ sources:
       - name: raw_c21_listings
         identifier: RAW_C21_LISTINGS
         description: "Century 21 Bolivia (c21.com.bo): 5 type/operation searches in 8 departments (no Pando)."
+      - name: raw_c21_listing_details
+        identifier: RAW_C21_LISTING_DETAILS
+        description: >
+          Century 21 listing details from each listing's JSON, fetched once per listing by
+          run_c21_details.py (grain PROPERTY_ID). No agent or office personal data.
+        config:
+          freshness: null  # loaded only when new listings appear; no regular cadence
       - name: raw_remax_listings
         identifier: RAW_REMAX_LISTINGS
         description: "RE/MAX Bolivia (remax.bo): whole-site search; a listing can repeat per presenting agent."
