@@ -220,6 +220,93 @@ PATTERN = '.*[.]parquet'
 FILE_FORMAT = (FORMAT_NAME = 'BOLIVIA_REAL_ESTATE.BRONZE.FF_PARQUET')
 ON_ERROR = ABORT_STATEMENT;
 
+-- RE/MAX listing details: one row per listing, fetched once (written by run_remax_details.py).
+COPY INTO BOLIVIA_REAL_ESTATE.BRONZE.RAW_REMAX_LISTING_DETAILS (
+  INSERT_DATETIME,
+  PROPERTY_ID,
+  URL,
+  FETCH_STATUS,
+  LISTING_ID,
+  MLS_ID,
+  LISTING_STATUS,
+  IS_PUBLISHED,
+  OPERATION,
+  CONTRACT_TYPE,
+  PROPERTY_SUBTYPE,
+  AREA_TYPE,
+  CITY,
+  PROVINCE,
+  ZONE,
+  LATITUDE,
+  LONGITUDE,
+  BEDROOMS,
+  BATHROOMS,
+  PRICE_AMOUNT,
+  PRICE_USD,
+  PRICE_BOB,
+  EXCHANGE_RATE,
+  IS_PRICE_HIDDEN,
+  QUALITY_SCORE,
+  LISTED_ON,
+  FIRST_UPLOAD_ON,
+  CONTRACT_END_ON,
+  CANCELLED_ON,
+  CREATED_AT,
+  UPDATED_AT,
+  FEATURES_JSON,
+  PHOTO_COUNT,
+  PHOTO_URLS,
+  _SOURCE_FILE,
+  _FILE_ROW_NUMBER,
+  _FILE_LAST_MODIFIED,
+  _BATCH_ID
+)
+FROM (
+  SELECT
+    $1:insert_datetime::TIMESTAMP_TZ,
+    $1:property_id::VARCHAR,
+    $1:url::VARCHAR,
+    $1:fetch_status::VARCHAR,
+    $1:listing_id::NUMBER,
+    $1:mls_id::VARCHAR,
+    $1:listing_status::VARCHAR,
+    $1:is_published::NUMBER,
+    $1:operation::VARCHAR,
+    $1:contract_type::VARCHAR,
+    $1:property_subtype::VARCHAR,
+    $1:area_type::VARCHAR,
+    $1:city::VARCHAR,
+    $1:province::VARCHAR,
+    $1:zone::VARCHAR,
+    $1:latitude::FLOAT,
+    $1:longitude::FLOAT,
+    $1:bedrooms::NUMBER,
+    $1:bathrooms::NUMBER,
+    $1:price_amount::FLOAT,
+    $1:price_usd::FLOAT,
+    $1:price_bob::FLOAT,
+    $1:exchange_rate::FLOAT,
+    $1:is_price_hidden::NUMBER,
+    $1:quality_score::NUMBER,
+    $1:listed_on::VARCHAR,
+    $1:first_upload_on::VARCHAR,
+    $1:contract_end_on::VARCHAR,
+    $1:cancelled_on::VARCHAR,
+    $1:created_at::VARCHAR,
+    $1:updated_at::VARCHAR,
+    $1:features_json::VARCHAR,
+    $1:photo_count::NUMBER,
+    $1:photo_urls::VARCHAR,
+    METADATA$FILENAME,
+    METADATA$FILE_ROW_NUMBER,
+    METADATA$FILE_LAST_MODIFIED,
+    SPLIT_PART(METADATA$FILENAME, '/', 2)
+  FROM @BOLIVIA_REAL_ESTATE.BRONZE.STG_AZURE_LISTINGS/remax_details/
+)
+PATTERN = '.*[.]parquet'
+FILE_FORMAT = (FORMAT_NAME = 'BOLIVIA_REAL_ESTATE.BRONZE.FF_PARQUET')
+ON_ERROR = ABORT_STATEMENT;
+
 COPY INTO BOLIVIA_REAL_ESTATE.BRONZE.RAW_ALFA_LISTINGS (
   INSERT_DATETIME,
   CITY,
@@ -323,6 +410,132 @@ FROM (
     METADATA$FILE_LAST_MODIFIED,
     SPLIT_PART(METADATA$FILENAME, '/', 2)
   FROM @BOLIVIA_REAL_ESTATE.BRONZE.STG_AZURE_LISTINGS/firmacasas/
+)
+PATTERN = '.*[.]parquet'
+FILE_FORMAT = (FORMAT_NAME = 'BOLIVIA_REAL_ESTATE.BRONZE.FF_PARQUET')
+ON_ERROR = ABORT_STATEMENT;
+
+-- Firmacasas listing details: one row per listing, fetched once (written by run_firmacasas_details.py).
+COPY INTO BOLIVIA_REAL_ESTATE.BRONZE.RAW_FIRMACASAS_LISTING_DETAILS (
+  INSERT_DATETIME,
+  PROPERTY_ID,
+  URL,
+  FETCH_STATUS,
+  LISTING_ID,
+  PROPERTY_CATEGORY,
+  OPERATION,
+  PROPERTY_STATE,
+  CURRENCY,
+  PRICE,
+  HAS_OFFER,
+  OFFER_PRICE,
+  CITY,
+  ZONE,
+  ADDRESS,
+  LATITUDE,
+  LONGITUDE,
+  TOTAL_AREA_M2,
+  BUILT_M2,
+  YEAR_BUILT,
+  BEDROOMS,
+  BEDROOMS_SUITE,
+  BATHROOMS,
+  PARKING_SPACES,
+  IS_PRE_SALE,
+  IS_EXCLUSIVE,
+  PROJECT_NAME,
+  PROJECT_START_DATE,
+  PROJECT_DELIVERY_DATE,
+  CONTRACT_END_DATE,
+  CREATED_AT,
+  APPROVED_AT,
+  UPDATED_AT,
+  FEATURES_JSON,
+  PHOTO_COUNT,
+  PHOTO_URLS,
+  _SOURCE_FILE,
+  _FILE_ROW_NUMBER,
+  _FILE_LAST_MODIFIED,
+  _BATCH_ID
+)
+FROM (
+  SELECT
+    $1:insert_datetime::TIMESTAMP_TZ,
+    $1:property_id::VARCHAR,
+    $1:url::VARCHAR,
+    $1:fetch_status::VARCHAR,
+    $1:listing_id::NUMBER,
+    $1:property_category::VARCHAR,
+    $1:operation::VARCHAR,
+    $1:property_state::NUMBER,
+    $1:currency::VARCHAR,
+    $1:price::FLOAT,
+    $1:has_offer::NUMBER,
+    $1:offer_price::FLOAT,
+    $1:city::VARCHAR,
+    $1:zone::VARCHAR,
+    $1:address::VARCHAR,
+    $1:latitude::FLOAT,
+    $1:longitude::FLOAT,
+    $1:total_area_m2::FLOAT,
+    $1:built_m2::FLOAT,
+    $1:year_built::NUMBER,
+    $1:bedrooms::NUMBER,
+    $1:bedrooms_suite::NUMBER,
+    $1:bathrooms::NUMBER,
+    $1:parking_spaces::NUMBER,
+    $1:is_pre_sale::NUMBER,
+    $1:is_exclusive::NUMBER,
+    $1:project_name::VARCHAR,
+    $1:project_start_date::VARCHAR,
+    $1:project_delivery_date::VARCHAR,
+    $1:contract_end_date::VARCHAR,
+    $1:created_at::VARCHAR,
+    $1:approved_at::VARCHAR,
+    $1:updated_at::VARCHAR,
+    $1:features_json::VARCHAR,
+    $1:photo_count::NUMBER,
+    $1:photo_urls::VARCHAR,
+    METADATA$FILENAME,
+    METADATA$FILE_ROW_NUMBER,
+    METADATA$FILE_LAST_MODIFIED,
+    SPLIT_PART(METADATA$FILENAME, '/', 2)
+  FROM @BOLIVIA_REAL_ESTATE.BRONZE.STG_AZURE_LISTINGS/firmacasas_details/
+)
+PATTERN = '.*[.]parquet'
+FILE_FORMAT = (FORMAT_NAME = 'BOLIVIA_REAL_ESTATE.BRONZE.FF_PARQUET')
+ON_ERROR = ABORT_STATEMENT;
+
+-- ALFA listing details, manually transcribed from listings opened by the user.
+COPY INTO BOLIVIA_REAL_ESTATE.BRONZE.RAW_ALFA_LISTING_DETAILS (
+  INSERT_DATETIME,
+  PROPERTY_ID,
+  URL,
+  FETCH_STATUS,
+  ADDRESS,
+  LATITUDE,
+  LONGITUDE,
+  LISTED_ON,
+  _SOURCE_FILE,
+  _FILE_ROW_NUMBER,
+  _FILE_LAST_MODIFIED,
+  _BATCH_ID
+)
+FROM (
+  SELECT
+    $1:insert_datetime::TIMESTAMP_TZ,
+    $1:property_id::VARCHAR,
+    $1:url::VARCHAR,
+    $1:fetch_status::VARCHAR,
+    $1:address::VARCHAR,
+    $1:latitude::FLOAT,
+    $1:longitude::FLOAT,
+    $1:listed_on::DATE,
+    METADATA$FILENAME,
+    METADATA$FILE_ROW_NUMBER,
+    METADATA$FILE_LAST_MODIFIED,
+    SPLIT_PART(METADATA$FILENAME, '/', 2)
+  FROM @BOLIVIA_REAL_ESTATE.BRONZE.STG_AZURE_LISTINGS/alfa_details/
 )
 PATTERN = '.*[.]parquet'
 FILE_FORMAT = (FORMAT_NAME = 'BOLIVIA_REAL_ESTATE.BRONZE.FF_PARQUET')

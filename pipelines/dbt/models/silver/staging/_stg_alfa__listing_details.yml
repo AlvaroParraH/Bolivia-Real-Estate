@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: stg_alfa__listing_details
+    description: >
+      Silver: ALFA listing details manually transcribed by a user from a visible browser.
+      One row per listing (grain LISTING_ID), joined to stg_alfa__listings on listing_id.
+      The program does not read listing pages or APIs.
+    columns:
+      - name: listing_id
+        description: "ALFA listing slug; one row per listing. Joins stg_alfa__listings."
+        data_tests:
+          - not_null
+          - unique
+      - name: url
+        description: "Public listing page opened by the user."
+      - name: fetch_status
+        description: "'ok', or 'not_found' when the user confirms the listing was removed."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["ok", "not_found"]
+      - name: fetched_at_utc
+        description: "When the user captured the details, UTC."
+        data_tests:
+          - not_null
+      - name: batch_id
+        description: "Manual capture run (YYYYMMDD_HHMMSS, local run time)."
+      - name: address
+        description: "Public address manually transcribed from the listing; NULL when hidden or unavailable."
+      - name: latitude
+        description: "Latitude (WGS84), manually transcribed; NULL when hidden, unavailable, or outside Bolivia."
+      - name: longitude
+        description: "Longitude (WGS84), manually transcribed; NULL when hidden, unavailable, or outside Bolivia."
+      - name: listed_on
+        description: "Listing date manually transcribed."
+      - name: source_file
+        description: "Stage-relative path of the Bronze file the row came from."
+      - name: source_file_row_number
+        description: "Row number within that file."
+      - name: loaded_at
+        description: "When the row was loaded into Bronze."
