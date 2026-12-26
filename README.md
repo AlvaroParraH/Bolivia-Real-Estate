@@ -1,78 +1,223 @@
-# bolivia_real_estate
+# Bolivia Real Estate
 
-Collect and analyze Bolivian real estate listings and prices
+## Why I built this
 
-## Project context
+I'm selling my apartment, and I wanted to know what price to ask for it.
 
-- **Domain:** real_estate
-- **Owner/team:** Personal project
-- **Data sensitivity:** personal_data (Firmacasas agent name/phone)
-- **Primary consumers:** Personal analysis
-- **Initial environment:** dev
-- **Primary sources:** C21, RE/MAX and ALFA (web scraping), Firmacasas (public API)
+It turns out that's hard to find out in Bolivia. Nobody publishes how the
+housing market is doing. The real estate companies know, because they see
+every sale, but they keep that to themselves. So in the end you just go with
+whatever number the agent gives you.
 
-## Project layout
+I didn't want to do that. The agencies (Century 21, RE/MAX and a few others)
+already put all their listings on their websites, so I started scraping them.
+With that data I can compare my apartment with similar ones and see what
+they're asking per square metre.
 
-| Path | Contents |
+I also wanted to know if homes are actually selling. The agencies don't say,
+so I'm using a simple rule: if a property was listed in one scrape and is gone
+in the next, I count it as sold. It's not perfect, since some listings are just
+taken down, but over a few months it should show how fast the market is moving.
+
+## What it collects
+
+I only read the pages anyone can see without logging in: the search results
+on each agency's website.
+
+| Agency | What I read |
 |---|---|
-| `pipelines/ingestion/bronze/` | Scrapers and runners ([README](pipelines/ingestion/bronze/README.md)) |
-| `pipelines/dbt/` | dbt project for Silver and Gold, run as a dbt Project on Snowflake ([README](pipelines/dbt/README.md)) |
-| `pipelines/orchestration/airflow/` | Local Airflow (Docker) and the pipeline DAG ([README](pipelines/orchestration/airflow/README.md)) |
-| `infra/snowflake/governance/` | Roles, grants and setup SQL (ingestor, transformer, MCP server) |
-| `infra/snowflake/migrations/` | Snowflake objects by layer and type ([README](infra/snowflake/migrations/README.md)) |
-| `tests/` | Python unit tests ([README](tests/README.md)) |
-| `docs/project-profile.md` | Project context, decisions and open issues |
-| `logs/` | Run log (git-ignored). Scraped files are not stored locally; they go to Azure Blob |
-| `pyproject.toml`, `uv.lock` | Python dependencies (managed with uv) |
-| `.env.example` | Names of all environment variables; copy to `.env` |
+| [Century 21](https://c21.com.bo) | The search results for houses, apartments and land, for sale and for rent, department by department. Then, once per listing, its own page. |
+| [RE/MAX](https://remax.bo) | The search results for the whole country. |
+| [ALFA](https://alfa.bo) | The search results, one search for each type of property. |
+| [Firmacasas](https://firmacasas.com) | The property list, read from the same data the website uses to show it. |
 
-## Pipeline
+From the search results I get what you'd see on each card: the type of
+property, whether it's for sale, for rent or in *anticrético* (the Bolivian
+lump-sum lease), the price, the size, the city and the link to the listing.
 
-```text
-C21 / RE/MAX (Playwright)  ┐
-ALFA (HTTP, HTML)          ┤
-Firmacasas (public API)    ┴─> Parquet (temp) ─> ±5% check ─> Azure Blob <source>/<batch>/
+Where it's possible, I also open each listing's own page once to get the
+details the cards leave out, such as parking, amenities and the photos.
+
+The photos are for a step I'm adding next: rating the quality of each
+property's finishes. An AI model will look at the listing photos (the floors,
+the kitchen, the bathrooms) and give each property a finish-quality score.
+That way I can compare my apartment with places that are finished to a
+similar standard, not just ones of the same size in the same area.
+
+## The tools I'm using
+
+**Python** does the scraping. Each agency's website is built differently, so
+each one has its own scraper. Century 21 and RE/MAX load their listings in
+the browser, so for those I use **Playwright**, which drives a real Chrome
+window and reads the page once it has loaded. ALFA and Firmacasas send their
+listings straight from the server, so a plain web request is enough.
+
+Every scrape is saved as a file and uploaded to **Azure Blob Storage**. That
+way I keep an untouched copy of each scrape, and I can go back to it if I
+change my mind about how to clean the data.
+
+From there the files go into **Snowflake**, the database where all the data
+lives. Snowflake reads the files straight from Azure, so nothing has to be
+downloaded and uploaded again, and it remembers which files it has already
+loaded, so running the load twice doesn't create duplicates.
+
+Inside Snowflake the data is kept in three layers, each one a little more
+finished than the last:
+
+- **Bronze** is the raw data, exactly as the scrapers saved it, one table per
+  agency. Each row also records which file it came from and when it was
+  loaded, so I can always trace a number back to the scrape it came from.
+- **Silver** is the cleaned data: the same listings, with prices in dollars,
+  consistent names and one row per listing per scrape.
+- **Gold** will hold the answers: price per square metre by neighbourhood,
+  how many listings disappear each month, and so on. It's the part I'm
+  building next.
+
+I keep loading and cleaning apart. The account that loads the raw files can
+only add to Bronze, and the one that cleans the data can only read Bronze
+and write to Silver and Gold, so a mistake in one step can't wipe out the
+work of the other.
+
+It also keeps costs low. Snowflake only charges while it's actually running
+a query. I use its smallest size, and it switches itself off after five
+minutes without work, so a project like this costs very little to run.
+
+This is how the tables fit together. The `RAW_` tables are Bronze, the `STG_`
+tables are Silver. Each scrape adds new rows to Bronze, and each Bronze table
+is cleaned into one Silver table with the same shape for every agency. The
+Century 21 details are linked to its listings by the listing id. Only the
+main columns are shown.
+
+```mermaid
+erDiagram
+    RAW_C21_LISTINGS }o--|| STG_C21__LISTINGS : "cleaned into"
+    RAW_REMAX_LISTINGS }o--|| STG_REMAX__LISTINGS : "cleaned into"
+    RAW_ALFA_LISTINGS }o--|| STG_ALFA__LISTINGS : "cleaned into"
+    RAW_FIRMACASAS_LISTINGS }o--|| STG_FIRMACASAS__LISTINGS : "cleaned into"
+    RAW_C21_LISTING_DETAILS }o--|| STG_C21__LISTING_DETAILS : "cleaned into"
+    RAW_C21_LISTINGS }o--o| RAW_C21_LISTING_DETAILS : "property_id"
+    STG_C21__LISTINGS }o--o| STG_C21__LISTING_DETAILS : "listing_id"
+
+    RAW_C21_LISTINGS {
+        string PROPERTY_ID "listing id at the agency"
+        string _BATCH_ID "which scrape"
+        string PROPERTY_TYPE
+        string CITY
+        number PRICE_AMOUNT
+        number LAND_M2
+        number CONSTRUCTION_M2
+        string URL
+        string _SOURCE_FILE "file it came from"
+    }
+    RAW_REMAX_LISTINGS {
+        string PROPERTY_ID
+        string _BATCH_ID
+        string PROPERTY_TYPE
+        string TRANSACTION_TYPE
+        string PRICE_TEXT
+        float LATITUDE
+        float LONGITUDE
+        string URL
+    }
+    RAW_ALFA_LISTINGS {
+        string PROPERTY_ID
+        string _BATCH_ID
+        string PROPERTY_TYPE
+        string TRANSACTION_TYPE
+        number PRICE_AMOUNT
+        string CURRENCY
+        string URL
+    }
+    RAW_FIRMACASAS_LISTINGS {
+        string PROPERTY_ID
+        string _BATCH_ID
+        string PROPERTY_CATEGORY
+        string TRANSACTION_TYPE
+        number PRICE_AMOUNT
+        string CURRENCY
+        string URL
+    }
+    RAW_C21_LISTING_DETAILS {
+        string PROPERTY_ID "fetched once per listing"
+        string FETCH_STATUS
+        float LATITUDE
+        float LONGITUDE
+        number PARKING_SPACES
+        number YEAR_BUILT
+        string FEATURES_JSON "amenities"
+        string PHOTO_URLS "all photos, as JSON"
+    }
+    STG_C21__LISTINGS {
+        string listing_id PK
+        string batch_id PK
+        string department
+        string property_type "casa, departamento, terreno"
+        string operation "venta, alquiler, anticretico"
+        number price_usd
+        number built_m2
+        number land_m2
+        number price_usd_per_m2
+        boolean is_price_plausible
+    }
+    STG_REMAX__LISTINGS {
+        string listing_id PK
+        string batch_id PK
+        string department
+        number price_usd
+        number price_usd_per_m2
+    }
+    STG_ALFA__LISTINGS {
+        string listing_id PK
+        string batch_id PK
+        string department
+        number price_usd
+        number price_usd_per_m2
+    }
+    STG_FIRMACASAS__LISTINGS {
+        string listing_id PK
+        string batch_id PK
+        string department
+        number price_usd
+        number price_usd_per_m2
+    }
+    STG_C21__LISTING_DETAILS {
+        string listing_id PK
+        string municipality
+        float latitude
+        float longitude
+        number parking_spaces
+        number year_built
+        boolean has_private_pool
+        boolean has_elevator
+        variant photo_urls
+    }
 ```
 
-Sources: https://c21.com.bo, https://remax.bo, https://firmacasas.com, https://alfa.bo.
+**dbt** turns those raw tables into clean ones. With dbt, every cleaning step
+is a SQL file kept in this repository, so the rules are written down, they
+change through pull requests like any other code, and I can rebuild every
+table from the raw data whenever I change one.
 
-## Prerequisites
+This is where most of the real work happens:
 
-- Python 3.11+ (project `.venv` uses 3.12) and [uv](https://docs.astral.sh/uv/)
-- Docker, for the local Airflow stack
-- Snowflake CLI (`snow`), optional, for ad-hoc access
-- An Azure Storage container, for uploads
+- Prices in bolivianos are converted to dollars, at a rate I set in one
+  place (12 bolivianos per dollar for now).
+- Property types get the same names across agencies: a "Penthouse", a
+  "Dúplex" and a "Condominio / Departamento" all count as an apartment.
+- Department and city names are spelled the same way everywhere.
+- Each agency's columns are lined up, so the four can be compared.
+- Prices that can't be right are flagged, and the price per square metre
+  is worked out from the built area, or the land area for a plot.
 
-## Setup
+dbt also tests the results every time it runs. It checks, for example, that
+no listing shows up twice in the same scrape, and it warns me when an
+agency's data hasn't been loaded in more than ten days.
 
-```bash
-cp .env.example .env          # then fill in values (never commit .env)
-uv sync                       # install Python dependencies into .venv
-uv run playwright install chromium
-```
+dbt runs inside Snowflake itself, as a
+[dbt project on Snowflake](https://docs.snowflake.com/en/user-guide/data-engineering/dbt-projects-on-snowflake).
+I deploy the project to Snowflake and Snowflake runs it, so there's no
+separate server to look after and no password stored anywhere. The run uses
+the permissions of whoever starts it.
 
-All connection settings (Azure, Airflow) are read from `.env`. Load it per
-command with `uv run --env-file .env ...` rather than exporting it globally.
-
-## Run locally
-
-```bash
-# Scrapers: scrape, check completeness (±5%), upload to Azure Blob only if it passes.
-# Local test without upload: add --limit 25 --no-upload --output /tmp/test
-uv run --env-file .env pipelines/ingestion/bronze/run_c21.py
-uv run --env-file .env pipelines/ingestion/bronze/run_remax.py
-uv run --env-file .env pipelines/ingestion/bronze/run_firmacasas.py
-uv run --env-file .env pipelines/ingestion/bronze/run_alfa.py
-```
-
-Airflow: see `pipelines/orchestration/airflow/README.md`.
-
-## Status and known issues
-
-- Scrapers: working locally (first full run 2026-12-12: 6,533 listings).
-- Transformation layer: dbt on Snowflake (`pipelines/dbt/`), started
-  2026-12-24 with the C21 Silver model; other sources and Gold to follow.
-- Airflow: ported, not yet started in this project; set `AIRFLOW_UID` in `.env`.
-- Tests: Python unit tests for the scrapers and completeness checks (`tests/`).
-
-See `docs/project-profile.md` for decisions and open items.
+I manage the Python packages with **uv**, and the SQL is checked with
+**SQLFluff** before it goes in.
