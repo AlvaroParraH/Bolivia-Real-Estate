@@ -9,6 +9,7 @@ collect) and a runner script (CLI). All runners publish through `publish.py`.
 | RE/MAX (remax.bo) | `remax_scraper.py` | `run_remax.py` | Playwright, reads the server-rendered page data | Whole site (`/search/`): every property and transaction type, all of Bolivia (~5,750 listings). `--scope categories` instead runs 8 searches: houses/apartments/land for sale and rent, houses/apartments in anticretico |
 | Firmacasas (firmacasas.com) | `firmacasas_scraper.py` | `run_firmacasas.py` | Public JSON API | Everything: no category or transaction-type filter, so all categories (including `Depósito`, and any category the site adds later, labelled `Unknown (<id>)`) and sale, rent and anticretico, all cities |
 | ALFA (alfa.bo) | `alfa_scraper.py` | `run_alfa.py` | Plain HTTP, parses the server-rendered results grid (no browser) | 7 searches, one per site property type (Departamento, Casa, Terreno, Oficina, Local Comercial, Galpón o Industrial, Otro); together they cover the whole catalogue (~5,100 listings). A type above the site's 600-result cap is split by department and price range ([site cap](#alfa-600-result-site-cap)) |
+| Century 21 listing details | `c21_detail_scraper.py` | `run_c21_details.py` | Plain HTTP, each listing page's JSON (`<url>?json=true`) | Every C21 listing in Bronze that has no details yet, **once per listing** ([C21 listing details](#c21-listing-details)) |
 
 Shared modules:
 
@@ -174,7 +175,8 @@ search), which dropped 605 Santa Cruz listings in the 2026-12-12 batch.
   completeness results, RE/MAX pagination and Azure upload events). Blob URLs
   are logged without their query string, so a SAS token is never written.
 - Azure Blob: `<container>/<source>/<batch>/<file>`, with sources `c21/`,
-  `remax/`, `firmacasas/` and `alfa/`.
+  `remax/`, `firmacasas/` and `alfa/`, plus `c21_details/` for the C21
+  listing details.
 - `PROJECT_ROOT` env var overrides the root used for `logs/` (the Airflow DAG
   sets it to the container mount).
 
@@ -187,6 +189,68 @@ search), which dropped 605 Santa Cruz listings in the 2026-12-12 batch.
 | `AZURE_STORAGE_ACCOUNT_URL` + `AZURE_STORAGE_SAS_TOKEN` | Alternative auth: account URL + SAS |
 | `AZURE_STORAGE_CONTAINER` | Default container name |
 | `PROJECT_ROOT` | Optional output root override |
+
+## C21 listing details
+
+`run_c21_details.py` fetches the details of each Century 21 listing **once**:
+coordinates, street, rooms, parking, construction year, agent-entered quality
+and condition, the amenity checklist, listing status and the photo URLs.
+
+```bash
+# Full run: needs the AZURE_* settings and the Snowflake CLI connection (default bolivia-real-estate-dev)
+uv run --env-file .env pipelines/ingestion/bronze/run_c21_details.py
+
+# Local test: two listings, no Snowflake, no upload
+uv run pipelines/ingestion/bronze/run_c21_details.py --no-upload --output /tmp/c21_details \
+  --listing-url https://c21.com.bo/propiedad/<id>_<slug> --listing-url https://c21.com.bo/propiedad/<id>_<slug>
+```
+
+How "once" works:
+
+1. **To-do list from Snowflake.** One query (role `REAL_ESTATE_DEV_INGESTOR`)
+   returns every listing id in `BRONZE.RAW_C21_LISTINGS` (any batch) with no row
+   in `BRONZE.RAW_C21_LISTING_DETAILS`, one row per id (latest URL when the
+   slug changed). Listings that have left the site are included: C21 still
+   answers for most of them, with their final status.
+2. **Fetch.** `GET <listing url>?json=true`, same pacing as the C21 scraper
+   (0.2-0.6 s between requests). No browser, and no page visit is registered.
+   A 404 is recorded as `fetch_status = 'not_found'` and not retried; other
+   errors are not recorded, so the listing is retried on the next run. The run
+   stops after 20 failures in a row (`--max-consecutive-errors`).
+3. **Upload in parts** of 500 listings (`--part-size`) to
+   `<container>/c21_details/<batch>/c21_listing_details_<batch>_partNNNN.parquet`.
+   An interrupted run keeps the parts already uploaded.
+4. **Load before the next run.** Run `load_bronze_listings.sql`; the next
+   detail run then skips everything loaded. Silver keeps one row per listing
+   even if a part is loaded twice.
+5. **One run at a time.** `logs/c21_details.lock` blocks a second run; delete
+   it only if a run was killed and left it behind.
+
+The first run fetches all ~5,770 listings (about 2.5 h); later runs only the
+new ones (a few hundred).
+
+**Privacy.** The JSON also holds the agent's and office's names, phones and
+e-mails. `c21_detail_scraper.py` keeps only the fields it names (an
+allow-list), so none of that is written. Street, number and coordinates are
+dropped when the listing hides them (`ocultarCalleInternet`,
+`ocultarNumeroInternet`, `ocultarMapaInternet`). The free-text description is
+not kept, as agents often put phone numbers in it.
+
+**Photos.** `PHOTO_URLS` is a JSON array of every listing photo (1200x900, in
+display order; floor plans excluded) and `PHOTO_COUNT` its length. Only the
+URLs are stored, for a later finish-quality check. C21 photo URLs may stop
+working once a listing is removed, so that check should run soon after each
+detail run.
+
+| Option | Meaning |
+|---|---|
+| `--listing-url URL` | Fetch only this listing (repeatable); skips Snowflake. |
+| `--limit N` | Fetch at most N listings. |
+| `--part-size N` | Listings per uploaded file (default 500). |
+| `--max-consecutive-errors N` | Stop after N failures in a row (default 20). |
+| `--snowflake-connection NAME` | Snowflake CLI connection (default `SNOWFLAKE_CONNECTION_NAME` or `bolivia-real-estate-dev`). |
+| `--snowflake-role`, `--snowflake-warehouse` | Default `REAL_ESTATE_DEV_INGESTOR`, `COMPUTE_WH`. |
+| `--output DIR`, `--no-upload`, `--azure-container` | As for the other runners. |
 
 ## Parquet types
 

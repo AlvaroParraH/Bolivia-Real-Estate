@@ -24,6 +24,14 @@
 {%- endmacro %}
 
 {#
+  One yes/no item of a JSON checklist (VARIANT object of filled-in items, e.g. C21 features):
+  NULL when there is no checklist at all, FALSE when the item is missing or unticked.
+#}
+{% macro checklist_flag(features, key) -%}
+    case when {{ features }} is not null then coalesce(try_to_boolean({{ features }}['{{ key }}']::varchar), false) end
+{%- endmacro %}
+
+{#
   CTEs priced, flagged and final over a relation that already has the typed source columns
   (listing_id ... loaded_at, see stg_c21__listings). The model ends with: select * from final.
   - price_usd: BOB converted at var usd_bob_rate.

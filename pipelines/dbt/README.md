@@ -18,11 +18,12 @@ stored and nothing runs on a local warehouse connection.
 | Path | Contents |
 |---|---|
 | `models/silver/staging/` | `stg_<source>__listings` for c21, remax, alfa and firmacasas: one cleaned view per Bronze table, grain listing x batch, same columns |
+| `models/silver/staging/stg_c21__listing_details.sql` | C21 listing details (coordinates, rooms, parking, amenities, photo URLs), one row per listing; joins `stg_c21__listings` on `listing_id` |
 | `models/silver/intermediate/` | Current listing state and all sources combined (to do) |
 | `models/gold/marts/` | Consumer tables, readable by the MCP server role (to do) |
 | `macros/generate_schema_name.sql` | Builds in `SILVER`/`GOLD` exactly, not `SILVER_GOLD` |
 | `macros/normalize_department.sql` | Department slug or label to official name |
-| `macros/listings.sql` | Shared listings logic: place key, operation, USD price, plausibility flag, price per m² |
+| `macros/listings.sql` | Shared listings logic: place key, operation, USD price, plausibility flag, price per m², checklist yes/no flag |
 | `seeds/place_departments.csv` | Municipality/city to department (RE/MAX, Firmacasas), loaded as `SILVER.PLACE_DEPARTMENTS` |
 
 Models set their schema with `+schema` in `dbt_project.yml`. Descriptions in the
