@@ -22,26 +22,29 @@ import json
 import random
 import time
 from dataclasses import dataclass, fields
-from datetime import datetime, timezone
 from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 
-DEFAULT_USER_AGENT = (
-    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-    "AppleWebKit/537.36 (KHTML, like Gecko) "
-    "Chrome/149.0.0.0 Safari/537.36"
+from detail_common import (
+    DEFAULT_REQUEST_RETRIES,
+    DEFAULT_REQUEST_TIMEOUT,
+    DEFAULT_RETRY_WAIT_S,
+    DEFAULT_USER_AGENT,
+    FETCH_NOT_FOUND,
+    FETCH_OK,
+    NotFound,
+    now_utc_iso,
 )
+from detail_common import clean_text as _text
+from detail_common import coordinate as _coordinate
+from detail_common import to_float as _float
+from detail_common import to_int as _int
+
 # Same pacing as the C21 listing scraper, between two detail requests.
 DEFAULT_MIN_DELAY_MS = 200
 DEFAULT_MAX_DELAY_MS = 600
-DEFAULT_REQUEST_TIMEOUT = 60
-DEFAULT_REQUEST_RETRIES = 3
-DEFAULT_RETRY_WAIT_S = 2.0
-
-FETCH_OK = "ok"
-FETCH_NOT_FOUND = "not_found"
 
 # Checklist entries (entity.caracteristicasJSON) that are not property features.
 _EXCLUDED_FEATURES = frozenset({"matterport"})
@@ -95,10 +98,6 @@ class ListingDetail:
     photo_urls: str | None
 
 
-def now_utc_iso() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
-
-
 def detail_json_url(listing_url: str) -> str:
     """The JSON address of a listing page: same path, query replaced by ``json=true``."""
     parts = urlsplit(listing_url.strip())
@@ -107,40 +106,11 @@ def detail_json_url(listing_url: str) -> str:
     return urlunsplit((parts.scheme, parts.netloc, parts.path, "json=true", ""))
 
 
-def _text(value: Any) -> str | None:
-    if value is None or isinstance(value, (dict, list)):
-        return None
-    text = " ".join(str(value).split())
-    return text or None
-
-
-def _float(value: Any) -> float | None:
-    if value is None or isinstance(value, bool):
-        return None
-    try:
-        number = float(str(value).strip().replace(",", ""))
-    except ValueError:
-        return None
-    return number if number == number else None  # drop NaN
-
-
-def _int(value: Any) -> int | None:
-    number = _float(value)
-    return None if number is None else int(round(number))
-
-
 def _flag(value: Any) -> bool:
     """C21 sends hide flags as bool, 0/1 or '0'/'1'."""
     if isinstance(value, str):
         return value.strip().lower() in ("1", "true", "si", "sí")
     return bool(value)
-
-
-def _coordinate(value: Any, limit: float) -> float | None:
-    number = _float(value)
-    if number is None or number == 0 or abs(number) > limit:
-        return None
-    return number
 
 
 def _date(value: Any) -> str | None:
@@ -252,10 +222,6 @@ def not_found_detail(*, property_id: str, url: str, fetched_at: str) -> ListingD
     empty: dict[str, Any] = {field.name: None for field in fields(ListingDetail)}
     empty.update(insert_datetime=fetched_at, property_id=property_id, url=url, fetch_status=FETCH_NOT_FOUND)
     return ListingDetail(**empty)
-
-
-class NotFound(Exception):
-    """The site answered 404 for a listing."""
 
 
 def request_detail_json(listing_url: str) -> dict:

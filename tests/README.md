@@ -12,6 +12,8 @@ approved integration-test workflow explicitly provides them.
   validation.
 - `test_alfa_parsing.py`: ALFA price/area number parsing, listing-card
   parsing (including sale-and-rent cards) and results-page total/last page.
+- `test_alfa_details.py`: visible-browser manual capture, field validation,
+  retry behavior and runner wiring (browser interaction mocked).
 - `test_firmacasas_completeness.py`: Firmacasas unfiltered request, category
   labels and completeness against the API `count` (API mocked).
 - `test_completeness_all_sources.py`: the shared ±5% tolerance and its

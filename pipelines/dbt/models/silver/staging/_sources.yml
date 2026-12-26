@@ -27,9 +27,30 @@ sources:
       - name: raw_remax_listings
         identifier: RAW_REMAX_LISTINGS
         description: "RE/MAX Bolivia (remax.bo): whole-site search; a listing can repeat per presenting agent."
+      - name: raw_remax_listing_details
+        identifier: RAW_REMAX_LISTING_DETAILS
+        description: >
+          RE/MAX listing details from each listing page, fetched once per listing by
+          run_remax_details.py (grain PROPERTY_ID, the listing slug). No agent or office personal data.
+        config:
+          freshness: null  # loaded only when new listings appear; no regular cadence
       - name: raw_alfa_listings
         identifier: RAW_ALFA_LISTINGS
         description: "ALFA Inmobiliaria (alfa.bo): prices in BOB or USD; one unlabeled area per card."
+      - name: raw_alfa_listing_details
+        identifier: RAW_ALFA_LISTING_DETAILS
+        description: >
+          ALFA listing details manually transcribed by a user from a visible browser
+          (grain PROPERTY_ID); the program does not read listing pages or APIs.
+        config:
+          freshness: null  # captured manually when needed, with no regular cadence
       - name: raw_firmacasas_listings
         identifier: RAW_FIRMACASAS_LISTINGS
         description: "Firmacasas public API. AGENT_NAME and AGENT_PHONE are personal data."
+      - name: raw_firmacasas_listing_details
+        identifier: RAW_FIRMACASAS_LISTING_DETAILS
+        description: >
+          Firmacasas listing details from the site API, fetched once per listing by
+          run_firmacasas_details.py (grain PROPERTY_ID, the listing code). No owner or agent personal data.
+        config:
+          freshness: null  # loaded only when new listings appear; no regular cadence

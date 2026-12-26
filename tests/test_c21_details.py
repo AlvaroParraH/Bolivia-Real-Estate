@@ -16,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pipelines" / "inge
 import pyarrow.parquet as pq  # noqa: E402
 
 import c21_detail_scraper as details  # noqa: E402
+import detail_runner  # noqa: E402
 import run_c21_details as runner  # noqa: E402
 
 URL = "https://c21.com.bo/propiedad/132780_casa-de-ejemplo"
@@ -211,7 +212,7 @@ class FetchTests(unittest.TestCase):
         ]
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "details.parquet"
-            runner.write_parquet(records, path)
+            detail_runner.write_parquet(records, path)
             table = pq.read_table(path)
         schema = {field.name: str(field.type) for field in table.schema}
         self.assertEqual(schema["insert_datetime"], "timestamp[us, tz=UTC]")
@@ -228,21 +229,30 @@ class RunnerTests(unittest.TestCase):
             runner.property_id_from_url("https://c21.com.bo/v/resultados")
 
     def test_explicit_urls_give_one_entry_per_listing(self):
-        todo = runner.todo_from_urls([URL, URL + "-nuevo-slug", "https://c21.com.bo/propiedad/1_x"])
+        todo = detail_runner.todo_from_urls(
+            runner.SOURCE, [URL, URL + "-nuevo-slug", "https://c21.com.bo/propiedad/1_x"]
+        )
         self.assertEqual(todo, [("132780", URL), ("1", "https://c21.com.bo/propiedad/1_x")])
 
     def test_todo_query_skips_listings_already_fetched(self):
-        sql = " ".join(runner.TODO_SQL.split()).lower()
+        sql = " ".join(runner.SOURCE.todo_sql().split()).lower()
+        self.assertIn("from bolivia_real_estate.bronze.raw_c21_listings as listings", sql)
         self.assertIn("not exists", sql)
         self.assertIn("raw_c21_listing_details", sql)
         self.assertIn("group by listings.property_id", sql)
 
+    def test_copy_statement_comes_from_the_load_script(self):
+        sql = runner.SOURCE.copy_sql()
+        self.assertTrue(sql.startswith("COPY INTO BOLIVIA_REAL_ESTATE.BRONZE.RAW_C21_LISTING_DETAILS ("))
+        self.assertIn("/c21_details/", sql)
+        self.assertNotIn("RAW_C21_LISTINGS (", sql)
+
     def test_lock_refuses_a_second_run(self):
         with tempfile.TemporaryDirectory() as tmp:
             lock = Path(tmp) / "run.lock"
-            with runner.run_lock(lock):
+            with detail_runner.run_lock(runner.SOURCE, lock):
                 with self.assertRaises(SystemExit):
-                    with runner.run_lock(lock):
+                    with detail_runner.run_lock(runner.SOURCE, lock):
                         pass
             self.assertFalse(lock.exists())
 
@@ -258,20 +268,20 @@ class RunnerTests(unittest.TestCase):
             return outcome
 
         writer = mock.Mock()
-        stats = runner.RunStats()
+        stats = detail_runner.RunStats()
         todo = [("1", URL), ("2", URL), ("3", URL)]
         with mock.patch.object(runner, "fetch_detail", side_effect=fake_fetch), mock.patch.object(runner, "polite_pause"):
-            runner.fetch_all(todo, writer, max_consecutive_errors=5, stats=stats)
+            detail_runner.fetch_all(runner.SOURCE, todo, writer, max_consecutive_errors=5, stats=stats)
         self.assertEqual((stats.ok, stats.not_found, stats.errors, stats.stopped_early), (1, 1, 1, False))
         self.assertEqual(writer.add.call_count, 2)  # the failed listing is not recorded, so it is retried
 
     def test_fetch_all_stops_after_consecutive_errors(self):
-        stats = runner.RunStats()
+        stats = detail_runner.RunStats()
         todo = [(str(i), URL) for i in range(10)]
         with mock.patch.object(runner, "fetch_detail", side_effect=RuntimeError("down")), mock.patch.object(
             runner, "polite_pause"
         ):
-            runner.fetch_all(todo, mock.Mock(), max_consecutive_errors=3, stats=stats)
+            detail_runner.fetch_all(runner.SOURCE, todo, mock.Mock(), max_consecutive_errors=3, stats=stats)
         self.assertEqual((stats.errors, stats.stopped_early), (3, True))
 
 

@@ -32,6 +32,19 @@
 {%- endmacro %}
 
 {#
+  One amenity of a JSON array of amenity names (VARIANT, e.g. RE/MAX and Firmacasas features).
+  `name` is written lower case without accents ('parqueo subterraneo'); the array is matched the
+  same way, so 'Parqueo subterráneo' matches. NULL when the array is missing or empty (the agent
+  filled nothing in, so "no" cannot be told from "not stated"), else TRUE or FALSE.
+#}
+{% macro amenity_flag(features, name) -%}
+    case
+        when array_size({{ features }}) > 0
+            then contains({{ normalize_place_key(features ~ '::varchar') }}, '"{{ name }}"')
+    end
+{%- endmacro %}
+
+{#
   CTEs priced, flagged and final over a relation that already has the typed source columns
   (listing_id ... loaded_at, see stg_c21__listings). The model ends with: select * from final.
   - price_usd: BOB converted at var usd_bob_rate.

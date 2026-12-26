@@ -1,0 +1,132 @@
+version: 2
+
+models:
+  - name: stg_remax__listing_details
+    description: >
+      Silver: RE/MAX (remax.bo) listing details, cleaned and typed. One row per listing (grain
+      LISTING_ID, the slug), built by dbt as a view over BRONZE.RAW_REMAX_LISTING_DETAILS. Details are
+      fetched once per listing, so status and dates describe the listing when it was first fetched.
+      Join to stg_remax__listings on LISTING_ID.
+    columns:
+      - name: listing_id
+        description: "RE/MAX listing slug; one row per slug. Joins stg_remax__listings."
+        data_tests:
+          - not_null
+          - unique
+      - name: remax_id
+        description: "Numeric RE/MAX listing id."
+      - name: mls_id
+        description: "RE/MAX MLS id (e.g. 120033086-140); stays the same when the slug changes."
+      - name: url
+        description: "Listing page the details were fetched for."
+      - name: fetch_status
+        description: "'ok', or 'not_found' when the site answered 404 (detail columns are then NULL)."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["ok", "not_found"]
+      - name: fetched_at_utc
+        description: "When the details were fetched, UTC."
+        data_tests:
+          - not_null
+      - name: batch_id
+        description: "Detail run (YYYYMMDD_HHMMSS, local run time) from the Azure Blob folder name."
+      - name: listing_status
+        description: "RE/MAX status at fetch time, as shown, e.g. Activa, Oferta/Reserva (an offer is in)."
+      - name: is_published
+        description: "RE/MAX is_published flag at fetch time."
+      - name: operation
+        description: "venta, alquiler or anticretico."
+      - name: contract_type
+        description: "Listing contract type as RE/MAX names it."
+      - name: property_type_raw
+        description: "Property subtype as RE/MAX names it, e.g. Casa, Departamento, Terreno."
+      - name: property_type
+        description: "Normalized type: departamento, casa, terreno or otro (same mapping as stg_remax__listings)."
+      - name: area_type
+        description: "RE/MAX area (use), e.g. Residencial."
+      - name: department
+        description: "Department, from the city via the place_departments seed; NULL when the city is not in the seed."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Chuquisaca", "La Paz", "Cochabamba", "Oruro", "Potosí", "Tarija", "Santa Cruz", "Beni", "Pando"]
+              config:
+                severity: warn
+      - name: city
+        description: "City as RE/MAX names it."
+      - name: province
+        description: "Province as RE/MAX names it."
+      - name: zone_name
+        description: "Zone (neighbourhood) as RE/MAX names it."
+      - name: latitude
+        description: "Latitude (WGS84); NULL when missing, 0, hidden or outside Bolivia."
+      - name: longitude
+        description: "Longitude (WGS84); NULL when missing, 0, hidden or outside Bolivia."
+      - name: bedrooms
+        description: "Bedrooms."
+      - name: bathrooms
+        description: "Bathrooms."
+      - name: price_usd
+        description: "Asking price in US dollars, as RE/MAX converts it; NULL when 0."
+      - name: price_bob
+        description: "Asking price in bolivianos, as RE/MAX converts it; NULL when 0."
+      - name: exchange_rate
+        description: "Bolivianos per US dollar RE/MAX used."
+      - name: is_price_hidden
+        description: "TRUE when the price is hidden on the website."
+      - name: quality_score
+        description: "RE/MAX listing quality score (0-100) as sent."
+      - name: listed_on
+        description: "Listing date."
+      - name: first_upload_on
+        description: "First upload date."
+      - name: contract_end_on
+        description: "End date of the listing contract."
+      - name: cancelled_on
+        description: "Cancellation date, when cancelled."
+      - name: created_at_utc
+        description: "When the listing was created, UTC."
+      - name: updated_at_utc
+        description: "Last update of the listing, UTC."
+      - name: features
+        description: "Amenities ticked on the listing, as a JSON array of names (VARIANT); [] = none ticked."
+      - name: photo_urls
+        description: "Photo URLs as a JSON array (VARIANT), in display order; kept for the AI finish-quality step."
+      - name: photo_count
+        description: "Number of photos."
+      - name: source_file
+        description: "Stage-relative path of the Bronze file the row came from."
+      - name: source_file_row_number
+        description: "Row number within that file."
+      - name: loaded_at
+        description: "When the row was loaded into Bronze."
+      - name: has_amenity_list
+        description: "TRUE when at least one amenity is ticked; when FALSE every amenity flag is NULL."
+      - name: has_pool
+        description: "Amenity 'Piscina'."
+      - name: has_parking
+        description: "Amenity 'Parqueo'."
+      - name: has_underground_parking
+        description: "Amenity 'Parqueo subterráneo'."
+      - name: has_elevator
+        description: "Amenity 'Ascensor'."
+      - name: is_furnished
+        description: "Amenity 'Amoblado'."
+      - name: has_garden
+        description: "Amenity 'Jardín'."
+      - name: has_terrace
+        description: "Amenity 'Terraza'."
+      - name: has_balcony
+        description: "Amenity 'Balcón'."
+      - name: has_walk_in_closet
+        description: "Amenity 'Vestidor'."
+      - name: has_laundry
+        description: "Amenity 'Lavandería'."
+      - name: has_sauna
+        description: "Amenity 'Sauna'."
+      - name: has_concierge
+        description: "Amenity 'Conserje'."
+      - name: is_brand_new
+        description: "Amenity 'A estrenar' (never lived in)."

@@ -9,7 +9,10 @@ collect) and a runner script (CLI). All runners publish through `publish.py`.
 | RE/MAX (remax.bo) | `remax_scraper.py` | `run_remax.py` | Playwright, reads the server-rendered page data | Whole site (`/search/`): every property and transaction type, all of Bolivia (~5,750 listings). `--scope categories` instead runs 8 searches: houses/apartments/land for sale and rent, houses/apartments in anticretico |
 | Firmacasas (firmacasas.com) | `firmacasas_scraper.py` | `run_firmacasas.py` | Public JSON API | Everything: no category or transaction-type filter, so all categories (including `Depósito`, and any category the site adds later, labelled `Unknown (<id>)`) and sale, rent and anticretico, all cities |
 | ALFA (alfa.bo) | `alfa_scraper.py` | `run_alfa.py` | Plain HTTP, parses the server-rendered results grid (no browser) | 7 searches, one per site property type (Departamento, Casa, Terreno, Oficina, Local Comercial, Galpón o Industrial, Otro); together they cover the whole catalogue (~5,100 listings). A type above the site's 600-result cap is split by department and price range ([site cap](#alfa-600-result-site-cap)) |
-| Century 21 listing details | `c21_detail_scraper.py` | `run_c21_details.py` | Plain HTTP, each listing page's JSON (`<url>?json=true`) | Every C21 listing in Bronze that has no details yet, **once per listing** ([C21 listing details](#c21-listing-details)) |
+| Century 21 listing details | `c21_detail_scraper.py` | `run_c21_details.py` | Plain HTTP, each listing page's JSON (`<url>?json=true`) | Every C21 listing in Bronze that has no details yet, **once per listing** ([Listing details](#listing-details-c21-remax-firmacasas-alfa)) |
+| RE/MAX listing details | `remax_detail_scraper.py` | `run_remax_details.py` | Plain HTTP, the listing JSON in each page's `data-page` attribute (no browser) | Every RE/MAX listing in Bronze that has no details yet, **once per listing** |
+| Firmacasas listing details | `firmacasas_detail_scraper.py` | `run_firmacasas_details.py` | Public JSON API (`/api/properties/property/<id>/`) | Every Firmacasas listing in Bronze that has no details yet, **once per listing** |
+| ALFA listing details | `alfa_detail_scraper.py` | `run_alfa_details.py` | Opens a visible browser; user manually transcribes public fields | Every ALFA listing in Bronze without details, once per listing; the program does not read page/API content |
 
 Shared modules:
 
@@ -19,6 +22,8 @@ Shared modules:
 - `completeness.py`: the ±5% completeness validator.
 - `parquet_export.py`: typed Parquet writer.
 - `azure_blob_uploader.py`: Azure settings check and upload.
+- `detail_runner.py`: shared run flow of the listing-detail tools (to-do list, parts, upload, load, lock).
+- `detail_common.py`: helpers shared by the detail scrapers.
 
 ## Run
 
@@ -30,6 +35,9 @@ uv run --env-file .env pipelines/ingestion/bronze/run_c21.py
 uv run --env-file .env pipelines/ingestion/bronze/run_remax.py
 uv run --env-file .env pipelines/ingestion/bronze/run_firmacasas.py
 uv run --env-file .env pipelines/ingestion/bronze/run_alfa.py
+
+# ALFA details: opens listing pages visibly; the user enters the displayed fields
+uv run --env-file .env pipelines/ingestion/bronze/run_alfa_details.py
 
 # Local test run: no upload, files kept in a folder of your choice
 uv run pipelines/ingestion/bronze/run_alfa.py --limit 25 --no-upload --output /tmp/alfa_test
@@ -175,8 +183,8 @@ search), which dropped 605 Santa Cruz listings in the 2026-12-12 batch.
   completeness results, RE/MAX pagination and Azure upload events). Blob URLs
   are logged without their query string, so a SAS token is never written.
 - Azure Blob: `<container>/<source>/<batch>/<file>`, with sources `c21/`,
-  `remax/`, `firmacasas/` and `alfa/`, plus `c21_details/` for the C21
-  listing details.
+  `remax/`, `firmacasas/` and `alfa/`, plus `c21_details/`, `remax_details/`
+  and `firmacasas_details/` for the listing details.
 - `PROJECT_ROOT` env var overrides the root used for `logs/` (the Airflow DAG
   sets it to the container mount).
 
@@ -190,67 +198,98 @@ search), which dropped 605 Santa Cruz listings in the 2026-12-12 batch.
 | `AZURE_STORAGE_CONTAINER` | Default container name |
 | `PROJECT_ROOT` | Optional output root override |
 
-## C21 listing details
+## Listing details (C21, RE/MAX, Firmacasas, ALFA)
 
-`run_c21_details.py` fetches the details of each Century 21 listing **once**:
-coordinates, street, rooms, parking, construction year, agent-entered quality
-and condition, the amenity checklist, listing status and the photo URLs.
+The detail runners process each listing **once**. They share their run
+flow (`detail_runner.py`) and differ only in how a listing is read:
+
+| Source | Runner | What it adds |
+|---|---|---|
+| Century 21 | `run_c21_details.py` | Coordinates, street, rooms, parking, construction year, agent-entered quality and condition, the amenity checklist, listing status (e.g. `cerrada`), photo URLs |
+| RE/MAX | `run_remax_details.py` | Coordinates, city/province/zone, amenity list (from 112 options), listing status (e.g. `Oferta/Reserva`), listing and contract dates, prices in USD and BOB, photo URLs |
+| Firmacasas | `run_firmacasas_details.py` | Coordinates, amenity list, parking, bedrooms with en-suite, construction year, created/approved/updated dates, presale and exclusivity, photo URLs |
+| ALFA | `run_alfa_details.py` | Address, coordinates and listing date, transcribed by the user from the visible browser |
 
 ```bash
 # Full run: needs the AZURE_* settings and the Snowflake CLI connection (default bolivia-real-estate-dev)
-uv run --env-file .env pipelines/ingestion/bronze/run_c21_details.py
+uv run --env-file .env pipelines/ingestion/bronze/run_remax_details.py
+uv run --env-file .env pipelines/ingestion/bronze/run_alfa_details.py
 
 # Local test: two listings, no Snowflake, no upload
-uv run pipelines/ingestion/bronze/run_c21_details.py --no-upload --output /tmp/c21_details \
-  --listing-url https://c21.com.bo/propiedad/<id>_<slug> --listing-url https://c21.com.bo/propiedad/<id>_<slug>
+uv run pipelines/ingestion/bronze/run_remax_details.py --no-upload --output /tmp/remax_details \
+  --listing-url https://remax.bo/propiedad/<slug> --listing-url https://remax.bo/propiedad/<slug>
+
+# ALFA detail capture; same local-only options are available for testing
+uv run pipelines/ingestion/bronze/run_alfa_details.py --no-upload --output /tmp/alfa_details \
+  --listing-url https://alfa.bo/propiedades/<slug>
 ```
 
 How "once" works:
 
 1. **To-do list from Snowflake.** One query (role `REAL_ESTATE_DEV_INGESTOR`)
-   returns every listing id in `BRONZE.RAW_C21_LISTINGS` (any batch) with no row
-   in `BRONZE.RAW_C21_LISTING_DETAILS`, one row per id (latest URL when the
-   slug changed). Listings that have left the site are included: C21 still
-   answers for most of them, with their final status.
-2. **Fetch.** `GET <listing url>?json=true`, same pacing as the C21 scraper
-   (0.2-0.6 s between requests). No browser, and no page visit is registered.
-   A 404 is recorded as `fetch_status = 'not_found'` and not retried; other
-   errors are not recorded, so the listing is retried on the next run. The run
-   stops after 20 failures in a row (`--max-consecutive-errors`).
+   returns every listing id in the source's Bronze listings table (any batch)
+   with no row in its Bronze details table, one row per id (latest URL when
+   it changed). For C21, listings that have left the site are included: C21
+   still answers for most of them, with their final status.
+2. **Fetch or capture manually.** C21, RE/MAX and Firmacasas use the pacing of
+   their listing scrapers (0.15-0.6 s); a 404 is recorded as
+   `fetch_status = 'not_found'`. ALFA opens the URL in the user's visible
+   browser and prompts for manual transcription; a clearly removed listing
+   can be marked `not_found`, while blocked or unclear pages should be skipped.
+   Other errors and skipped listings are not recorded, so they are retried.
+   The run stops after 20 consecutive failures
+   (`--max-consecutive-errors`).
 3. **Upload in parts** of 500 listings (`--part-size`) to
-   `<container>/c21_details/<batch>/c21_listing_details_<batch>_partNNNN.parquet`.
+   `<container>/<source>_details/<batch>/<source>_listing_details_<batch>_partNNNN.parquet`.
    An interrupted run keeps the parts already uploaded.
-4. **Load before the next run.** Run `load_bronze_listings.sql`; the next
-   detail run then skips everything loaded. Silver keeps one row per listing
-   even if a part is loaded twice.
-5. **One run at a time.** `logs/c21_details.lock` blocks a second run; delete
-   it only if a run was killed and left it behind.
+4. **Load at the end.** The runner runs the source's COPY statement from
+   `load_bronze_listings.sql`, so the next run's to-do list already skips
+   these listings. With `--no-load`, or if the load fails, run
+   `load_bronze_listings.sql` before the next detail run, or the same
+   listings are fetched again. Silver keeps one row per listing even if a part
+   is loaded twice.
+5. **One run at a time per source.** `logs/<source>_details.lock` blocks a
+   second run; delete it only if a run was killed and left it behind.
 
-The first run fetches all ~5,770 listings (about 2.5 h); later runs only the
-new ones (a few hundred).
-
-**Privacy.** The JSON also holds the agent's and office's names, phones and
-e-mails. `c21_detail_scraper.py` keeps only the fields it names (an
-allow-list), so none of that is written. Street, number and coordinates are
-dropped when the listing hides them (`ocultarCalleInternet`,
-`ocultarNumeroInternet`, `ocultarMapaInternet`). The free-text description is
-not kept, as agents often put phone numbers in it.
-
-**Photos.** `PHOTO_URLS` is a JSON array of every listing photo (1200x900, in
-display order; floor plans excluded) and `PHOTO_COUNT` its length. Only the
-URLs are stored, for a later finish-quality check. C21 photo URLs may stop
-working once a listing is removed, so that check should run soon after each
-detail run.
+The first runs fetch every listing (C21 ~5,770, about 2.5 h; RE/MAX ~6,100;
+Firmacasas ~740); later runs only the new ones.
 
 | Option | Meaning |
 |---|---|
-| `--listing-url URL` | Fetch only this listing (repeatable); skips Snowflake. |
+| `--listing-url URL` | Fetch only this listing (repeatable); skips the Snowflake to-do query. |
 | `--limit N` | Fetch at most N listings. |
 | `--part-size N` | Listings per uploaded file (default 500). |
 | `--max-consecutive-errors N` | Stop after N failures in a row (default 20). |
+| `--no-load` | Upload but do not load into Bronze. |
 | `--snowflake-connection NAME` | Snowflake CLI connection (default `SNOWFLAKE_CONNECTION_NAME` or `bolivia-real-estate-dev`). |
 | `--snowflake-role`, `--snowflake-warehouse` | Default `REAL_ESTATE_DEV_INGESTOR`, `COMPUTE_WH`. |
 | `--output DIR`, `--no-upload`, `--azure-container` | As for the other runners. |
+
+**Privacy.** Every detail scraper keeps only the fields it names (an
+allow-list). Left out on purpose:
+
+- C21: the agent's and office's names, phones and e-mails, and the free-text
+  description. Street, number and coordinates are dropped when the listing
+  hides them (`ocultarCalleInternet`, `ocultarNumeroInternet`,
+  `ocultarMapaInternet`).
+- RE/MAX: the agents (names, phones, e-mails, licence numbers, offices), the
+  descriptions and the property-registration number. Coordinates are dropped
+  when the listing hides its address (`show_addres_on_website`).
+- Firmacasas: the owner and creator (names, phones, e-mails), the description,
+  the comments and the property-registry number (`folio_number`), which can
+  identify the owner.
+
+**Photos.** `PHOTO_URLS` is a JSON array of every listing photo in display
+order and `PHOTO_COUNT` its length. Only the URLs are stored, for a later
+finish-quality check. Photo URLs may stop working once a listing is removed,
+so that check should run soon after each detail run.
+
+**ALFA details are manual.** The program opens each URL in the default visible
+browser and asks the user to transcribe the public address, coordinates and
+listing date. It does not read page content, call the site's API, disguise
+requests or automate challenges. If a page is blocked or unclear, skip it so
+it remains eligible for a later run; mark `not_found` only when the listing is
+clearly removed. Ctrl+C saves and loads records already captured.
 
 ## Parquet types
 
@@ -340,8 +379,9 @@ ALFA files use their own order (read by position in `stg_alfa__listings`):
 | 14 | `url` | Listing page |
 | 15 | `thumbnail_url` | Empty when the site shows its placeholder logo |
 
-Card fields only: coordinates, street address and posting date exist on each
-listing's detail page but are not collected, to avoid ~5,100 extra requests.
+Card fields remain the default snapshot. Address, coordinates and listing date
+are transcribed separately on demand with `run_alfa_details.py`; the tool does
+not issue automated listing-page requests.
 
 ### Crawling etiquette (ALFA)
 

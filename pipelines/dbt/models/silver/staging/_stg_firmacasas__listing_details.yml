@@ -1,0 +1,132 @@
+version: 2
+
+models:
+  - name: stg_firmacasas__listing_details
+    description: >
+      Silver: Firmacasas (firmacasas.com) listing details, cleaned and typed. One row per listing
+      (grain LISTING_ID), built by dbt as a view over BRONZE.RAW_FIRMACASAS_LISTING_DETAILS. Details are
+      fetched once per listing, so they describe the listing when it was first fetched.
+      Join to stg_firmacasas__listings on LISTING_ID.
+    columns:
+      - name: listing_id
+        description: "Firmacasas listing code (e.g. FVCA71331); one row per code. Joins stg_firmacasas__listings."
+        data_tests:
+          - not_null
+          - unique
+      - name: firmacasas_id
+        description: "Numeric Firmacasas id."
+      - name: url
+        description: "Listing page the details were fetched for."
+      - name: fetch_status
+        description: "'ok', or 'not_found' when the site answered 404 (detail columns are then NULL)."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["ok", "not_found"]
+      - name: fetched_at_utc
+        description: "When the details were fetched, UTC."
+        data_tests:
+          - not_null
+      - name: batch_id
+        description: "Detail run (YYYYMMDD_HHMMSS, local run time) from the Azure Blob folder name."
+      - name: property_type_raw
+        description: "Category as Firmacasas names it, e.g. Casa, Departamento, Terreno."
+      - name: property_type
+        description: "Normalized type: departamento, casa (includes quinta), terreno or otro."
+      - name: operation
+        description: "venta, alquiler or anticretico."
+      - name: property_state_code
+        description: "Firmacasas property_state code as sent; its meaning is not documented by the site."
+      - name: price_currency
+        description: "USD or BOB."
+      - name: price_amount
+        description: "Asking price in price_currency; NULL when 0."
+      - name: has_offer
+        description: "TRUE when the listing shows a discounted offer price."
+      - name: offer_price
+        description: "Discounted offer price in price_currency."
+      - name: department
+        description: "Department, from the city via the place_departments seed; NULL when the city is not in the seed."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Chuquisaca", "La Paz", "Cochabamba", "Oruro", "Potosí", "Tarija", "Santa Cruz", "Beni", "Pando"]
+              config:
+                severity: warn
+      - name: city
+        description: "City as Firmacasas names it."
+      - name: zone_name
+        description: "Zone (neighbourhood) as Firmacasas names it."
+      - name: address
+        description: "Street address as written on the listing."
+      - name: latitude
+        description: "Latitude (WGS84); NULL when missing, 0, hidden or outside Bolivia."
+      - name: longitude
+        description: "Longitude (WGS84); NULL when missing, 0, hidden or outside Bolivia."
+      - name: land_m2
+        description: "Total (land) area, square metres; NULL when 0."
+      - name: built_m2
+        description: "Built area, square metres; NULL when 0."
+      - name: year_built
+        description: "Year of construction; NULL unless between 1900 and five years after the fetch."
+      - name: bedrooms
+        description: "Bedrooms."
+      - name: bedrooms_suite
+        description: "Bedrooms with their own bathroom."
+      - name: bathrooms
+        description: "Bathrooms."
+      - name: parking_spaces
+        description: "Parking spaces; 0 can also mean the agent left it blank."
+      - name: is_pre_sale
+        description: "TRUE when sold off-plan."
+      - name: is_exclusive
+        description: "TRUE when the agency has the listing exclusively."
+      - name: project_name
+        description: "Development (building project) name, when part of one."
+      - name: project_start_on
+        description: "Development start date."
+      - name: project_delivery_on
+        description: "Development delivery date."
+      - name: contract_end_on
+        description: "End date of the listing contract with the agency."
+      - name: created_at_utc
+        description: "When the listing was created on Firmacasas, UTC."
+      - name: approved_at_utc
+        description: "When the listing was approved for publication, UTC."
+      - name: updated_at_utc
+        description: "Last update of the listing, UTC."
+      - name: features
+        description: "Amenities ticked on the listing, as a JSON array of names (VARIANT); [] = none ticked."
+      - name: photo_urls
+        description: "Photo URLs as a JSON array (VARIANT), in display order; kept for the AI finish-quality step."
+      - name: photo_count
+        description: "Number of photos."
+      - name: source_file
+        description: "Stage-relative path of the Bronze file the row came from."
+      - name: source_file_row_number
+        description: "Row number within that file."
+      - name: loaded_at
+        description: "When the row was loaded into Bronze."
+      - name: has_amenity_list
+        description: "TRUE when at least one amenity is ticked; when FALSE every amenity flag is NULL."
+      - name: has_pool
+        description: "Amenity 'Piscina'."
+      - name: has_elevator
+        description: "Amenity 'Ascensor'."
+      - name: is_furnished
+        description: "Amenity 'Amoblado'."
+      - name: has_security
+        description: "Amenity 'Seguridad'."
+      - name: has_gym
+        description: "Amenity 'Gimnasio'."
+      - name: has_grill
+        description: "Amenity 'Parrillero'."
+      - name: has_barbecue
+        description: "Amenity 'Churrasquera'."
+      - name: has_green_areas
+        description: "Amenity 'Áreas verdes'."
+      - name: is_in_condominium
+        description: "Amenity 'Condominio'."
+      - name: allows_pets
+        description: "Amenity 'Aceptan mascotas'."
