@@ -22,6 +22,8 @@ typed as (
         convert_timezone('UTC', bronze.insert_datetime)::timestamp_ntz as fetched_at_utc,
         bronze._batch_id as batch_id,
         nullif(trim(bronze.listing_code), '') as listing_code,
+        -- schema.org offer availability; 'InStock' on every live page, so not a sold signal.
+        nullif(trim(bronze.listing_status), '') as listing_status,
         nullif(trim(bronze.property_type), '') as property_type_raw,
         case
             when bronze.property_type = 'Departamento' then 'departamento'
@@ -29,6 +31,7 @@ typed as (
             when bronze.property_type = 'Terreno' then 'terreno'
             when bronze.property_type is not null then 'otro'
         end as property_type,
+        nullif(trim(bronze.property_subtype), '') as property_subtype,
         {{ normalize_operation("split_part(bronze.operation, '/', 1)") }} as operation,
         case
             when upper(trim(bronze.currency)) = 'USD' then 'USD'
@@ -62,6 +65,7 @@ typed as (
         bronze.bathrooms,
         bronze.half_bathrooms,
         bronze.parking_spaces,
+        case when bronze.floor_number between 0 and 60 then bronze.floor_number end as floor_number,
         case
             when bronze.year_built between 1900 and year(bronze.insert_datetime) + 5 then bronze.year_built
         end as year_built,
@@ -99,19 +103,20 @@ final as (
     select
         deduplicated.*,
         coalesce(array_size(deduplicated.features) > 0, false) as has_amenity_list,
-        {{ amenity_flag('deduplicated.features', 'piscina') }} as has_pool,
+        -- Flags use the option names of ALFA's form; NULL when the listing has no amenity list.
+        -- ALFA's form has no pool, furnished, gym, grill, terrace or pets option.
         {{ amenity_flag('deduplicated.features', 'ascensor') }} as has_elevator,
-        {{ amenity_flag('deduplicated.features', 'amoblado') }} as is_furnished,
-        {{ amenity_flag('deduplicated.features', 'seguridad') }} as has_security,
-        {{ amenity_flag('deduplicated.features', 'gimnasio') }} as has_gym,
-        {{ amenity_flag('deduplicated.features', 'parrillero') }} as has_grill,
-        {{ amenity_flag('deduplicated.features', 'churrasquera') }} as has_barbecue,
-        {{ amenity_flag('deduplicated.features', 'areas verdes') }} as has_green_areas,
-        {{ amenity_flag('deduplicated.features', 'terraza') }} as has_terrace,
         {{ amenity_flag('deduplicated.features', 'balcon') }} as has_balcony,
         {{ amenity_flag('deduplicated.features', 'aire acondicionado') }} as has_air_conditioning,
-        {{ amenity_flag('deduplicated.features', 'condominio') }} as is_in_condominium,
-        {{ amenity_flag('deduplicated.features', 'aceptan mascotas') }} as allows_pets
+        {{ amenity_flag('deduplicated.features', 'cocina equipada') }} as has_equipped_kitchen,
+        {{ amenity_flag('deduplicated.features', 'patio') }} as has_patio,
+        (
+            {{ amenity_flag('deduplicated.features', 'vigilancia') }}
+            or {{ amenity_flag('deduplicated.features', 'camaras cctv') }}
+            or {{ amenity_flag('deduplicated.features', 'alarma de seguridad') }}
+        ) as has_security,
+        {{ amenity_flag('deduplicated.features', 'es esquina') }} as is_corner,
+        {{ amenity_flag('deduplicated.features', 'acceso discapacitados') }} as has_wheelchair_access
     from deduplicated
 
 )
