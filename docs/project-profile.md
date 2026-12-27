@@ -128,8 +128,12 @@ row-level data here.
   in the schema named by `+schema` (custom `generate_schema_name`). First model:
   `SILVER.STG_C21__LISTINGS` (view; one row per listing per batch). BOB prices
   convert to USD at the fixed `usd_bob_rate` variable (12).
-- 2026-12-26: ALFA listing details use a human-assisted workflow because
-  automated detail requests can return fabricated content. The runner opens
-  each listing in the user's visible browser and stores only manually entered
-  public address, coordinates and listing date; it does not read page/API data
-  or automate challenges.
+- ALFA has provided written authorization to collect public property listing
+  data for statistical/market analysis. Conditions: at least five seconds
+  between requests, ALFA attribution when publishing statistics, and no
+  redistribution of raw data or direct commercial use. The detail scraper
+  stores allow-listed listing facts and excludes descriptions, contact details,
+  agents and offices. Do not bypass access controls or automate challenges.
+- The ALFA detail Bronze table/COPY schema and Silver staging model are defined
+  locally; applying the Snowflake changes and running a bulk collection are
+  separate operations requiring explicit target/run approval.

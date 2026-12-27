@@ -12,7 +12,7 @@ the project is and why it exists, see the [main README](../README.md).
 | Data sensitivity | Contains personal data at the source (agent names/phones); scrapers drop it except Firmacasas `AGENT_NAME`/`AGENT_PHONE` in Bronze |
 | Consumers | Personal analysis |
 | Environment | dev |
-| Sources | C21, RE/MAX and ALFA (web scraping), Firmacasas (public API); ALFA listing details are entered manually from a visible browser |
+| Sources | C21, RE/MAX and ALFA (web scraping), Firmacasas (public API); ALFA details are automatically extracted from public listing pages under written authorization |
 
 Decisions and open issues: [project-profile.md](project-profile.md).
 
@@ -22,7 +22,7 @@ Decisions and open issues: [project-profile.md](project-profile.md).
 C21 / RE/MAX (Playwright)  ┐
 ALFA (HTTP, HTML)          ┤
 Firmacasas (public API)    ┤
-Listing details (C21, RE/MAX, Firmacasas, ALFA manual) ┴─> Parquet ─> Azure Blob <source>/<batch>/
+Listing details (C21, RE/MAX, Firmacasas, ALFA) ┴─> Parquet ─> Azure Blob <source>/<batch>/
                                                │
                                      COPY INTO │ (REAL_ESTATE_DEV_INGESTOR)
                                                ▼
@@ -37,11 +37,11 @@ Listing details (C21, RE/MAX, Firmacasas, ALFA manual) ┴─> Parquet ─> Azur
 
 - Listing scrapers check completeness (±5% of the total the site reports) and
   upload only when it passes.
-- The detail runners (C21, RE/MAX, Firmacasas) fetch each listing **once**: the
-  to-do list is the listing ids in Bronze without a details row, and each run
-  loads its own files into Bronze when it finishes. ALFA details use the same
-  runner, but the user opens each page in a visible browser and manually enters
-  public fields; the program does not read page or API content.
+- The detail runners fetch each listing **once**: the to-do list is the listing
+  ids in Bronze without a details row, and each run loads its own files into
+  Bronze when it finishes. ALFA detail requests are spaced by at least one
+  second and collect only allow-listed public property facts; see the
+  authorization conditions in the [Bronze guide](../pipelines/ingestion/bronze/README.md#listing-details-c21-remax-firmacasas-alfa).
 - Sources: https://c21.com.bo, https://remax.bo, https://firmacasas.com, https://alfa.bo.
 
 ## Repository layout
@@ -138,7 +138,7 @@ See [pipelines/orchestration/airflow/README.md](../pipelines/orchestration/airfl
 | Area | State |
 |---|---|
 | Scrapers | Working; two full scrapes so far (2026-12-14 and 2026-12-23) |
-| Listing details | C21: first full run loaded (5,761 listings, 2026-12-26). RE/MAX, Firmacasas and ALFA detail implementations are in the working tree; their Bronze changes have not been applied |
+| Listing details | C21: first full run loaded (5,761 listings, 2026-12-26). RE/MAX, Firmacasas and ALFA detail implementations are in the working tree; Bronze schema changes still need to be applied |
 | Bronze | Loaded by COPY INTO from Azure Blob |
 | Silver | Staging models for all four sources plus listing details for C21, RE/MAX, Firmacasas and ALFA |
 | Silver intermediate, Gold | Planned: listing history across scrapes, monthly exit rate, price per m² by area |
