@@ -146,6 +146,14 @@ class ParseTests(unittest.TestCase):
             [],
         )
 
+    def test_page_without_photos_is_accepted_only_with_matching_canonical_and_price_or_location(self):
+        no_photos = _page().replace(json.dumps([PHOTO, PHOTO]), "[]")
+        record = _parse(no_photos)
+        self.assertEqual((record.fetch_status, record.photo_count, record.photo_urls), ("ok", 0, None))
+        no_canonical = no_photos.replace(f'<link rel="canonical" href="{URL}">', "")
+        with self.assertRaisesRegex(ValueError, "no structured listing photos"):
+            _parse(no_canonical)
+
     def test_parquet_schema_matches_record(self):
         records = [_parse(), details.not_found_detail(property_id=SLUG, url=URL, fetched_at=FETCHED_AT)]
         with tempfile.TemporaryDirectory() as tmp:
