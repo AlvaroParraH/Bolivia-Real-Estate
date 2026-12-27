@@ -1,9 +1,15 @@
--- ALFA details manually transcribed by a user; the program does not read listing pages.
--- Joins stg_alfa__listings on listing_id. Coordinates outside Bolivia are dropped.
+-- ALFA details from authorized public listing pages; agent and contact data are excluded.
+-- Joins stg_alfa__listings on listing_id. Coordinates are limited to Bolivia.
 
 with bronze as (
 
     select * from {{ source('bronze', 'raw_alfa_listing_details') }}
+
+),
+
+places as (
+
+    select * from {{ ref('place_departments') }}
 
 ),
 
@@ -15,6 +21,27 @@ typed as (
         bronze.fetch_status,
         convert_timezone('UTC', bronze.insert_datetime)::timestamp_ntz as fetched_at_utc,
         bronze._batch_id as batch_id,
+        nullif(trim(bronze.listing_code), '') as listing_code,
+        nullif(trim(bronze.property_type), '') as property_type_raw,
+        case
+            when bronze.property_type = 'Departamento' then 'departamento'
+            when bronze.property_type = 'Casa' then 'casa'
+            when bronze.property_type = 'Terreno' then 'terreno'
+            when bronze.property_type is not null then 'otro'
+        end as property_type,
+        {{ normalize_operation("split_part(bronze.operation, '/', 1)") }} as operation,
+        case
+            when upper(trim(bronze.currency)) = 'USD' then 'USD'
+            when upper(trim(bronze.currency)) in ('BOB', 'BS', 'BS.') then 'BOB'
+        end as price_currency,
+        nullif(bronze.price_amount, 0) as price_amount,
+        nullif(trim(bronze.price_text), '') as price_text,
+        coalesce(
+            {{ normalize_department('bronze.department') }},
+            places.department
+        ) as department,
+        nullif(trim(bronze.city), '') as city,
+        nullif(trim(bronze.zone), '') as zone_name,
         nullif(trim(bronze.address), '') as address,
         case
             when
@@ -28,17 +55,35 @@ typed as (
                 and bronze.longitude between -70 and -57
                 then bronze.longitude
         end as longitude,
-        bronze.listed_on,
+        nullif(bronze.land_m2, 0) as land_m2,
+        nullif(bronze.built_m2, 0) as built_m2,
+        case when bronze.area_m2 > 0 and bronze.area_m2 < 999999 then bronze.area_m2 end as area_m2,
+        bronze.bedrooms,
+        bronze.bathrooms,
+        bronze.half_bathrooms,
+        bronze.parking_spaces,
+        case
+            when bronze.year_built between 1900 and year(bronze.insert_datetime) + 5 then bronze.year_built
+        end as year_built,
+        nullif(trim(bronze.condition), '') as "condition",
+        nullif(trim(bronze.construction_quality), '') as construction_quality,
+        try_to_date(left(bronze.listed_on, 10)) as listed_on,
+        try_to_timestamp_ntz(bronze.updated_at) as updated_at_utc,
+        try_parse_json(bronze.features_json) as features,
+        try_parse_json(bronze.photo_urls) as photo_urls,
+        bronze.photo_count,
         bronze._source_file as source_file,
         bronze._file_row_number as source_file_row_number,
         bronze._loaded_at as loaded_at
     from bronze
+    left join places
+        on {{ normalize_place_key('bronze.city') }} = places.place_key
 
 ),
 
 deduplicated as (
 
-    -- A user-confirmed live listing beats a removed listing; keep the earliest successful capture.
+    -- Keep one row per listing: a successful fetch beats a 404, then the earliest fetch wins.
     select * from typed
     qualify
         listing_id is null
@@ -47,6 +92,28 @@ deduplicated as (
             order by fetch_status = 'ok' desc, fetched_at_utc asc, source_file asc, source_file_row_number asc
         ) = 1
 
+),
+
+final as (
+
+    select
+        deduplicated.*,
+        coalesce(array_size(deduplicated.features) > 0, false) as has_amenity_list,
+        {{ amenity_flag('deduplicated.features', 'piscina') }} as has_pool,
+        {{ amenity_flag('deduplicated.features', 'ascensor') }} as has_elevator,
+        {{ amenity_flag('deduplicated.features', 'amoblado') }} as is_furnished,
+        {{ amenity_flag('deduplicated.features', 'seguridad') }} as has_security,
+        {{ amenity_flag('deduplicated.features', 'gimnasio') }} as has_gym,
+        {{ amenity_flag('deduplicated.features', 'parrillero') }} as has_grill,
+        {{ amenity_flag('deduplicated.features', 'churrasquera') }} as has_barbecue,
+        {{ amenity_flag('deduplicated.features', 'areas verdes') }} as has_green_areas,
+        {{ amenity_flag('deduplicated.features', 'terraza') }} as has_terrace,
+        {{ amenity_flag('deduplicated.features', 'balcon') }} as has_balcony,
+        {{ amenity_flag('deduplicated.features', 'aire acondicionado') }} as has_air_conditioning,
+        {{ amenity_flag('deduplicated.features', 'condominio') }} as is_in_condominium,
+        {{ amenity_flag('deduplicated.features', 'aceptan mascotas') }} as allows_pets
+    from deduplicated
+
 )
 
-select * from deduplicated
+select * from final

@@ -3,9 +3,10 @@ version: 2
 models:
   - name: stg_alfa__listing_details
     description: >
-      Silver: ALFA listing details manually transcribed by a user from a visible browser.
-      One row per listing (grain LISTING_ID), joined to stg_alfa__listings on listing_id.
-      The program does not read listing pages or APIs.
+      Silver: allow-listed facts from ALFA public listing pages, collected under written
+      authorization with at least five seconds between requests. Agent, office, contact
+      and description data are excluded. One row per listing; joins stg_alfa__listings
+      on listing_id.
     columns:
       - name: listing_id
         description: "ALFA listing slug; one row per listing. Joins stg_alfa__listings."
@@ -13,31 +14,101 @@ models:
           - not_null
           - unique
       - name: url
-        description: "Public listing page opened by the user."
+        description: "Public ALFA listing page."
       - name: fetch_status
-        description: "'ok', or 'not_found' when the user confirms the listing was removed."
+        description: "'ok', or 'not_found' when ALFA answers HTTP 404."
         data_tests:
           - not_null
           - accepted_values:
               arguments:
                 values: ["ok", "not_found"]
       - name: fetched_at_utc
-        description: "When the user captured the details, UTC."
+        description: "When the listing page was fetched, UTC."
         data_tests:
           - not_null
       - name: batch_id
-        description: "Manual capture run (YYYYMMDD_HHMMSS, local run time)."
+        description: "Detail run folder (YYYYMMDD_HHMMSS, local run time)."
+      - name: listing_code
+        description: "Public listing reference displayed by ALFA."
+      - name: property_type
+        description: "Listing property type, normalized consistently with stg_alfa__listings."
+      - name: operation
+        description: "Normalized sale, rent or anticretico operation."
+      - name: price_currency
+        description: "Primary asking-price currency, USD or BOB."
+      - name: price_amount
+        description: "Primary asking price in price_currency."
+      - name: department
+        description: "Normalized department from the listing address or city lookup."
+      - name: city
+        description: "Public listing locality."
+      - name: zone_name
+        description: "Public map neighbourhood when available."
       - name: address
-        description: "Public address manually transcribed from the listing; NULL when hidden or unavailable."
+        description: "Public street address; contact and agent details are excluded."
       - name: latitude
-        description: "Latitude (WGS84), manually transcribed; NULL when hidden, unavailable, or outside Bolivia."
+        description: "WGS84 latitude, limited to Bolivia."
       - name: longitude
-        description: "Longitude (WGS84), manually transcribed; NULL when hidden, unavailable, or outside Bolivia."
+        description: "WGS84 longitude, limited to Bolivia."
+      - name: land_m2
+        description: "Land area in square metres."
+      - name: built_m2
+        description: "Built area in square metres."
+      - name: area_m2
+        description: "Total or otherwise unlabeled area in square metres."
+      - name: bedrooms
+        description: "Bedroom count."
+      - name: bathrooms
+        description: "Full bathroom count."
+      - name: half_bathrooms
+        description: "Half or guest bathroom count."
+      - name: parking_spaces
+        description: "Parking-space count."
+      - name: year_built
+        description: "Construction year when plausible."
+      - name: condition
+        description: "Publicly stated property condition."
+      - name: construction_quality
+        description: "Publicly stated construction quality."
       - name: listed_on
-        description: "Listing date manually transcribed."
+        description: "Publication date, parsed to a date."
+      - name: updated_at_utc
+        description: "Listing update timestamp when provided."
+      - name: features
+        description: "Parsed array of public property amenity names."
+      - name: photo_urls
+        description: "Array of main-listing photo URLs; similar-property images are excluded."
+      - name: photo_count
+        description: "Number of unique main-listing photo URLs."
+      - name: has_pool
+        description: "Whether the listing names a pool; NULL when no amenity list is available."
+      - name: has_elevator
+        description: "Whether the listing names an elevator; NULL when no amenity list is available."
+      - name: is_furnished
+        description: "Whether the listing names furnished status; NULL when no amenity list is available."
+      - name: has_security
+        description: "Whether the listing names security; NULL when no amenity list is available."
+      - name: has_gym
+        description: "Whether the listing names a gym; NULL when no amenity list is available."
+      - name: has_grill
+        description: "Whether the listing names a parrillero; NULL when no amenity list is available."
+      - name: has_barbecue
+        description: "Whether the listing names a churrasquera; NULL when no amenity list is available."
+      - name: has_green_areas
+        description: "Whether the listing names green areas; NULL when no amenity list is available."
+      - name: has_terrace
+        description: "Whether the listing names a terrace; NULL when no amenity list is available."
+      - name: has_balcony
+        description: "Whether the listing names a balcony; NULL when no amenity list is available."
+      - name: has_air_conditioning
+        description: "Whether the listing names air conditioning; NULL when no amenity list is available."
+      - name: is_in_condominium
+        description: "Whether the listing names a condominium; NULL when no amenity list is available."
+      - name: allows_pets
+        description: "Whether the listing states pets are allowed; NULL when no amenity list is available."
       - name: source_file
         description: "Stage-relative path of the Bronze file the row came from."
       - name: source_file_row_number
-        description: "Row number within that file."
+        description: "Row number within that source file."
       - name: loaded_at
         description: "When the row was loaded into Bronze."

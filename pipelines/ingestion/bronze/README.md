@@ -12,7 +12,7 @@ collect) and a runner script (CLI). All runners publish through `publish.py`.
 | Century 21 listing details | `c21_detail_scraper.py` | `run_c21_details.py` | Plain HTTP, each listing page's JSON (`<url>?json=true`) | Every C21 listing in Bronze that has no details yet, **once per listing** ([Listing details](#listing-details-c21-remax-firmacasas-alfa)) |
 | RE/MAX listing details | `remax_detail_scraper.py` | `run_remax_details.py` | Plain HTTP, the listing JSON in each page's `data-page` attribute (no browser) | Every RE/MAX listing in Bronze that has no details yet, **once per listing** |
 | Firmacasas listing details | `firmacasas_detail_scraper.py` | `run_firmacasas_details.py` | Public JSON API (`/api/properties/property/<id>/`) | Every Firmacasas listing in Bronze that has no details yet, **once per listing** |
-| ALFA listing details | `alfa_detail_scraper.py` | `run_alfa_details.py` | Opens a visible browser; user manually transcribes public fields | Every ALFA listing in Bronze without details, once per listing; the program does not read page/API content |
+| ALFA listing details | `alfa_detail_scraper.py` | `run_alfa_details.py` | Plain HTTP; parses JSON-LD and labeled public property specifications | Every ALFA listing in Bronze without details, once per listing |
 
 Shared modules:
 
@@ -36,7 +36,7 @@ uv run --env-file .env pipelines/ingestion/bronze/run_remax.py
 uv run --env-file .env pipelines/ingestion/bronze/run_firmacasas.py
 uv run --env-file .env pipelines/ingestion/bronze/run_alfa.py
 
-# ALFA details: opens listing pages visibly; the user enters the displayed fields
+# ALFA details: fetches public listing pages under the written authorization conditions
 uv run --env-file .env pipelines/ingestion/bronze/run_alfa_details.py
 
 # Local test run: no upload, files kept in a folder of your choice
@@ -184,7 +184,7 @@ search), which dropped 605 Santa Cruz listings in the 2026-12-12 batch.
   are logged without their query string, so a SAS token is never written.
 - Azure Blob: `<container>/<source>/<batch>/<file>`, with sources `c21/`,
   `remax/`, `firmacasas/` and `alfa/`, plus `c21_details/`, `remax_details/`
-  and `firmacasas_details/` for the listing details.
+  `firmacasas_details/` and `alfa_details/` for the listing details.
 - `PROJECT_ROOT` env var overrides the root used for `logs/` (the Airflow DAG
   sets it to the container mount).
 
@@ -208,7 +208,7 @@ flow (`detail_runner.py`) and differ only in how a listing is read:
 | Century 21 | `run_c21_details.py` | Coordinates, street, rooms, parking, construction year, agent-entered quality and condition, the amenity checklist, listing status (e.g. `cerrada`), photo URLs |
 | RE/MAX | `run_remax_details.py` | Coordinates, city/province/zone, amenity list (from 112 options), listing status (e.g. `Oferta/Reserva`), listing and contract dates, prices in USD and BOB, photo URLs |
 | Firmacasas | `run_firmacasas_details.py` | Coordinates, amenity list, parking, bedrooms with en-suite, construction year, created/approved/updated dates, presale and exclusivity, photo URLs |
-| ALFA | `run_alfa_details.py` | Address, coordinates and listing date, transcribed by the user from the visible browser |
+| ALFA | `run_alfa_details.py` | Public listing reference/type/operation, price, address and location, property specifications, dates, amenities and photo URLs |
 
 ```bash
 # Full run: needs the AZURE_* settings and the Snowflake CLI connection (default bolivia-real-estate-dev)
@@ -219,7 +219,7 @@ uv run --env-file .env pipelines/ingestion/bronze/run_alfa_details.py
 uv run pipelines/ingestion/bronze/run_remax_details.py --no-upload --output /tmp/remax_details \
   --listing-url https://remax.bo/propiedad/<slug> --listing-url https://remax.bo/propiedad/<slug>
 
-# ALFA detail capture; same local-only options are available for testing
+# ALFA details; same local-only options are available for testing
 uv run pipelines/ingestion/bronze/run_alfa_details.py --no-upload --output /tmp/alfa_details \
   --listing-url https://alfa.bo/propiedades/<slug>
 ```
@@ -231,13 +231,13 @@ How "once" works:
    with no row in its Bronze details table, one row per id (latest URL when
    it changed). For C21, listings that have left the site are included: C21
    still answers for most of them, with their final status.
-2. **Fetch or capture manually.** C21, RE/MAX and Firmacasas use the pacing of
+2. **Fetch or capture.** C21, RE/MAX and Firmacasas use the pacing of
    their listing scrapers (0.15-0.6 s); a 404 is recorded as
-   `fetch_status = 'not_found'`. ALFA opens the URL in the user's visible
-   browser and prompts for manual transcription; a clearly removed listing
-   can be marked `not_found`, while blocked or unclear pages should be skipped.
-   Other errors and skipped listings are not recorded, so they are retried.
-   The run stops after 20 consecutive failures
+   `fetch_status = 'not_found'`. ALFA fetches each public listing page with at
+   least one second between requests (the runner checks robots.txt before its first
+   listing request); HTTP 404 is recorded as `not_found`, while denied, blocked
+   or unrecognized pages fail and remain retryable. Other
+   errors are not recorded. The run stops after 20 consecutive failures
    (`--max-consecutive-errors`).
 3. **Upload in parts** of 500 listings (`--part-size`) to
    `<container>/<source>_details/<batch>/<source>_listing_details_<batch>_partNNNN.parquet`.
@@ -252,7 +252,8 @@ How "once" works:
    second run; delete it only if a run was killed and left it behind.
 
 The first runs fetch every listing (C21 ~5,770, about 2.5 h; RE/MAX ~6,100;
-Firmacasas ~740); later runs only the new ones.
+Firmacasas ~740; ALFA ~5,250, about 2 h due to its one-second minimum
+interval); later runs only the new ones.
 
 | Option | Meaning |
 |---|---|
@@ -278,18 +279,24 @@ allow-list). Left out on purpose:
 - Firmacasas: the owner and creator (names, phones, e-mails), the description,
   the comments and the property-registry number (`folio_number`), which can
   identify the owner.
+- ALFA: descriptions, agents, offices and all contact information. Only
+  allow-listed public property facts, amenity names and listing photo URLs are
+  stored.
 
 **Photos.** `PHOTO_URLS` is a JSON array of every listing photo in display
 order and `PHOTO_COUNT` its length. Only the URLs are stored, for a later
 finish-quality check. Photo URLs may stop working once a listing is removed,
 so that check should run soon after each detail run.
 
-**ALFA details are manual.** The program opens each URL in the default visible
-browser and asks the user to transcribe the public address, coordinates and
-listing date. It does not read page content, call the site's API, disguise
-requests or automate challenges. If a page is blocked or unclear, skip it so
-it remains eligible for a later run; mark `not_found` only when the listing is
-clearly removed. Ctrl+C saves and loads records already captured.
+**ALFA authorization conditions.** ALFA has provided written authorization
+for automated collection of public property listing data for statistical and
+market analysis. The scraper waits at least one second between requests (ALFA reduced the
+minimum from five seconds to one),
+stores only an allow-list of property/listing facts, and does not store
+descriptions, agent/office details or contact information. Do not redistribute
+raw collected data or use it for direct commercial purposes. Attribute ALFA
+when publishing statistics. Do not bypass access controls or automate
+challenges; denied or unclear pages remain retryable.
 
 ## Parquet types
 
@@ -379,14 +386,16 @@ ALFA files use their own order (read by position in `stg_alfa__listings`):
 | 14 | `url` | Listing page |
 | 15 | `thumbnail_url` | Empty when the site shows its placeholder logo |
 
-Card fields remain the default snapshot. Address, coordinates and listing date
-are transcribed separately on demand with `run_alfa_details.py`; the tool does
-not issue automated listing-page requests.
+Card fields remain the default snapshot. Listing detail facts are fetched
+separately on demand with `run_alfa_details.py`, under ALFA's written
+authorization conditions described above.
 
 ### Crawling etiquette (ALFA)
 
 alfa.bo's `robots.txt` allows `/propiedades/` for general crawlers, disallows
-`/api/`, and blocks a list of bulk-scraping bots. The scraper reads only the
-public `/propiedades` result pages, checks `robots.txt` before each run
-(`assert_allowed_by_robots`) and waits 1-2 s between requests.
+`/api/`, and blocks a list of bulk-scraping bots. The result scraper checks
+`robots.txt` before each run (`assert_allowed_by_robots`) and waits 1-2 s
+between requests. The detail runner checks it before its first listing-page
+request and waits at least one second between page requests, as agreed with
+ALFA's written authorization.
 

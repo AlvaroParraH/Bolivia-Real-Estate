@@ -40,10 +40,11 @@ sources:
       - name: raw_alfa_listing_details
         identifier: RAW_ALFA_LISTING_DETAILS
         description: >
-          ALFA listing details manually transcribed by a user from a visible browser
-          (grain PROPERTY_ID); the program does not read listing pages or APIs.
+          Allow-listed public ALFA listing facts collected under written authorization,
+          at least five seconds between page requests, grain PROPERTY_ID; contact,
+          agent, office and description data are excluded.
         config:
-          freshness: null  # captured manually when needed, with no regular cadence
+          freshness: null  # fetched only when new listings appear; no regular cadence
       - name: raw_firmacasas_listings
         identifier: RAW_FIRMACASAS_LISTINGS
         description: "Firmacasas public API. AGENT_NAME and AGENT_PHONE are personal data."
