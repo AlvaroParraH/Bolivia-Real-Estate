@@ -4,7 +4,7 @@ models:
   - name: stg_alfa__listing_details
     description: >
       Silver: allow-listed facts from ALFA public listing pages, collected under written
-      authorization with at least five seconds between requests. Agent, office, contact
+      authorization with at least one second between requests. Agent, office, contact
       and description data are excluded. One row per listing; joins stg_alfa__listings
       on listing_id.
     columns:
@@ -30,14 +30,22 @@ models:
         description: "Detail run folder (YYYYMMDD_HHMMSS, local run time)."
       - name: listing_code
         description: "Public listing reference displayed by ALFA."
+      - name: listing_status
+        description: "Offer availability from the page's structured data (schema.org name). 'InStock' on every live page, so it does not mark sold listings."
+      - name: property_type_raw
+        description: "Property type as shown by ALFA (Departamento, Casa, Terreno, ...)."
       - name: property_type
         description: "Listing property type, normalized consistently with stg_alfa__listings."
+      - name: property_subtype
+        description: "Subtype as shown (Subtipo Inmueble), e.g. Departamento estándar, Lote, Garzonier, Monoambiente."
       - name: operation
         description: "Normalized sale, rent or anticretico operation."
       - name: price_currency
         description: "Primary asking-price currency, USD or BOB."
       - name: price_amount
         description: "Primary asking price in price_currency."
+      - name: price_text
+        description: "Operation and price as shown, e.g. 'Venta: $ 121700'."
       - name: department
         description: "Normalized department from the listing address or city lookup."
       - name: city
@@ -64,6 +72,8 @@ models:
         description: "Half or guest bathroom count."
       - name: parking_spaces
         description: "Parking-space count."
+      - name: floor_number
+        description: "Floor of the unit (Piso / Nivel); NULL outside 0-60."
       - name: year_built
         description: "Construction year when plausible."
       - name: condition
@@ -80,32 +90,24 @@ models:
         description: "Array of main-listing photo URLs; similar-property images are excluded."
       - name: photo_count
         description: "Number of unique main-listing photo URLs."
-      - name: has_pool
-        description: "Whether the listing names a pool; NULL when no amenity list is available."
+      - name: has_amenity_list
+        description: "Whether the listing has a non-empty amenity list; when FALSE every flag below is NULL (not stated)."
       - name: has_elevator
-        description: "Whether the listing names an elevator; NULL when no amenity list is available."
-      - name: is_furnished
-        description: "Whether the listing names furnished status; NULL when no amenity list is available."
-      - name: has_security
-        description: "Whether the listing names security; NULL when no amenity list is available."
-      - name: has_gym
-        description: "Whether the listing names a gym; NULL when no amenity list is available."
-      - name: has_grill
-        description: "Whether the listing names a parrillero; NULL when no amenity list is available."
-      - name: has_barbecue
-        description: "Whether the listing names a churrasquera; NULL when no amenity list is available."
-      - name: has_green_areas
-        description: "Whether the listing names green areas; NULL when no amenity list is available."
-      - name: has_terrace
-        description: "Whether the listing names a terrace; NULL when no amenity list is available."
+        description: "Lists 'Ascensor'; NULL when no amenity list is available."
       - name: has_balcony
-        description: "Whether the listing names a balcony; NULL when no amenity list is available."
+        description: "Lists 'Balcón'; NULL when no amenity list is available."
       - name: has_air_conditioning
-        description: "Whether the listing names air conditioning; NULL when no amenity list is available."
-      - name: is_in_condominium
-        description: "Whether the listing names a condominium; NULL when no amenity list is available."
-      - name: allows_pets
-        description: "Whether the listing states pets are allowed; NULL when no amenity list is available."
+        description: "Lists 'Aire Acondicionado'; NULL when no amenity list is available."
+      - name: has_equipped_kitchen
+        description: "Lists 'Cocina Equipada'; NULL when no amenity list is available."
+      - name: has_patio
+        description: "Lists 'Patio'; NULL when no amenity list is available."
+      - name: has_security
+        description: "Lists 'Vigilancia', 'Cámaras CCTV' or 'Alarma de Seguridad'; NULL when no amenity list is available."
+      - name: is_corner
+        description: "Lists 'Es Esquina' (corner property); NULL when no amenity list is available."
+      - name: has_wheelchair_access
+        description: "Lists 'Acceso Discapacitados'; NULL when no amenity list is available."
       - name: source_file
         description: "Stage-relative path of the Bronze file the row came from."
       - name: source_file_row_number
