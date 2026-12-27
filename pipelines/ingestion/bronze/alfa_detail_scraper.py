@@ -489,7 +489,10 @@ def parse_detail_html(page_html: str, *, property_id: str, url: str, fetched_at:
     listing_status = _public_text(availability)
     spec_values = _spec_values(parser.specs)
     photos = _image_values(listing.get("image"))
-    if not photos:
+    if not photos and not (page_url and (price is not None or latitude is not None)):
+        # A page without photos is accepted only when its own canonical URL names this
+        # listing (checked above) and it shows a price or coordinates; otherwise it may
+        # be a decoy or an error page.
         raise ValueError("ALFA listing page contains no structured listing photos")
     if price is None and not (city or department or latitude is not None or spec_values):
         raise ValueError("ALFA page has no recognizable listing details")
@@ -528,7 +531,7 @@ def parse_detail_html(page_html: str, *, property_id: str, url: str, fetched_at:
         updated_at=_date_text(listing.get("dateModified")) or spec_values.get("updated_at"),
         features_json=_features_json(listing, parser.features),
         photo_count=len(photos),
-        photo_urls=json.dumps(photos, ensure_ascii=False),
+        photo_urls=json.dumps(photos, ensure_ascii=False) if photos else None,
     )
 
 
