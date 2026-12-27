@@ -84,9 +84,9 @@ minutes without work, so a project like this costs very little to run.
 
 This is how the tables fit together. The `RAW_` tables are Bronze, the `STG_`
 tables are Silver. Each scrape adds new rows to Bronze, and each Bronze table
-is cleaned into one Silver table with the same shape for every agency. The
-Century 21 details are linked to its listings by the listing id. Only the
-main columns are shown.
+is cleaned into one Silver table with the same shape for every agency. Each
+agency's listing details, fetched once per listing, are linked to its
+listings by the listing id. Only the main columns are shown.
 
 ```mermaid
 erDiagram
@@ -95,8 +95,17 @@ erDiagram
     RAW_ALFA_LISTINGS }o--|| STG_ALFA__LISTINGS : "cleaned into"
     RAW_FIRMACASAS_LISTINGS }o--|| STG_FIRMACASAS__LISTINGS : "cleaned into"
     RAW_C21_LISTING_DETAILS }o--|| STG_C21__LISTING_DETAILS : "cleaned into"
+    RAW_REMAX_LISTING_DETAILS }o--|| STG_REMAX__LISTING_DETAILS : "cleaned into"
+    RAW_ALFA_LISTING_DETAILS }o--|| STG_ALFA__LISTING_DETAILS : "cleaned into"
+    RAW_FIRMACASAS_LISTING_DETAILS }o--|| STG_FIRMACASAS__LISTING_DETAILS : "cleaned into"
     RAW_C21_LISTINGS }o--o| RAW_C21_LISTING_DETAILS : "property_id"
+    RAW_REMAX_LISTINGS }o--o| RAW_REMAX_LISTING_DETAILS : "property_id"
+    RAW_ALFA_LISTINGS }o--o| RAW_ALFA_LISTING_DETAILS : "property_id"
+    RAW_FIRMACASAS_LISTINGS }o--o| RAW_FIRMACASAS_LISTING_DETAILS : "property_id"
     STG_C21__LISTINGS }o--o| STG_C21__LISTING_DETAILS : "listing_id"
+    STG_REMAX__LISTINGS }o--o| STG_REMAX__LISTING_DETAILS : "listing_id"
+    STG_ALFA__LISTINGS }o--o| STG_ALFA__LISTING_DETAILS : "listing_id"
+    STG_FIRMACASAS__LISTINGS }o--o| STG_FIRMACASAS__LISTING_DETAILS : "listing_id"
 
     RAW_C21_LISTINGS {
         string PROPERTY_ID "listing id at the agency"
@@ -147,6 +156,38 @@ erDiagram
         string FEATURES_JSON "amenities"
         string PHOTO_URLS "all photos, as JSON"
     }
+    RAW_REMAX_LISTING_DETAILS {
+        string PROPERTY_ID "fetched once per listing"
+        string FETCH_STATUS
+        string LISTING_STATUS "Activa, Vendida, Alquilado..."
+        float LATITUDE
+        float LONGITUDE
+        float PRICE_USD
+        string FEATURES_JSON "amenities"
+        string PHOTO_URLS "all photos, as JSON"
+    }
+    RAW_ALFA_LISTING_DETAILS {
+        string PROPERTY_ID "fetched once per listing"
+        string FETCH_STATUS
+        string PROPERTY_SUBTYPE
+        number FLOOR_NUMBER
+        number YEAR_BUILT
+        float LATITUDE
+        float LONGITUDE
+        string FEATURES_JSON "amenities"
+        string PHOTO_URLS "all photos, as JSON"
+    }
+    RAW_FIRMACASAS_LISTING_DETAILS {
+        string PROPERTY_ID "fetched once per listing"
+        string FETCH_STATUS
+        float OFFER_PRICE
+        float BUILT_M2
+        number YEAR_BUILT
+        float LATITUDE
+        float LONGITUDE
+        string FEATURES_JSON "amenities"
+        string PHOTO_URLS "all photos, as JSON"
+    }
     STG_C21__LISTINGS {
         string listing_id PK
         string batch_id PK
@@ -189,6 +230,36 @@ erDiagram
         number year_built
         boolean has_private_pool
         boolean has_elevator
+        variant photo_urls
+    }
+    STG_REMAX__LISTING_DETAILS {
+        string listing_id PK
+        string listing_status "sold and rented signal"
+        string zone_name
+        float latitude
+        float longitude
+        number price_usd
+        boolean has_pool
+        boolean has_parking
+        variant photo_urls
+    }
+    STG_ALFA__LISTING_DETAILS {
+        string listing_id PK
+        string property_subtype
+        string zone_name
+        number floor_number
+        number year_built
+        boolean has_elevator
+        boolean has_security
+        variant photo_urls
+    }
+    STG_FIRMACASAS__LISTING_DETAILS {
+        string listing_id PK
+        string zone_name
+        number built_m2
+        number year_built
+        boolean has_pool
+        boolean has_security
         variant photo_urls
     }
 ```
