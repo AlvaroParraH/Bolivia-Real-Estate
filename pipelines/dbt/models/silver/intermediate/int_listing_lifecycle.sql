@@ -1,7 +1,9 @@
 -- One row per listing per agency: when it appeared and was last seen in the search
 -- results, how its asking price moved, and whether it is active, closed or gone.
--- A listing missing from its agency's latest scrape is presumed sold or rented unless
--- the agency's own detail status says otherwise.
+-- A listing missing from its agency's latest scrape is marked removed (removed_sale or
+-- removed_rental) unless the agency's own detail status says otherwise. Removed is not the
+-- same as sold: agencies also delete expired or withdrawn listings (C21, which keeps the
+-- reason, shows only about a third of departures are closed deals).
 
 {% set sources = ['c21', 'remax', 'alfa', 'firmacasas'] %}
 
@@ -210,8 +212,8 @@ final as (
             when joined.is_in_latest_batch then 'active'
             -- 3. Gone from the latest scrape.
             when joined.agency_status_group = 'withdrawn' then 'withdrawn'
-            when joined.operation in ('alquiler', 'anticretico') then 'presumed_rented'
-            else 'presumed_sold'
+            when joined.operation in ('alquiler', 'anticretico') then 'removed_rental'
+            else 'removed_sale'
         end as lifecycle_status
     from joined
 
