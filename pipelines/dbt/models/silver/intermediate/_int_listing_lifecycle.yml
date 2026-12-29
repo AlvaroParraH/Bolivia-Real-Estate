@@ -6,8 +6,10 @@ models:
       Silver intermediate: one row per listing per agency (C21, RE/MAX, ALFA, Firmacasas), built
       from every scrape of the search results. Shows when the listing was first and last seen, how
       its asking price moved, and a lifecycle status: confirmed by the agency where its detail page
-      says so (RE/MAX, C21), otherwise active when it is in the agency's latest scrape and presumed
-      sold or rented when it has dropped out. History starts with the first scrape (2026-12-14), so
+      says so (RE/MAX, C21), otherwise active when it is in the agency's latest scrape and removed
+      when it has dropped out. Removed is an upper bound for sales: agencies also delete expired or
+      withdrawn listings, and at C21 (which keeps the reason) only about a third of departures were
+      closed deals. History starts with the first scrape (2026-12-14), so
       first_seen_at and days_listed are lower bounds for older listings.
     columns:
       - name: listing_key
@@ -90,7 +92,8 @@ models:
           Aceptada/Vendida', 'Alquilado', 'Anticrético Realizado'; C21 'cerrada', split by operation).
           under_offer: in the latest scrape and the agency reports an offer or reservation.
           active: in the latest scrape. withdrawn: gone and C21 reports it expired or cancelled.
-          presumed_sold or presumed_rented: gone from the latest scrape with no agency status.
+          removed_sale or removed_rental: gone from the latest scrape with no agency status (split
+          by operation); the listing may have sold, rented, expired or been withdrawn.
         data_tests:
           - not_null
           - accepted_values:
@@ -101,5 +104,5 @@ models:
                   - under_offer
                   - active
                   - withdrawn
-                  - presumed_sold
-                  - presumed_rented
+                  - removed_sale
+                  - removed_rental
