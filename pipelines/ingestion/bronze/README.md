@@ -298,6 +298,18 @@ raw collected data or use it for direct commercial purposes. Attribute ALFA
 when publishing statistics. Do not bypass access controls or automate
 challenges; denied or unclear pages remain retryable.
 
+**C21 image permission.** Century 21 Bolivia (c21.com.bo publishes no
+robots.txt) gave permission by email (December 2026) to process its listing
+images. Photos are used only to rate finish quality with
+`rubrics/finish_quality/v2.yaml` (up to 10 per listing): they are downloaded at the public size the
+site serves, kept locally under `data/` (ignored by git, never committed or
+published) and deleted after rating; only the ratings are stored. Requests
+are paced (0.3-0.6 s) and use an identifying user agent. Full-size originals
+are not public (HTTP 403) and are not requested. The download is
+`pipelines/finish_quality/download_c21_photos.py`; it stops on HTTP 403/429
+and tracks downloaded and rated listings in `data/finish_quality/c21/manifest.csv`,
+so a stopped run continues where it left off.
+
 ## Parquet types
 
 `parquet_export.py` builds each source's schema from its `Listing` dataclass,
