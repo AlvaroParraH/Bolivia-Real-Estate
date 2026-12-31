@@ -85,7 +85,12 @@ models:
       - name: elevators
         description: "Number of elevators."
       - name: year_built
-        description: "Construction year as entered by the agent; NULL when before 1900 or more than 5 years after the fetch."
+        description: >
+          Construction year. Agents sometimes enter the building's age instead: ages 1-99 become the
+          fetch year minus the age, and 0 becomes the fetch year only when condition is 'Nuevo'.
+          NULL when blank or implausible (e.g. 135, or more than 5 years after the fetch).
+      - name: is_year_built_from_age
+        description: "TRUE when year_built was computed from an age the agent entered, so it is approximate."
       - name: construction_quality
         description: "Agent-entered construction quality, as sent (e.g. 'Media Alta')."
       - name: condition
@@ -113,7 +118,7 @@ models:
       - name: features
         description: >
           Filled-in checklist items (VARIANT object): ticked boxes as true, other filled values as sent.
-          Empty object = checklist present but nothing filled in; NULL = no checklist.
+          NULL when the listing has no checklist or an empty one ({}): the agent filled nothing in.
       - name: photo_urls
         description: "Full-size (1200x900) photo URLs in display order (VARIANT array); floor plans excluded."
       - name: photo_count
@@ -124,8 +129,16 @@ models:
         description: "Row number within SOURCE_FILE."
       - name: loaded_at
         description: "When the row was loaded into Bronze."
+      - name: is_closed
+        description: "TRUE when C21's status at fetch time was cerrada (deal closed). A one-time snapshot."
+        data_tests:
+          - not_null:
+              config:
+                where: "listing_status is not null"
+      - name: is_under_offer
+        description: "TRUE when C21's status at fetch time was conContratoFirmado (contract signed) or conIntencion (offer made)."
       - name: has_feature_checklist
-        description: "TRUE when the listing has the amenity checklist; the has_*/is_* columns are NULL otherwise."
+        description: "TRUE when the listing has a filled-in amenity checklist; the amenity has_*/is_* columns are NULL otherwise."
       - name: has_private_pool
         description: "Checklist: private pool. NULL when the listing has no checklist."
       - name: has_jacuzzi
