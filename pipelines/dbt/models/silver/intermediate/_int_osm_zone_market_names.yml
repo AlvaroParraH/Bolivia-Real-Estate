@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: int_osm_zone_market_names
+    description: >
+      Silver intermediate, for review: one row per OpenStreetMap zone that has listings, with the
+      zone label agents use for those listings, the vote behind it and the name used for listings
+      that have no label of their own. Sort by listings and check zones with a low vote share or no
+      accepted name; fix them in the zone_name_overrides seed.
+    columns:
+      - name: osm_zone_id
+        description: "OpenStreetMap zone id."
+        data_tests:
+          - not_null
+          - unique
+      - name: osm_zone_name
+        description: "Zone name in OpenStreetMap, e.g. 'Huantaqui 2'."
+      - name: osm_zone_place_type
+        description: "suburb, quarter or neighbourhood."
+      - name: municipality
+        description: "Municipality the zone centre lies in."
+      - name: department
+        description: "Department the zone centre lies in."
+      - name: listings
+        description: "Listings whose nearest OSM zone this is."
+      - name: agent_zone_name
+        description: "The label agents use most for those listings, e.g. 'Achumani'."
+      - name: agent_zone_votes
+        description: "Agency labels that voted."
+      - name: agent_zone_vote_share
+        description: "Share of votes the winning label got (0-1)."
+      - name: is_agent_zone_name_accepted
+        description: "TRUE when the winning label has at least 3 votes and half of them."
+      - name: override_name
+        description: "Manual name from the zone_name_overrides seed, if any."
+      - name: market_zone_name
+        description: "Name used for listings in this zone that have no label of their own: override, accepted agent label, or the OSM name."

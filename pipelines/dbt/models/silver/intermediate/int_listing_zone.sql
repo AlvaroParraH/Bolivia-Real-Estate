@@ -10,6 +10,14 @@
 {% set max_zone_distance_m = 2000 %}
 {% set h3_resolution = 7 %}  {# hexagons about 1.2 km across #}
 {% set h3_rings = 2 %}  {# zone cells plus two rings cover at least max_zone_distance_m #}
+{% set max_listings_at_same_point = 10 %}  {# more than this is a default pin: no vote #}
+{% set min_votes = 3 %}
+{% set min_vote_share = 0.5 %}
+{# Labels too broad to name a zone (city areas, compass points). Department names, and the name
+   of the listing's own municipality or city, are excluded too. Other municipality names are kept:
+   some are also zone names elsewhere ('Calacoto' is a La Paz zone and a rural municipality). #}
+{% set broad_zone_keys = ['sur', 'norte', 'centro', 'central', 'este', 'oeste', 'ciudad', 'otro',
+   'otros', 'la paz', 'santa cruz', 'zona sur', 'zona norte', 'zona central'] %}
 
 with listings as (
 
@@ -137,7 +145,7 @@ containing_municipality as (
 
 ),
 
-final as (
+located as (
 
     select
         listings.listing_key,
@@ -162,12 +170,6 @@ final as (
         municipality.department as osm_department,
         district.district_name as osm_district_name,
         subdistrict.district_name as osm_subdistrict_name,
-        -- One zone per listing: the mapped zone where there is one nearby, else the agency's.
-        coalesce(nearest_zone.osm_zone_name, listings.agency_zone_name) as zone_name,
-        case
-            when nearest_zone.osm_zone_name is not null then 'osm'
-            when listings.agency_zone_name is not null then 'agency'
-        end as zone_name_source,
         -- FALSE flags listings whose pin is in another department than the agency filed them under.
         case
             when listings.department is not null and municipality.department is not null
@@ -195,6 +197,131 @@ final as (
         on listings.listing_key = district.listing_key and district.admin_level = 9
     left join containing_district as subdistrict
         on listings.listing_key = subdistrict.listing_key and subdistrict.admin_level = 10
+
+),
+
+broad_zone_keys as (
+
+    {% for key in broad_zone_keys %}
+        select '{{ key }}' as zone_key
+        union distinct
+    {% endfor %}
+    select {{ zone_key('department') }} from {{ ref('osm_municipalities') }}
+
+),
+
+agency_labels as (
+
+    -- The agency's zone name as a vote for the listing's OSM zone: only real labels (not a
+    -- city or compass area) on a real pin (not a default point shared by many listings).
+    select
+        located.listing_key,
+        located.osm_zone_id,
+        {{ zone_key('located.agency_zone_name') }} as zone_key,
+        {{ zone_display_name('located.agency_zone_name') }} as zone_label,
+        located.osm_zone_id is not null
+        and located.listings_at_same_point <= {{ max_listings_at_same_point }} as is_vote
+    from located
+    where
+        located.agency_zone_name is not null
+        and {{ zone_key('located.agency_zone_name') }} not in (
+            select broad_zone_keys.zone_key from broad_zone_keys
+        )
+        and {{ zone_key('located.agency_zone_name') }} != ''
+        and {{ zone_key('located.agency_zone_name') }} not in (
+            coalesce({{ zone_key('located.osm_municipality') }}, ''),
+            coalesce({{ zone_key('located.city') }}, '')
+        )
+
+),
+
+display_names as (
+
+    -- The spelling agents use most for each zone key, e.g. 'Achumani'.
+    select
+        zone_key,
+        mode(zone_label) as zone_label
+    from agency_labels
+    group by zone_key
+
+),
+
+votes as (
+
+    select
+        osm_zone_id,
+        zone_key,
+        count(*) as votes,
+        sum(count(*)) over (partition by osm_zone_id) as zone_votes
+    from agency_labels
+    where is_vote
+    group by osm_zone_id, zone_key
+
+),
+
+zone_market_names as (
+
+    -- The label most agents use for listings in each OSM zone, and whether it won clearly.
+    select
+        votes.osm_zone_id,
+        display_names.zone_label as agent_zone_name,
+        votes.zone_votes as agent_zone_votes,
+        round(votes.votes / votes.zone_votes, 2) as agent_zone_vote_share,
+        votes.zone_votes >= {{ min_votes }}
+        and votes.votes / votes.zone_votes >= {{ min_vote_share }} as is_agent_zone_name_accepted
+    from votes
+    inner join display_names
+        on votes.zone_key = display_names.zone_key
+    qualify
+        row_number() over (
+            partition by votes.osm_zone_id order by votes.votes desc, votes.zone_key asc
+        ) = 1
+
+),
+
+overrides as (
+
+    select
+        osm_zone_id,
+        market_zone_name
+    from {{ ref('zone_name_overrides') }}
+
+),
+
+final as (
+
+    select
+        located.*,
+        zone_market_names.agent_zone_name as osm_zone_agent_name,
+        zone_market_names.agent_zone_votes as osm_zone_agent_votes,
+        zone_market_names.agent_zone_vote_share as osm_zone_agent_vote_share,
+        coalesce(zone_market_names.is_agent_zone_name_accepted, false) as is_osm_zone_agent_name_accepted,
+        -- The zone name buyers and agents use: the agency's own label, else a manual override for
+        -- the OSM zone, else the label agents use around that OSM zone, else the OSM name, else a
+        -- broad agency label ('Sur') as a last resort.
+        coalesce(
+            own_display.zone_label,
+            overrides.market_zone_name,
+            iff(zone_market_names.is_agent_zone_name_accepted, zone_market_names.agent_zone_name, null),
+            located.osm_zone_name,
+            {{ zone_display_name('located.agency_zone_name') }}
+        ) as market_zone_name,
+        case
+            when own_display.zone_label is not null then 'agency'
+            when overrides.market_zone_name is not null then 'override'
+            when zone_market_names.is_agent_zone_name_accepted then 'agent_vote'
+            when located.osm_zone_name is not null then 'osm'
+            when located.agency_zone_name is not null then 'agency_broad'
+        end as market_zone_source
+    from located
+    left join agency_labels as own_label
+        on located.listing_key = own_label.listing_key
+    left join display_names as own_display
+        on own_label.zone_key = own_display.zone_key
+    left join overrides
+        on located.osm_zone_id = overrides.osm_zone_id
+    left join zone_market_names
+        on located.osm_zone_id = zone_market_names.osm_zone_id
 
 )
 

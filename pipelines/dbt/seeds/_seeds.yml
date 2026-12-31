@@ -140,3 +140,30 @@ seeds:
                 values: ["Chuquisaca", "La Paz", "Cochabamba", "Oruro", "Potosí", "Tarija", "Santa Cruz", "Beni", "Pando"]
       - name: outline_wkt
         description: "Simplified outline as a WKT MULTIPOLYGON (longitude latitude, outer rings only)."
+
+  - name: zone_name_overrides
+    description: >
+      Silver reference, maintained by hand: the market zone name to use for an OpenStreetMap zone
+      when the agents' vote in int_listing_zone gets it wrong or has too few votes. Review
+      int_osm_zone_market_names, then add a row here. An agency's own zone label still wins.
+    config:
+      column_types:
+        osm_zone_id: varchar
+        market_zone_name: varchar
+        note: varchar
+    columns:
+      - name: osm_zone_id
+        description: "OpenStreetMap zone, as in osm_zones.osm_id (e.g. 'node/123456')."
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('osm_zones')
+                field: osm_id
+      - name: market_zone_name
+        description: "Zone name to use, e.g. 'Achumani'."
+        data_tests:
+          - not_null
+      - name: note
+        description: "Why the override was added."
