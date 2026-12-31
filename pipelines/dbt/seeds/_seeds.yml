@@ -24,3 +24,119 @@ seeds:
           - accepted_values:
               arguments:
                 values: ["Chuquisaca", "La Paz", "Cochabamba", "Oruro", "Potosí", "Tarija", "Santa Cruz", "Beni", "Pando"]
+
+  - name: osm_zones
+    description: >
+      Silver reference: every named zone in Bolivia from OpenStreetMap (place = suburb, quarter or
+      neighbourhood), one row each, with its centre point and the municipality and department
+      it lies in. Most zones are mapped only as a point,
+      so listings get the nearest zone centre (int_listing_zone). Data © OpenStreetMap
+      contributors, ODbL. Regenerate with pipelines/ingestion/reference/fetch_osm_zones.py.
+    config:
+      column_types:
+        osm_id: varchar
+        zone_name: varchar
+        place_type: varchar
+        latitude: float
+        longitude: float
+        municipality: varchar
+        department: varchar
+    columns:
+      - name: osm_id
+        description: "OpenStreetMap element, e.g. 'node/123456'."
+        data_tests:
+          - unique
+          - not_null
+      - name: zone_name
+        description: "Zone name as mapped, e.g. 'Sopocachi'."
+        data_tests:
+          - not_null
+      - name: place_type
+        description: "OpenStreetMap place type: suburb (largest), quarter or neighbourhood."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["suburb", "quarter", "neighbourhood"]
+      - name: latitude
+        description: "Zone centre latitude (WGS84)."
+      - name: longitude
+        description: "Zone centre longitude (WGS84)."
+      - name: municipality
+        description: "Municipality the zone centre lies in (OpenStreetMap outline), e.g. 'El Alto'."
+      - name: department
+        description: "Department the zone centre lies in."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Chuquisaca", "La Paz", "Cochabamba", "Oruro", "Potosí", "Tarija", "Santa Cruz", "Beni", "Pando"]
+
+  - name: osm_districts
+    description: >
+      Silver reference: administrative areas in Bolivia below the municipality from OpenStreetMap
+      (admin_level 9 and 10: city districts such as La Paz's macrodistritos, and rural cantons),
+      with their outline as WKT. Data © OpenStreetMap contributors, ODbL. Regenerate with
+      pipelines/ingestion/reference/fetch_osm_zones.py.
+    config:
+      column_types:
+        osm_id: varchar
+        district_name: varchar
+        admin_level: number
+        municipality: varchar
+        department: varchar
+        outline_wkt: varchar
+    columns:
+      - name: osm_id
+        description: "OpenStreetMap relation, e.g. 'relation/123456'."
+        data_tests:
+          - unique
+          - not_null
+      - name: district_name
+        description: "District or canton name as mapped, e.g. 'Sur', 'Cotahuma'."
+        data_tests:
+          - not_null
+      - name: admin_level
+        description: "OpenStreetMap admin level: 9 (district) or 10 (sub-district)."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [9, 10]
+      - name: municipality
+        description: "Municipality holding most of the district's outline."
+      - name: department
+        description: "Department holding most of the district's outline."
+      - name: outline_wkt
+        description: "Outline as a WKT MULTIPOLYGON in longitude latitude order (outer rings only)."
+
+  - name: osm_municipalities
+    description: >
+      Silver reference: Bolivia's municipalities from OpenStreetMap (admin_level 8) with their
+      department and an outline simplified to about 75 m, enough to tell which municipality a
+      point is in (neighbouring outlines can overlap or leave slivers of that size). Names drop
+      the 'Municipio' prefix; the city of La Paz is 'Nuestra Señora de La Paz'. Data ©
+      OpenStreetMap contributors, ODbL. Regenerate with
+      pipelines/ingestion/reference/fetch_osm_zones.py.
+    config:
+      column_types:
+        osm_id: varchar
+        municipality_name: varchar
+        department: varchar
+        outline_wkt: varchar
+    columns:
+      - name: osm_id
+        description: "OpenStreetMap relation, e.g. 'relation/123456'."
+        data_tests:
+          - unique
+          - not_null
+      - name: municipality_name
+        description: "Municipality name, e.g. 'El Alto', 'Santa Cruz de la Sierra'."
+        data_tests:
+          - not_null
+      - name: department
+        description: "Department the municipality belongs to."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["Chuquisaca", "La Paz", "Cochabamba", "Oruro", "Potosí", "Tarija", "Santa Cruz", "Beni", "Pando"]
+      - name: outline_wkt
+        description: "Simplified outline as a WKT MULTIPOLYGON (longitude latitude, outer rings only)."
