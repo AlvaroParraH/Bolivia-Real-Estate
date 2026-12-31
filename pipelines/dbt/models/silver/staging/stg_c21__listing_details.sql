@@ -53,9 +53,18 @@ typed as (
         bronze.floors_built,
         bronze.floor_number,
         bronze.elevators,
+        -- Some agents type the building's age instead of the year. Ages 1-99 become the fetch
+        -- year minus the age; 0 means new only when the listing says so (else it is a blank).
         case
             when bronze.year_built between 1900 and year(bronze.insert_datetime) + 5 then bronze.year_built
+            when bronze.year_built between 1 and 99 then year(bronze.insert_datetime) - bronze.year_built
+            when bronze.year_built = 0 and bronze.condition = 'Nuevo' then year(bronze.insert_datetime)
         end as year_built,
+        coalesce(
+            bronze.year_built between 0 and 99
+            and (bronze.year_built > 0 or bronze.condition = 'Nuevo'),
+            false
+        ) as is_year_built_from_age,
 
         bronze.construction_quality,
         bronze.condition,
@@ -71,7 +80,11 @@ typed as (
         try_to_timestamp_ntz(bronze.modified_at) as modified_at_utc,
         try_to_date(left(bronze.last_remodel_at, 10)) as last_remodel_on,
 
-        try_parse_json(bronze.features_json) as features,
+        -- An empty checklist ({}) means the agent filled nothing in: treat it as no checklist.
+        case
+            when array_size(object_keys(try_parse_json(bronze.features_json))) > 0
+                then try_parse_json(bronze.features_json)
+        end as features,
         try_parse_json(bronze.photo_urls) as photo_urls,
         bronze.photo_count,
 
@@ -102,6 +115,9 @@ final as (
 
     select
         deduplicated.*,
+        -- C21's own status when the details were fetched (a one-time snapshot).
+        deduplicated.listing_status = 'cerrada' as is_closed,
+        deduplicated.listing_status in ('conContratoFirmado', 'conIntencion') as is_under_offer,
         deduplicated.features is not null as has_feature_checklist,
         -- Amenities: NULL when the listing has no checklist (not filled in), false when the box is unticked.
         {{ checklist_flag('deduplicated.features', 'albercaPrivada') }} as has_private_pool,

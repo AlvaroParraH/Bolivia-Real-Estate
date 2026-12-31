@@ -1,0 +1,120 @@
+version: 2
+
+models:
+  - name: int_listing_details__unified
+    description: >
+      Silver intermediate: the listing details of all four agencies (C21, RE/MAX, ALFA, Firmacasas)
+      in one shape, one row per listing per agency. Details are fetched once per listing, so each
+      row is a snapshot from its fetch time. A column is NULL for agencies that do not publish that
+      field (each column says which do). Amenity flags are NULL when the listing has no amenity
+      list. Prices and the card sizes are not here: they live in int_listing_lifecycle, which joins
+      on listing_key.
+    columns:
+      - name: listing_key
+        description: "Agency code and listing id ('c21:12345'); joins int_listing_lifecycle."
+        data_tests:
+          - not_null
+          - unique
+      - name: source
+        description: "Agency code: c21, remax, alfa or firmacasas."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["c21", "remax", "alfa", "firmacasas"]
+      - name: listing_id
+        description: "Listing id at the agency."
+        data_tests:
+          - not_null
+      - name: url
+        description: "Listing page the details were fetched from."
+      - name: fetch_status
+        description: "ok, or not_found when the page was gone (its detail columns are then NULL)."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["ok", "not_found"]
+      - name: fetched_at_utc
+        description: "When the details were fetched (UTC)."
+      - name: batch_id
+        description: "Detail run the row came from."
+      - name: agency_status
+        description: >
+          The agency's own listing status at fetch time, as sent. C21 (e.g. enPromocion, cerrada,
+          expirada) and RE/MAX (e.g. Activa, Venta Aceptada/Vendida, Alquilado) only; NULL for ALFA
+          and Firmacasas, which publish no deal status.
+      - name: property_type
+        description: "departamento, casa, terreno or otro (C21 penthouse counts as departamento, casa-en-condominio as casa)."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["departamento", "casa", "terreno", "otro"]
+      - name: operation
+        description: "venta, alquiler or anticretico."
+      - name: department
+        description: "Bolivian department (e.g. La Paz, Santa Cruz)."
+      - name: city
+        description: "City or municipality as published (C21 municipality)."
+      - name: zone_name
+        description: "Zone or neighbourhood as published. RE/MAX, ALFA, Firmacasas; NULL for C21."
+      - name: latitude
+        description: "Latitude; NULL when missing or outside Bolivia."
+      - name: longitude
+        description: "Longitude; NULL when missing or outside Bolivia."
+      - name: land_m2
+        description: "Land area in m². C21, ALFA (land listings only), Firmacasas (total area)."
+      - name: built_m2
+        description: "Built area in m². C21, Firmacasas. ALFA and RE/MAX detail pages give no built area: use built_m2 from int_listing_lifecycle (from the search cards)."
+      - name: bedrooms
+        description: "Bedrooms. All agencies."
+      - name: bathrooms
+        description: "Full bathrooms. All agencies."
+      - name: half_bathrooms
+        description: "Half bathrooms. C21, ALFA."
+      - name: parking_spaces
+        description: "Parking spaces. C21, ALFA, Firmacasas."
+      - name: floor_number
+        description: "Floor the unit is on. C21, ALFA."
+      - name: year_built
+        description: "Construction year. C21, ALFA, Firmacasas; for C21 sometimes computed from an age (see is_year_built_from_age)."
+      - name: is_year_built_from_age
+        description: "TRUE when year_built was computed from an age the agent entered (C21 only), so it is approximate."
+        data_tests:
+          - not_null:
+              config:
+                where: "fetch_status = 'ok'"
+      - name: property_condition
+        description: "Agent-entered condition, as sent (e.g. Nuevo, Muy Bueno). C21, ALFA."
+      - name: construction_quality
+        description: "Agent-entered construction quality, as sent. C21, ALFA."
+      - name: has_amenity_list
+        description: "TRUE when the listing has a filled-in amenity list; the amenity flags are NULL otherwise."
+      - name: has_elevator
+        description: "Elevator. All agencies."
+      - name: has_pool
+        description: "Pool. C21 (private pool only), RE/MAX, Firmacasas."
+      - name: is_furnished
+        description: "Furnished. C21, RE/MAX, Firmacasas."
+      - name: has_equipped_kitchen
+        description: "Equipped kitchen. C21, ALFA."
+      - name: has_terrace
+        description: "Terrace. C21, RE/MAX."
+      - name: has_balcony
+        description: "Balcony. RE/MAX, ALFA."
+      - name: has_air_conditioning
+        description: "Air conditioning. C21, ALFA."
+      - name: has_security
+        description: "Security (guard, CCTV or alarm). ALFA, Firmacasas."
+      - name: has_barbecue
+        description: "Barbecue. C21, Firmacasas."
+      - name: has_walk_in_closet
+        description: "Walk-in closet. C21, RE/MAX."
+      - name: has_sauna
+        description: "Sauna. C21, RE/MAX."
+      - name: has_garden
+        description: "Garden. RE/MAX."
+      - name: photo_urls
+        description: "Photo URLs in display order (VARIANT array)."
+      - name: photo_count
+        description: "Number of listing photos."

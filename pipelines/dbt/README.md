@@ -22,6 +22,7 @@ stored and nothing runs on a local warehouse connection.
 | `models/silver/staging/stg_remax__listing_details.sql` | RE/MAX listing details (coordinates, status, dates, amenity flags, photo URLs), one row per listing; joins `stg_remax__listings` on `listing_id` |
 | `models/silver/staging/stg_firmacasas__listing_details.sql` | Firmacasas listing details (coordinates, parking, year built, dates, amenity flags, photo URLs), one row per listing; joins `stg_firmacasas__listings` on `listing_id` |
 | `models/silver/staging/stg_alfa__listing_details.sql` | ALFA listing details (allow-listed facts, prices, location, specifications, amenities and photo URLs), one row per listing; joins `stg_alfa__listings` on `listing_id` |
+| `models/silver/intermediate/int_listing_details__unified.sql` | The detail pages of all four agencies in one shape, one row per listing: rooms, sizes, floor, year built, condition, location, shared amenity flags and photos (NULL where an agency does not publish a field) |
 | `models/silver/intermediate/int_listing_lifecycle.sql` | One row per listing per agency across every scrape: first and last seen, price changes, latest attributes and a lifecycle status (active, under offer, sold or rented confirmed by the agency, withdrawn, or removed when it drops out of the latest scrape; removed is an upper bound for sales) |
 | `models/silver/intermediate/` | All four agencies' details combined (to do) |
 | `models/gold/marts/` | Consumer tables, readable by the MCP server role (to do) |
