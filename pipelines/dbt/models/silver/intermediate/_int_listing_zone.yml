@@ -61,16 +61,33 @@ models:
         description: "OpenStreetMap sub-district (admin_level 10) containing the listing, where mapped."
       - name: is_department_match
         description: "TRUE when the agency's department and the department the pin lies in agree; FALSE flags a misfiled listing or a misplaced pin; NULL when either is missing."
-      - name: zone_name
-        description: "The listing's zone: the OpenStreetMap zone when one is within 2 km, else the agency's zone name."
-      - name: zone_name_source
-        description: "osm or agency: where zone_name came from; NULL when neither is known."
-        data_tests:
-          - accepted_values:
-              arguments:
-                values: ["osm", "agency"]
       - name: is_agency_zone_match
         description: >
           TRUE when the agency's zone name and the OpenStreetMap zone agree (one normalized name
           contains the other); NULL when either is missing. A rough check: neighbouring zones and
           spelling differences show up as FALSE.
+      - name: osm_zone_agent_name
+        description: >
+          The zone label agents use most for listings in this OSM zone (e.g. 'Achumani' for the OSM
+          neighbourhood 'Huantaqui 2'). Votes come from agency zone names (RE/MAX, ALFA,
+          Firmacasas), ignoring compass or city labels ('Sur', 'La Paz', the listing's own municipality) and default pins.
+      - name: osm_zone_agent_votes
+        description: "Number of agency labels voting in this OSM zone."
+      - name: osm_zone_agent_vote_share
+        description: "Share of those votes the winning label got (0-1)."
+      - name: is_osm_zone_agent_name_accepted
+        description: "TRUE when the winning label has at least 3 votes in total and half of them; only then is it used for market_zone_name."
+        data_tests:
+          - not_null
+      - name: market_zone_name
+        description: >
+          The zone name buyers and agents use, in order of preference: the agency's own label
+          (most common spelling), a manual override for the OSM zone (seed zone_name_overrides),
+          the accepted agent label for the OSM zone, the OSM zone name, or a broad agency label
+          ('Sur') as a last resort. NULL when none is known.
+      - name: market_zone_source
+        description: "Where market_zone_name came from: agency, override, agent_vote, osm or agency_broad."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["agency", "override", "agent_vote", "osm", "agency_broad"]
