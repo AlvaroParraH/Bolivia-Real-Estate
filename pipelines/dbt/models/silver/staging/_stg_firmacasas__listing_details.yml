@@ -99,7 +99,7 @@ models:
       - name: features
         description: "Amenities ticked on the listing, as a JSON array of names (VARIANT); [] = none ticked."
       - name: photo_urls
-        description: "Photo URLs as a JSON array (VARIANT), in display order; kept for the AI finish-quality step."
+        description: "Photo URLs as a JSON array (VARIANT), in display order."
       - name: photo_count
         description: "Number of photos."
       - name: source_file
