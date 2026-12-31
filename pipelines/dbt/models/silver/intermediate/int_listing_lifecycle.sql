@@ -1,7 +1,9 @@
 -- One row per listing per agency: when it appeared and was last seen in the search
 -- results, how its asking price moved, and whether it is active, closed or gone.
--- A listing missing from its agency's latest scrape is marked removed (removed_sale or
--- removed_rental) unless the agency's own detail status says otherwise. Removed is not the
+-- A listing missing from its agency's latest scrape is marked missing_once; only when it is
+-- missing from the last two scrapes in a row is it marked removed (removed_sale or
+-- removed_rental), because a single scrape can skip a live listing. The agency's own detail
+-- status, where there is one, takes precedence. Removed is not the
 -- same as sold: agencies also delete expired or withdrawn listings (C21, which keeps the
 -- reason, shows only about a third of departures are closed deals).
 
@@ -60,7 +62,10 @@ batches as (
         min(scraped_at_utc) as batch_at_utc,
         lead(batch_id) over (partition by source order by batch_id) as next_batch_id,
         lead(min(scraped_at_utc)) over (partition by source order by batch_id) as next_batch_at_utc,
-        batch_id = max(batch_id) over (partition by source) as is_latest_batch
+        batch_id = max(batch_id) over (partition by source) as is_latest_batch,
+        -- Scrapes run after this one, so a listing last seen here has missed this many.
+        count(*) over (partition by source) - row_number() over (partition by source order by batch_id)
+            as later_batches
     from listings
     group by source, batch_id
 
@@ -143,6 +148,7 @@ joined as (
         presence.last_seen_at,
         presence.batches_seen,
         last_batch.is_latest_batch as is_in_latest_batch,
+        last_batch.later_batches as batches_missed,
         last_batch.next_batch_id as gone_since_batch,
         last_batch.next_batch_at_utc as gone_since_at,
         datediff('day', presence.first_seen_at, presence.last_seen_at) as days_listed,
@@ -212,6 +218,8 @@ final as (
             when joined.is_in_latest_batch then 'active'
             -- 3. Gone from the latest scrape.
             when joined.agency_status_group = 'withdrawn' then 'withdrawn'
+            -- A single miss can be a scrape gap: wait for a second scrape before calling it removed.
+            when joined.batches_missed = 1 then 'missing_once'
             when joined.operation in ('alquiler', 'anticretico') then 'removed_rental'
             else 'removed_sale'
         end as lifecycle_status

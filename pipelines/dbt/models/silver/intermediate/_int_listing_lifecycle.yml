@@ -6,8 +6,9 @@ models:
       Silver intermediate: one row per listing per agency (C21, RE/MAX, ALFA, Firmacasas), built
       from every scrape of the search results. Shows when the listing was first and last seen, how
       its asking price moved, and a lifecycle status: confirmed by the agency where its detail page
-      says so (RE/MAX, C21), otherwise active when it is in the agency's latest scrape and removed
-      when it has dropped out. Removed is an upper bound for sales: agencies also delete expired or
+      says so (RE/MAX, C21), otherwise active when it is in the agency's latest scrape,
+      missing_once when it is missing from the latest scrape only, and removed when it has been
+      missing from two or more scrapes in a row. Removed is an upper bound for sales: agencies also delete expired or
       withdrawn listings, and at C21 (which keeps the reason) only about a third of departures were
       closed deals. History starts with the first scrape (2026-12-14), so
       first_seen_at and days_listed are lower bounds for older listings.
@@ -40,6 +41,10 @@ models:
         description: "Number of scrapes that showed the listing."
       - name: is_in_latest_batch
         description: "TRUE when the listing is in its agency's most recent scrape."
+        data_tests:
+          - not_null
+      - name: batches_missed
+        description: "Scrapes run since the listing was last seen: 0 while listed, 1 when missing from the latest scrape only, 2 or more when it counts as removed (unless the agency reports a status)."
         data_tests:
           - not_null
       - name: gone_since_batch
@@ -92,8 +97,10 @@ models:
           Aceptada/Vendida', 'Alquilado', 'Anticrético Realizado'; C21 'cerrada', split by operation).
           under_offer: in the latest scrape and the agency reports an offer or reservation.
           active: in the latest scrape. withdrawn: gone and C21 reports it expired or cancelled.
-          removed_sale or removed_rental: gone from the latest scrape with no agency status (split
-          by operation); the listing may have sold, rented, expired or been withdrawn.
+          missing_once: missing from the latest scrape only, with no agency status; a single scrape
+          can skip a live listing, so it is not counted as removed yet.
+          removed_sale or removed_rental: missing from the last two or more scrapes with no agency
+          status (split by operation); the listing may have sold, rented, expired or been withdrawn.
         data_tests:
           - not_null
           - accepted_values:
@@ -104,5 +111,6 @@ models:
                   - under_offer
                   - active
                   - withdrawn
+                  - missing_once
                   - removed_sale
                   - removed_rental
