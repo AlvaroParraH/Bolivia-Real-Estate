@@ -1,0 +1,76 @@
+version: 2
+
+models:
+  - name: int_listing_zone
+    description: >
+      Silver intermediate (table): the municipality, district and zone of every listing, from its
+      coordinates and OpenStreetMap (seeds osm_municipalities, osm_districts and osm_zones). One row per listing in
+      int_listing_lifecycle, kept even when the listing has no coordinates or no mapped zone within
+      2 km; those columns are then NULL. Zones are mostly mapped as a centre point, so a listing
+      gets the nearest zone centre (osm_zone_distance_m says how far); municipalities and districts
+      are outlines, so a listing gets the ones it lies in. The agency's own zone name is kept for comparison.
+      Zone data © OpenStreetMap contributors, ODbL.
+    columns:
+      - name: listing_key
+        description: "Agency code and listing id ('c21:12345'); joins int_listing_lifecycle."
+        data_tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('int_listing_lifecycle')
+                field: listing_key
+      - name: source
+        description: "Agency code: c21, remax, alfa or firmacasas."
+        data_tests:
+          - not_null
+      - name: department
+        description: "Bolivian department, from the listing."
+      - name: city
+        description: "City or municipality as the agency published it."
+      - name: latitude
+        description: "Listing latitude (WGS84); NULL when the agency gave none or it was outside Bolivia."
+      - name: longitude
+        description: "Listing longitude (WGS84)."
+      - name: has_coordinates
+        description: "TRUE when the listing has coordinates; the osm_* columns are NULL otherwise."
+        data_tests:
+          - not_null
+      - name: listings_at_same_point
+        description: >
+          Number of listings (all agencies, all statuses) at the same coordinates, to about 10 m.
+          1-3 is normal; dozens or hundreds mean a default pin (a city centre or a whole project),
+          so the location, zone and district only describe that pin. NULL without coordinates.
+      - name: agency_zone_name
+        description: "Zone as the agency published it (RE/MAX, ALFA, Firmacasas; NULL for C21)."
+      - name: osm_zone_id
+        description: "OpenStreetMap id of the nearest zone centre within 2 km."
+      - name: osm_zone_name
+        description: "Name of the nearest OpenStreetMap zone centre within 2 km, e.g. 'Sopocachi'."
+      - name: osm_zone_place_type
+        description: "suburb (largest), quarter or neighbourhood."
+      - name: osm_zone_distance_m
+        description: "Metres from the listing to that zone centre; larger values mean a less certain zone."
+      - name: osm_municipality
+        description: "Municipality (city) the listing lies in, from OpenStreetMap outlines, e.g. 'El Alto'; the city of La Paz is 'Nuestra Señora de La Paz'."
+      - name: osm_department
+        description: "Department of that municipality."
+      - name: osm_district_name
+        description: "OpenStreetMap district (admin_level 9, e.g. La Paz macrodistrito 'Sur') containing the listing."
+      - name: osm_subdistrict_name
+        description: "OpenStreetMap sub-district (admin_level 10) containing the listing, where mapped."
+      - name: is_department_match
+        description: "TRUE when the agency's department and the department the pin lies in agree; FALSE flags a misfiled listing or a misplaced pin; NULL when either is missing."
+      - name: zone_name
+        description: "The listing's zone: the OpenStreetMap zone when one is within 2 km, else the agency's zone name."
+      - name: zone_name_source
+        description: "osm or agency: where zone_name came from; NULL when neither is known."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["osm", "agency"]
+      - name: is_agency_zone_match
+        description: >
+          TRUE when the agency's zone name and the OpenStreetMap zone agree (one normalized name
+          contains the other); NULL when either is missing. A rough check: neighbouring zones and
+          spelling differences show up as FALSE.

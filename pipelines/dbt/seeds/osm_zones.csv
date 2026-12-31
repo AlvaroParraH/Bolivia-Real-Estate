@@ -1,0 +1,1957 @@
+osm_id,zone_name,place_type,latitude,longitude,municipality,department
+node/10003946954,Central Milenio,neighbourhood,-17.471967,-66.134097,Cochabamba,Cochabamba
+node/10055284510,Capitán Manfred Reyes Villa,neighbourhood,-17.402133,-66.193113,Cochabamba,Cochabamba
+node/10055314632,Urbanización Industrial,neighbourhood,-17.39485,-66.199658,Cochabamba,Cochabamba
+node/10079044263,Urbanización Dorado Centro,neighbourhood,-17.746721,-63.097579,Santa Cruz de la Sierra,Santa Cruz
+node/10085983805,Sumumpaya Ferroviario Sud,neighbourhood,-17.40223,-66.229485,Colcapirhua,Cochabamba
+node/10085983811,Sumumpaya Ferroviario Norte,neighbourhood,-17.396747,-66.229466,Colcapirhua,Cochabamba
+node/10085983812,Cuschierri,neighbourhood,-17.397021,-66.23013,Colcapirhua,Cochabamba
+node/10085983813,Canada,neighbourhood,-17.392832,-66.228319,Colcapirhua,Cochabamba
+node/10085983814,Sumumpaya Central,neighbourhood,-17.392272,-66.232097,Colcapirhua,Cochabamba
+node/10085983815,Simón Bolívar,neighbourhood,-17.393428,-66.236292,Colcapirhua,Cochabamba
+node/10091238033,San Lorenzo,neighbourhood,-17.396977,-66.237899,Colcapirhua,Cochabamba
+node/10091238034,Colcapirhua Sud,neighbourhood,-17.395851,-66.243027,Colcapirhua,Cochabamba
+node/10093803666,General Pando,neighbourhood,-17.386512,-66.237615,Colcapirhua,Cochabamba
+node/10093806709,Piñami Sud,neighbourhood,-17.395254,-66.250124,Colcapirhua,Cochabamba
+node/10093822722,Paraíso,neighbourhood,-17.389103,-66.248633,Colcapirhua,Cochabamba
+node/10093822723,Colcapirhua Central,neighbourhood,-17.385074,-66.24235,Colcapirhua,Cochabamba
+node/10113278887,Sumumpaya Sud,neighbourhood,-17.409839,-66.223132,Colcapirhua,Cochabamba
+node/10113278888,Sumumpaya Chico,neighbourhood,-17.403999,-66.224843,Colcapirhua,Cochabamba
+node/10113278889,Sumumpaya Kullcu,neighbourhood,-17.414545,-66.234003,Colcapirhua,Cochabamba
+node/10113278890,Sumumpaya Central Grande,neighbourhood,-17.40275,-66.234547,Colcapirhua,Cochabamba
+node/10113278891,Esquilan Grande,neighbourhood,-17.403538,-66.240184,Colcapirhua,Cochabamba
+node/10113278892,Sindicato Agrario Esquilan,neighbourhood,-17.413027,-66.24725,Colcapirhua,Cochabamba
+node/10113278893,Esquilan Chijllawiri,neighbourhood,-17.405267,-66.249364,Colcapirhua,Cochabamba
+node/10294338123,Urbanización Palma Real,neighbourhood,-17.849426,-63.171514,Santa Cruz de la Sierra,Santa Cruz
+node/10553896359,Plan de Extensión Parcial 1,neighbourhood,-17.391309,-66.296209,Quillacollo,Cochabamba
+node/10553896360,Unidad Vecinal 4,neighbourhood,-17.390922,-66.29199,Quillacollo,Cochabamba
+node/10553896361,Unidad Industrial 3,neighbourhood,-17.407107,-66.295557,Quillacollo,Cochabamba
+node/10553896362,Unidad Vecinal 15-B,neighbourhood,-17.410117,-66.287678,Quillacollo,Cochabamba
+node/10553896363,Unidad Industrial 2,neighbourhood,-17.407355,-66.293058,Quillacollo,Cochabamba
+node/10553896367,Unidad Vecinal 15-A,neighbourhood,-17.411576,-66.294083,Quillacollo,Cochabamba
+node/10553896368,Unidad Vecinal 16-A,neighbourhood,-17.403328,-66.288661,Quillacollo,Cochabamba
+node/10553896369,Avaroa Central,neighbourhood,-17.403354,-66.284524,Quillacollo,Cochabamba
+node/10553896370,Villa Exaltación,neighbourhood,-17.41062,-66.276601,Quillacollo,Cochabamba
+node/10553896371,Manaco,neighbourhood,-17.404921,-66.280382,Quillacollo,Cochabamba
+node/10553896372,Urkupiña,neighbourhood,-17.407475,-66.275114,Quillacollo,Cochabamba
+node/10553896373,Plan de Extensión Parcial 04,neighbourhood,-17.396764,-66.296813,Quillacollo,Cochabamba
+node/10553896374,Unidad Industrial 1,neighbourhood,-17.39808,-66.293235,Quillacollo,Cochabamba
+node/10553896375,Max Bascopé,neighbourhood,-17.39835,-66.288891,Quillacollo,Cochabamba
+node/10553896376,Unidad Vecinal 1,neighbourhood,-17.395865,-66.282816,Quillacollo,Cochabamba
+node/10553896377,Unidad Vecinal 10,neighbourhood,-17.397924,-66.27734,Quillacollo,Cochabamba
+node/10553896378,Patata Baja,neighbourhood,-17.396998,-66.273906,Quillacollo,Cochabamba
+node/10553896379,Urbanización Saavedra,neighbourhood,-17.393984,-66.263494,Quillacollo,Cochabamba
+node/10553896380,Carachipampa,neighbourhood,-17.394562,-66.254511,Quillacollo,Cochabamba
+node/10595827021,Salomón Romero,neighbourhood,-17.317383,-66.22803,Tiquipaya,Cochabamba
+node/10595827022,Salancachi,neighbourhood,-17.318654,-66.226615,Tiquipaya,Cochabamba
+node/10595827023,Urbanización San Miguel,neighbourhood,-17.320974,-66.226086,Tiquipaya,Cochabamba
+node/10791344566,Villa Verde,neighbourhood,-17.475576,-66.183577,Cochabamba,Cochabamba
+node/10818109803,Trojes Verde,neighbourhood,-17.335143,-66.208711,Tiquipaya,Cochabamba
+node/10826782674,Villa Fortaleza,neighbourhood,-17.445739,-66.210405,Cochabamba,Cochabamba
+node/10826782675,Santo Domingo,neighbourhood,-17.451819,-66.212529,Cochabamba,Cochabamba
+node/10826826528,Alto Paraíso Cochabamba,neighbourhood,-17.455871,-66.212476,Cochabamba,Cochabamba
+node/11043375597,Faro de Aranjuez,neighbourhood,-17.361081,-66.147809,Cochabamba,Cochabamba
+node/11043656605,Villa Sajama,neighbourhood,-17.475768,-66.151244,Cochabamba,Cochabamba
+node/11057960899,Urbanización Guajojo,neighbourhood,-17.842196,-63.030242,Cotoca,Santa Cruz
+node/11093024885,Las Delicias,neighbourhood,-17.370579,-66.11264,Sacaba,Cochabamba
+node/11098866436,Villa Alto Florida,neighbourhood,-17.490461,-66.191997,Cochabamba,Cochabamba
+node/11098921355,Lomas del Sud,neighbourhood,-17.465048,-66.15914,Cochabamba,Cochabamba
+node/11098921357,San Antonio,neighbourhood,-17.465575,-66.15325,Cochabamba,Cochabamba
+node/11098921370,12 de Octubre San Isidro,neighbourhood,-17.469794,-66.158793,Cochabamba,Cochabamba
+node/11098921372,Villa Alto Buena Vista,neighbourhood,-17.470705,-66.154008,Cochabamba,Cochabamba
+node/11098921373,San Salvador,neighbourhood,-17.471207,-66.148879,Cochabamba,Cochabamba
+node/11098921386,Sindicato Agrario Khasa Huasa,neighbourhood,-17.469825,-66.148128,Cochabamba,Cochabamba
+node/11098921387,Aguas Calientes,neighbourhood,-17.474492,-66.154008,Cochabamba,Cochabamba
+node/11098921389,Alto San Isidro,neighbourhood,-17.47043,-66.156739,Cochabamba,Cochabamba
+node/11109250868,Pucarita Chica Divino Niño,neighbourhood,-17.452245,-66.206079,Cochabamba,Cochabamba
+node/11124478119,Mejillones 3 de Noviembre,neighbourhood,-17.464296,-66.171419,Cochabamba,Cochabamba
+node/11193397399,Urbanización Santiago,neighbourhood,-16.525586,-68.134691,Nuestra Señora de La Paz,La Paz
+node/11195202208,Jarka Mayu,neighbourhood,-17.452209,-66.102338,Cochabamba,Cochabamba
+node/11199148254,Barrio 6 de Agosto,neighbourhood,-17.886645,-63.201574,La Guardia,Santa Cruz
+node/11206684986,Barrio 23 de Octubre,neighbourhood,-17.867719,-63.220656,La Guardia,Santa Cruz
+node/11210685936,Villa Marlecita,neighbourhood,-19.002318,-65.296068,Sucre,Chuquisaca
+node/11228200142,San Juanillo,neighbourhood,-19.028543,-65.256177,Sucre,Chuquisaca
+node/11228510312,Sindicato Agrario Itocta,neighbourhood,-17.452453,-66.185494,Cochabamba,Cochabamba
+node/11240754380,Ecológico Arrumani,neighbourhood,-17.485782,-66.12723,Cochabamba,Cochabamba
+node/11240754381,Central Arrumani,neighbourhood,-17.480747,-66.126479,Cochabamba,Cochabamba
+node/11240754382,12 de Septiembre,neighbourhood,-17.478844,-66.125728,Cochabamba,Cochabamba
+node/11240754383,Nueva Esperanza 13 de Junio,neighbourhood,-17.47954,-66.121608,Cochabamba,Cochabamba
+node/11240754384,Villa Flores,neighbourhood,-17.476473,-66.121068,Cochabamba,Cochabamba
+node/11240754385,Los Pinos K'ara K'ara,neighbourhood,-17.473903,-66.121008,Cochabamba,Cochabamba
+node/11240754386,Nueva Belén,neighbourhood,-17.482263,-66.116899,Cochabamba,Cochabamba
+node/11240754389,Alto Arrumani,neighbourhood,-17.484739,-66.118299,Cochabamba,Cochabamba
+node/11345407063,Valle Metropolitano,neighbourhood,-16.495902,-68.098055,Nuestra Señora de La Paz,La Paz
+node/11345407064,Urbanización Cervecería,neighbourhood,-16.495828,-68.101047,Nuestra Señora de La Paz,La Paz
+node/11345407065,Antena Entel,neighbourhood,-16.492291,-68.099788,Nuestra Señora de La Paz,La Paz
+node/11360436976,Temporal Central,neighbourhood,-17.358292,-66.161698,Cochabamba,Cochabamba
+node/11373357448,Urbanización Ciudadela Stronguista,neighbourhood,-16.515393,-68.070944,Nuestra Señora de La Paz,La Paz
+node/11384847961,Eduardo Freickee,neighbourhood,-17.400836,-66.211128,Cochabamba,Cochabamba
+node/11402251665,Agromin Tamborada,neighbourhood,-17.469314,-66.140991,Cochabamba,Cochabamba
+node/11429192601,Barrio Coronel Ignacio Warnes,neighbourhood,-17.663199,-63.187531,Warnes,Santa Cruz
+node/11481498646,Yuraj Jallpa Arrumani,neighbourhood,-17.489684,-66.11943,Cochabamba,Cochabamba
+node/11481540779,Pajcha Arrumani,neighbourhood,-17.479189,-66.139708,Cochabamba,Cochabamba
+node/11544788084,San José de la Banda,neighbourhood,-17.445331,-66.163033,Cochabamba,Cochabamba
+node/11638764724,Comunidad Campesina K'ara K'ara,neighbourhood,-17.463009,-66.127347,Cochabamba,Cochabamba
+node/11742961635,Villa Rosario La Tamborada,neighbourhood,-17.468636,-66.124172,Cochabamba,Cochabamba
+node/11742961659,P'halta Orko,neighbourhood,-17.470861,-66.122935,Cochabamba,Cochabamba
+node/11817834774,Barrio Litoral,neighbourhood,-17.354933,-66.282807,Quillacollo,Cochabamba
+node/11834418174,Ventilla,neighbourhood,-17.47473,-66.15878,Cochabamba,Cochabamba
+node/11871185274,Villa Aurora,neighbourhood,-17.390537,-66.300211,Quillacollo,Cochabamba
+node/11879912015,Urbanización San Francisco de Asís,neighbourhood,-16.511344,-68.26674,El Alto,La Paz
+node/12026211019,Alto San Pedro,neighbourhood,-16.506678,-68.135361,Nuestra Señora de La Paz,La Paz
+node/12043033603,Odesur,neighbourhood,-17.485547,-66.169823,Cochabamba,Cochabamba
+node/12043033604,Guadalupe Camen Mayu,neighbourhood,-17.484465,-66.165432,Cochabamba,Cochabamba
+node/12052333714,Sunuyo,neighbourhood,-18.46163,-66.561758,Uncía,Potosí
+node/12053118275,Zona 8 - Distrito Sakamarca,neighbourhood,-18.431898,-66.592345,Llallagua,Potosí
+node/12053118276,Zona 9 - Distrito Llallagua,neighbourhood,-18.429166,-66.586011,Llallagua,Potosí
+node/12053118277,Zona 1 - Distrito Central,neighbourhood,-18.427562,-66.581178,Llallagua,Potosí
+node/12053118284,Zona 7 - Barrio Municipal,neighbourhood,-18.42175,-66.576349,Llallagua,Potosí
+node/12053118285,Barrio La Unión,neighbourhood,-18.422258,-66.574447,Llallagua,Potosí
+node/12053118286,Zona 10 - Distrito Villa 22 de Diciembre,neighbourhood,-18.425403,-66.573486,Llallagua,Potosí
+node/12053118287,Zona 11 - Distrito Sakamarka,neighbourhood,-18.422763,-66.570548,Llallagua,Potosí
+node/12053118288,Zona 3 - Distrito Sakamarka,neighbourhood,-18.421968,-66.568886,Llallagua,Potosí
+node/12053118289,Barrio María Barzola - Distrito Catavi,neighbourhood,-18.418101,-66.56981,Llallagua,Potosí
+node/12053118290,Zona Tipo H - Distrito Catav,neighbourhood,-18.416505,-66.568956,Llallagua,Potosí
+node/12067341434,Anocaraire,neighbourhood,-17.370722,-66.327154,Vinto,Cochabamba
+node/1210083634,Achumani,neighbourhood,-16.530942,-68.071947,Nuestra Señora de La Paz,La Paz
+node/12161161311,Nueva Asunción Unidad Vecinal 2,neighbourhood,-16.472658,-68.20487,El Alto,La Paz
+node/12161161312,Nueva Asunción Unidad Vecinal 3,neighbourhood,-16.4681,-68.201809,El Alto,La Paz
+node/12173989123,Alto Auquisamaña,neighbourhood,-16.551252,-68.066739,Nuestra Señora de La Paz,La Paz
+node/12200678874,21 de Septiembre,neighbourhood,-17.482324,-66.180415,Cochabamba,Cochabamba
+node/12282443115,Obrajes,suburb,-16.52719,-68.10837,Nuestra Señora de La Paz,La Paz
+node/12282465013,Sopocachi,quarter,-16.514388,-68.128732,Nuestra Señora de La Paz,La Paz
+node/12285693408,Eucaliptos Sud,neighbourhood,-17.430262,-66.121086,Cochabamba,Cochabamba
+node/12285693443,Transición Urkupiña Este,neighbourhood,-17.425943,-66.111429,Cochabamba,Cochabamba
+node/12285693444,Copacabana,neighbourhood,-17.430434,-66.114203,Cochabamba,Cochabamba
+node/12285693449,Alto Yuraj Rumi,neighbourhood,-17.43206,-66.111987,Cochabamba,Cochabamba
+node/12285693450,Yuraj Rumi,neighbourhood,-17.432122,-66.110121,Cochabamba,Cochabamba
+node/12285693451,Colinas de Pasbol,neighbourhood,-17.433368,-66.107687,Cochabamba,Cochabamba
+node/12294360885,Salvador Bajo,neighbourhood,-17.425431,-66.137209,Cochabamba,Cochabamba
+node/12299678590,Alto Lima,quarter,-16.476396,-68.173798,El Alto,La Paz
+node/12299716458,16 de Julio,quarter,-16.497828,-68.170631,El Alto,La Paz
+node/12299716459,Ballivián,quarter,-16.489257,-68.182199,El Alto,La Paz
+node/12299749415,Chijini Alto,quarter,-16.565482,-68.229776,El Alto,La Paz
+node/12299749416,Copacabana,quarter,-16.605985,-68.205376,El Alto,La Paz
+node/12299749417,Mercedes,quarter,-16.565757,-68.208315,El Alto,La Paz
+node/12299749418,Cosmos,quarter,-16.531676,-68.228308,El Alto,La Paz
+node/12300010062,Piraí,suburb,-17.77221,-63.202644,Santa Cruz de la Sierra,Santa Cruz
+node/12300010063,El Pari,suburb,-17.810586,-63.195243,Santa Cruz de la Sierra,Santa Cruz
+node/12300010064,Estación Argentina,suburb,-17.800315,-63.154964,Santa Cruz de la Sierra,Santa Cruz
+node/12300010065,Plan 3000,suburb,-17.836704,-63.125691,Santa Cruz de la Sierra,Santa Cruz
+node/12300010070,Villa 1 de Mayo,suburb,-17.789106,-63.121094,Santa Cruz de la Sierra,Santa Cruz
+node/12300010071,Pampa de la Isla,suburb,-17.759535,-63.115801,Santa Cruz de la Sierra,Santa Cruz
+node/12300010072,El Dorado,suburb,-17.738132,-63.096917,Santa Cruz de la Sierra,Santa Cruz
+node/12300010073,Norte Interno,suburb,-17.764718,-63.160833,Santa Cruz de la Sierra,Santa Cruz
+node/12300010074,El Bajío,suburb,-17.824637,-63.222783,Santa Cruz de la Sierra,Santa Cruz
+node/12300010075,Palmasola,suburb,-17.845419,-63.188037,Santa Cruz de la Sierra,Santa Cruz
+node/12300010076,Nuevo Palmar,suburb,-17.8538,-63.165538,Santa Cruz de la Sierra,Santa Cruz
+node/12300010077,Centro,suburb,-17.782922,-63.18197,Santa Cruz de la Sierra,Santa Cruz
+node/12300266706,Distrito 3,suburb,-17.948168,-67.089611,Oruro,Oruro
+node/12300266707,Distrito 4,suburb,-17.988389,-67.089129,Oruro,Oruro
+node/12300266708,Distrito 5,suburb,-17.98075,-67.136604,Oruro,Oruro
+node/12300266709,Distrito 2,suburb,-17.934535,-67.119408,Oruro,Oruro
+node/12300266710,Distrito 1,suburb,-17.969783,-67.113485,Oruro,Oruro
+node/12300322907,Adela Zamudio,suburb,-17.378343,-66.152132,Cochabamba,Cochabamba
+node/12300322908,Alejo Calatayud,suburb,-17.432944,-66.149461,Cochabamba,Cochabamba
+node/12300322910,Molle,suburb,-17.396204,-66.185178,Cochabamba,Cochabamba
+node/12300322911,Tunari,suburb,-17.35856,-66.172184,Cochabamba,Cochabamba
+node/12300348060,Pacata,suburb,-17.373356,-66.1238,Sacaba,Cochabamba
+node/12300348061,El Abra,suburb,-17.412103,-66.095484,Sacaba,Cochabamba
+node/12302039068,Distrito 1,suburb,-16.532838,-68.16325,El Alto,La Paz
+node/12302039069,Distrito 2,suburb,-16.543085,-68.185934,El Alto,La Paz
+node/12302039070,Distrito 3,suburb,-16.531007,-68.21132,El Alto,La Paz
+node/12302039071,Distrito 4,suburb,-16.502354,-68.223881,El Alto,La Paz
+node/12302039072,Distrito 12,suburb,-16.555762,-68.234032,El Alto,La Paz
+node/12302039073,Distrito 14,suburb,-16.484087,-68.235699,El Alto,La Paz
+node/12302039074,Distrito 7,suburb,-16.476266,-68.271375,El Alto,La Paz
+node/12302039075,Distrito 5,suburb,-16.479297,-68.202816,El Alto,La Paz
+node/12302039076,Distrito 6,suburb,-16.486912,-68.181494,El Alto,La Paz
+node/12304733772,San Antonio,suburb,-16.50022,-68.107604,Nuestra Señora de La Paz,La Paz
+node/12304733773,Max Paredes,suburb,-16.485504,-68.157505,Nuestra Señora de La Paz,La Paz
+node/12304733774,Cotahuma,suburb,-16.519229,-68.132511,Nuestra Señora de La Paz,La Paz
+node/12304733775,Periférica,suburb,-16.477767,-68.127935,Nuestra Señora de La Paz,La Paz
+node/12304768067,Huayllani,suburb,-17.389462,-66.067878,Sacaba,Cochabamba
+node/12329159850,Primero de Mayo,neighbourhood,-19.795493,-63.202676,Charagua,Santa Cruz
+node/12366163664,Bolivar A,neighbourhood,-16.509832,-68.166315,El Alto,La Paz
+node/12374745484,Zona Santa Cecilia,neighbourhood,-16.529214,-68.113595,Nuestra Señora de La Paz,La Paz
+node/12386230702,Urbanización Ecológico Miraflores,neighbourhood,-17.453403,-66.150333,Cochabamba,Cochabamba
+node/12386230703,Sindicato Agrario Pampas Tamborada,neighbourhood,-17.455923,-66.151821,Cochabamba,Cochabamba
+node/12469165639,Centro,neighbourhood,-22.732459,-64.342987,Bermejo,Tarija
+node/12469165640,Centro,neighbourhood,-22.090944,-65.595574,Villazón,Potosí
+node/12528718071,Cristo Rey del Valle,neighbourhood,-17.472842,-66.178811,Cochabamba,Cochabamba
+node/12528718072,Olmedo Sivingani,neighbourhood,-17.474735,-66.180506,Cochabamba,Cochabamba
+node/12536629702,Zona San Martín,neighbourhood,-16.527071,-68.137128,Nuestra Señora de La Paz,La Paz
+node/12543774252,Panamericana II (Río Seco),neighbourhood,-16.483203,-68.229998,El Alto,La Paz
+node/12546364006,Urbanización San Carlos,neighbourhood,-16.472054,-68.224374,El Alto,La Paz
+node/12547682423,Huarikunca Pasankeri,neighbourhood,-16.522867,-68.147639,Nuestra Señora de La Paz,La Paz
+node/12547724430,Alto Pasankeri Sur,neighbourhood,-16.525433,-68.145635,Nuestra Señora de La Paz,La Paz
+node/12547774539,Kenani Pata La Hoyada,neighbourhood,-16.519178,-68.147109,Nuestra Señora de La Paz,La Paz
+node/12547885743,Boquerón Pasankeri Central,neighbourhood,-16.523649,-68.145014,Nuestra Señora de La Paz,La Paz
+node/12547885744,Pasankeri Sector Norte,neighbourhood,-16.520974,-68.145405,Nuestra Señora de La Paz,La Paz
+node/12547937403,Bajo Pasankeri Norte,neighbourhood,-16.522158,-68.142708,Nuestra Señora de La Paz,La Paz
+node/12547937425,Ernesto Torrez,neighbourhood,-16.518415,-68.142703,Nuestra Señora de La Paz,La Paz
+node/12549818298,Central Cotahuma Alto,neighbourhood,-16.517722,-68.14425,Nuestra Señora de La Paz,La Paz
+node/12549873523,Alto Obispo Bosque,neighbourhood,-16.518912,-68.140582,Nuestra Señora de La Paz,La Paz
+node/12549914165,Las Nieves (Cotahuma),neighbourhood,-16.514168,-68.143867,Nuestra Señora de La Paz,La Paz
+node/12550079624,Tembladerani Central,neighbourhood,-16.513392,-68.141349,Nuestra Señora de La Paz,La Paz
+node/12550116231,Bajo Cotahuma,neighbourhood,-16.51507,-68.140438,Nuestra Señora de La Paz,La Paz
+node/12583239138,Urbanización San Francisco,neighbourhood,-16.476676,-68.280605,El Alto,La Paz
+node/12595837090,San Roque,neighbourhood,-16.475843,-68.276453,El Alto,La Paz
+node/12601528257,Urbanización Nueva Belén,neighbourhood,-16.990114,-65.271313,Shinahota,Cochabamba
+node/12619148482,Itocta,suburb,-17.458518,-66.185323,Cochabamba,Cochabamba
+node/12619409513,Urbanización Florida,neighbourhood,-16.971124,-65.243009,Shinahota,Cochabamba
+node/12619409514,Urbanización Mi Pueblito,neighbourhood,-16.994679,-65.211312,Shinahota,Cochabamba
+node/12626535888,Centro,suburb,-17.510379,-63.164769,Warnes,Santa Cruz
+node/12626535889,Centro,suburb,-17.75435,-62.99602,Cotoca,Santa Cruz
+node/12753014181,La Jastambo,neighbourhood,-19.012696,-65.307905,Sucre,Chuquisaca
+node/12767087343,Centro,neighbourhood,-17.354801,-63.394811,Portachuelo,Santa Cruz
+node/12767087344,Centro,neighbourhood,-17.460149,-63.66033,Buena Vista,Santa Cruz
+node/12767087345,Centro,neighbourhood,-17.404466,-63.732423,San Carlos,Santa Cruz
+node/12767087346,Centro,neighbourhood,-17.399457,-63.826811,San Carlos,Santa Cruz
+node/12767087347,Centro,neighbourhood,-17.402213,-63.881474,Yapacaní,Santa Cruz
+node/12767087348,Centro,neighbourhood,-17.254132,-64.364209,Entre Ríos,Cochabamba
+node/12767087349,Centro,neighbourhood,-17.197198,-64.535123,Entre Ríos,Cochabamba
+node/12767087350,Centro,neighbourhood,-17.140315,-64.678361,Entre Ríos,Cochabamba
+node/12767087351,Centro,neighbourhood,-17.03341,-64.856994,Puerto Villarroel,Cochabamba
+node/12767087352,Centro,neighbourhood,-16.993675,-65.149968,Chimoré,Cochabamba
+node/12767087353,Centro,neighbourhood,-16.996334,-65.24537,Shinahota,Cochabamba
+node/12767087354,Centro,neighbourhood,-16.972552,-65.419755,Villa Tunari,Cochabamba
+node/12768359498,Centro,neighbourhood,-17.641165,-62.818949,Santa Cruz de la Sierra,Santa Cruz
+node/12768359499,Centro,neighbourhood,-17.659396,-62.719561,Pailón,Santa Cruz
+node/12768359500,Centro,neighbourhood,-17.991605,-63.383134,El Torno,Santa Cruz
+node/12768406802,Centro,neighbourhood,-18.179718,-63.87554,Samaipata,Santa Cruz
+node/12776603603,Sindicato Agrario Huasa Higuerani,neighbourhood,-17.476608,-66.206023,Cochabamba,Cochabamba
+node/12787411967,Zudañez,neighbourhood,-19.056856,-65.23895,Sucre,Chuquisaca
+node/12788140464,Centro,neighbourhood,-18.119465,-63.956368,Mairana,Santa Cruz
+node/12788140465,Centro,neighbourhood,-18.489493,-64.107979,Vallegrande,Santa Cruz
+node/12798957270,Urbanización Santa Inez,neighbourhood,-14.77712,-64.867577,Santísima Trinidad,Beni
+node/12798957271,Nueva Trinidad,neighbourhood,-14.820265,-64.87392,Santísima Trinidad,Beni
+node/12798957272,"Urbanización ""Mana""",neighbourhood,-14.778162,-64.905311,Santísima Trinidad,Beni
+node/12798957280,Barrio Los Tajibo,neighbourhood,-14.783553,-64.896979,Santísima Trinidad,Beni
+node/12798957281,Urbanización San Antonio,neighbourhood,-14.78491,-64.904703,Santísima Trinidad,Beni
+node/12799047148,Centro,neighbourhood,-16.832554,-65.52056,Villa Tunari,Cochabamba
+node/12838423860,Alto Seguencoma,neighbourhood,-16.53884,-68.09951,Nuestra Señora de La Paz,La Paz
+node/12855220615,Centro,neighbourhood,-15.772943,-68.64978,Sorata,La Paz
+node/12959773037,Urbanización El Salvador 2,neighbourhood,-17.023379,-64.911778,Puerto Villarroel,Cochabamba
+node/12959773061,Urbanización Munachi,neighbourhood,-17.029167,-64.887603,Puerto Villarroel,Cochabamba
+node/12959773062,Urbanización Orquidea,neighbourhood,-17.02941,-64.872133,Puerto Villarroel,Cochabamba
+node/12959773088,URBANIZACIÓN ECOLÓGICA,neighbourhood,-17.010759,-64.856601,Puerto Villarroel,Cochabamba
+node/12978169474,San Miguel de los Chorritos,neighbourhood,-15.016948,-65.65042,San Ignacio de Moxos,Beni
+node/12988613709,Villa La Cabaña,neighbourhood,-17.457408,-66.129774,Cochabamba,Cochabamba
+node/12997340981,Urbanización Jazmines,neighbourhood,-16.989092,-65.178859,Chimoré,Cochabamba
+node/13036311189,Chojñacollo,neighbourhood,-17.364451,-66.275331,Quillacollo,Cochabamba
+node/13046596040,Las Cataratas,neighbourhood,-11.018201,-68.76565,Cobija,Pando
+node/13046596041,Mapajo,neighbourhood,-11.010577,-68.750866,Cobija,Pando
+node/13046596042,Villa Cruz,neighbourhood,-11.02269,-68.764288,Cobija,Pando
+node/13046596043,1º de Mayo,neighbourhood,-11.012858,-68.770934,Cobija,Pando
+node/13046596044,San Felipe,neighbourhood,-11.007455,-68.774872,Cobija,Pando
+node/13046596045,La Amistad,neighbourhood,-11.012942,-68.777907,Cobija,Pando
+node/13046596047,Manantial,neighbourhood,-11.034277,-68.764318,Cobija,Pando
+node/13046596048,Petrolero,neighbourhood,-11.032285,-68.753644,Cobija,Pando
+node/13046596049,Tahuamanu,neighbourhood,-11.034697,-68.7552,Cobija,Pando
+node/13046596050,Santa Clara,neighbourhood,-11.029433,-68.772756,Cobija,Pando
+node/13046596052,Madre Nazaria,neighbourhood,-11.036552,-68.774737,Cobija,Pando
+node/13046596053,Senador,neighbourhood,-11.034541,-68.777054,Cobija,Pando
+node/13046596054,11 de Octubre,neighbourhood,-11.034978,-68.770199,Cobija,Pando
+node/13046596065,Barrio Primavera,neighbourhood,-11.045711,-68.788736,Cobija,Pando
+node/13046596066,Perla del Acre,neighbourhood,-11.040646,-68.787514,Cobija,Pando
+node/13046596067,Mototaxi,neighbourhood,-11.027627,-68.785394,Cobija,Pando
+node/13061345882,Urbanización El Valle III,neighbourhood,-17.403488,-66.109487,Sacaba,Cochabamba
+node/13064248084,Retamani III,neighbourhood,-16.576624,-68.093981,Achocalla,La Paz
+node/13069764191,Urbanización Humachua,neighbourhood,-16.64951,-68.293447,Viacha,La Paz
+node/13073270117,Urbanización San Felipe,neighbourhood,-16.656751,-68.296398,Viacha,La Paz
+node/13073279704,Urbanización Santiago,neighbourhood,-16.656971,-68.292483,Viacha,La Paz
+node/13078520519,Barrio Yacanahuyo,neighbourhood,-17.54306,-65.849644,Punata,Cochabamba
+node/13112676058,Barrio Munaypata,neighbourhood,-19.013385,-65.26258,Sucre,Chuquisaca
+node/13124560995,Urbanización Los Estacones,neighbourhood,-17.520905,-63.222223,Colpa Bélgica,Santa Cruz
+node/13131290210,Villa Esterita,suburb,-17.283921,-63.253667,Montero,Santa Cruz
+node/13131290211,Urbanización Santa María,suburb,-17.289136,-63.227972,Montero,Santa Cruz
+node/13131290212,Urbanización La Estrella,suburb,-17.365264,-63.232597,Montero,Santa Cruz
+node/13131290213,Condominio La Jupia,suburb,-17.372864,-63.208627,Montero,Santa Cruz
+node/13131290214,La Arboleda,suburb,-17.370358,-63.202471,Montero,Santa Cruz
+node/13131290215,Celina Cañaveral,suburb,-17.356868,-63.194807,Montero,Santa Cruz
+node/13131290216,Ciudadela Bioceanica del Norte,suburb,-17.322208,-63.192703,Montero,Santa Cruz
+node/13131290217,Urbanización Medina 4,suburb,-17.260189,-63.241709,Montero,Santa Cruz
+node/13131290218,Urbanización Floripondio I,suburb,-17.267214,-63.231991,General Saavedra,Santa Cruz
+node/13131290219,Urbanización Todos Santos 5,suburb,-17.296335,-63.269382,Montero,Santa Cruz
+node/13131290220,"Urbanización ""El Refugio""",suburb,-17.374093,-63.266033,Montero,Santa Cruz
+node/13131290221,URBANIZACIÓN LA PAJARILLA,suburb,-17.370868,-63.280379,Montero,Santa Cruz
+node/13135195504,Villa Guadalupe,neighbourhood,-18.215102,-65.192797,Aiquile,Cochabamba
+node/13136487901,San Miguel,neighbourhood,-18.195679,-65.175512,Aiquile,Cochabamba
+node/13148259982,Urbanización Abierta Akualand Guapay,neighbourhood,-17.635267,-63.167181,Warnes,Santa Cruz
+node/13148259983,Valle Sanchez,neighbourhood,-17.659672,-63.164224,Warnes,Santa Cruz
+node/13156085620,Bajo Azari,suburb,-19.118654,-65.233765,Sucre,Chuquisaca
+node/13156811419,Urbanización Fabriles,suburb,-19.062377,-65.223666,Sucre,Chuquisaca
+node/13175470526,La Vertiente,neighbourhood,-17.028394,-65.482653,Villa Tunari,Cochabamba
+node/13248946893,6 de Enero,neighbourhood,-11.03241,-68.784448,Cobija,Pando
+node/13248946894,Roberto Rojas,neighbourhood,-11.032797,-68.79046,Cobija,Pando
+node/13248946895,Castañal,neighbourhood,-11.038266,-68.80186,Cobija,Pando
+node/13250152144,Las Campiñas,neighbourhood,-11.061225,-68.779702,Cobija,Pando
+node/13250186464,Barrio Frontera,neighbourhood,-11.006963,-68.764363,Cobija,Pando
+node/13250211652,San Juan,neighbourhood,-11.053983,-68.772417,Cobija,Pando
+node/13252170865,Barrio Garcia Linera,neighbourhood,-11.06009,-68.79318,Cobija,Pando
+node/13283239739,Central,neighbourhood,-19.047802,-65.259672,Sucre,Chuquisaca
+node/13283971507,Nueva Jerusalén,neighbourhood,-21.503855,-64.72826,Tarija,Tarija
+node/13284372378,Barrio El Trigal,neighbourhood,-21.5071,-64.716114,Tarija,Tarija
+node/13285436891,SENAC,neighbourhood,-11.026334,-68.763182,Cobija,Pando
+node/13287320099,Barrio Miraflores,neighbourhood,-21.549059,-64.728505,Tarija,Tarija
+node/13327238001,Nueva Esperanza,neighbourhood,-17.406014,-66.265886,Quillacollo,Cochabamba
+node/13378609123,Bisa La Tamborada,neighbourhood,-17.445445,-66.159222,Cochabamba,Cochabamba
+node/13378630870,Candelaria Sud FA,neighbourhood,-17.444667,-66.156153,Cochabamba,Cochabamba
+node/13406650446,Urbanización Terrazas de Achumani,neighbourhood,-16.506018,-68.069942,Nuestra Señora de La Paz,La Paz
+node/13406662162,Urbanización Álamos de Irpavi,neighbourhood,-16.504226,-68.07625,Nuestra Señora de La Paz,La Paz
+node/13431634176,Urbanización Paraíso II,neighbourhood,-17.998527,-67.106312,Oruro,Oruro
+node/13431634181,Urbanización Paraíso I,neighbourhood,-18.001746,-67.111741,Oruro,Oruro
+node/13532049116,Chullpamocko,neighbourhood,-17.396498,-66.065645,Sacaba,Cochabamba
+node/13569937378,OTB 06,neighbourhood,-22.080463,-65.602022,Villazón,Potosí
+node/13569937402,OTB 03,neighbourhood,-22.086654,-65.598685,Villazón,Potosí
+node/13569937408,OTB 07,neighbourhood,-22.08382,-65.593975,Villazón,Potosí
+node/13569937409,OTB 08,neighbourhood,-22.087965,-65.594019,Villazón,Potosí
+node/13576604625,Agua de Castilla,neighbourhood,-22.07979,-65.5862,Villazón,Potosí
+node/13578290129,San Antonio,neighbourhood,-21.283008,-63.469828,Villa Montes,Tarija
+node/13578290130,Peña Colorada,neighbourhood,-21.26204,-63.493744,Villa Montes,Tarija
+node/13578305642,Litoral,neighbourhood,-21.260142,-63.464633,Villa Montes,Tarija
+node/13578305643,Boquerón,neighbourhood,-21.253902,-63.463757,Villa Montes,Tarija
+node/13578305644,27 de Diciembre,neighbourhood,-21.253639,-63.473619,Villa Montes,Tarija
+node/13578305646,Central,neighbourhood,-21.263309,-63.473593,Villa Montes,Tarija
+node/13578305647,San Francisco,neighbourhood,-21.264869,-63.465637,Villa Montes,Tarija
+node/13578305648,Pilcomayo,neighbourhood,-21.266093,-63.47434,Villa Montes,Tarija
+node/13578305649,Avaroa,neighbourhood,-21.267845,-63.466281,Villa Montes,Tarija
+node/13578305650,Bolívar,neighbourhood,-21.26055,-63.481189,Villa Montes,Tarija
+node/13578305651,Ferroviario,neighbourhood,-21.269429,-63.453404,Villa Montes,Tarija
+node/13578305652,Ferroviario Sector Bajo,neighbourhood,-21.275332,-63.448718,Villa Montes,Tarija
+node/13591915990,"Barrio ""El Aviador""",neighbourhood,-14.801599,-64.846024,Santísima Trinidad,Beni
+node/13597189972,Monte Olivos,neighbourhood,-17.464581,-66.096415,Cochabamba,Cochabamba
+node/13606577703,Urbanización Pentaguazu 1 Fase 2,neighbourhood,-17.562128,-63.103915,Warnes,Santa Cruz
+node/13615131872,Celina Tamarindo,neighbourhood,-17.735113,-63.004974,Cotoca,Santa Cruz
+node/13615131886,Celina Clara Chuchio,neighbourhood,-17.562216,-63.084949,Warnes,Santa Cruz
+node/13615155873,Celina Las Praderas,neighbourhood,-17.664158,-63.192572,Warnes,Santa Cruz
+node/13615442974,Celina 8,neighbourhood,-17.658778,-63.102608,Warnes,Santa Cruz
+node/13615649349,Celina El Porvenir,neighbourhood,-17.70085,-62.859068,Cotoca,Santa Cruz
+node/13615696531,Celina Los Jardines,neighbourhood,-17.367981,-63.285857,Montero,Santa Cruz
+node/13615730889,Celina Muyurina,neighbourhood,-17.363791,-63.245633,Montero,Santa Cruz
+node/13615809607,Celina Jardines del Bosque,neighbourhood,-17.711531,-63.091503,Santa Cruz de la Sierra,Santa Cruz
+node/13623262450,Urbanización Valle Paraíso,neighbourhood,-17.438592,-66.060089,Sacaba,Cochabamba
+node/13659999673,Junta Vecinal 14 de mayo,neighbourhood,-17.422921,-63.896262,Yapacaní,Santa Cruz
+node/13659999674,Barrio san José 1,neighbourhood,-17.427967,-63.87993,Yapacaní,Santa Cruz
+node/13659999686,Junta Vecina 10 de Agosto,neighbourhood,-17.405142,-63.915574,Yapacaní,Santa Cruz
+node/13660400413,Urbanización 25 de Julio Santiago III,neighbourhood,-16.621138,-68.196515,El Alto,La Paz
+node/13685735113,San Vicente,neighbourhood,-17.376518,-66.205347,Cochabamba,Cochabamba
+node/13702551082,Zona 23 de Marzo La Hoyada,neighbourhood,-16.502828,-68.158745,Nuestra Señora de La Paz,La Paz
+node/13707118713,Urbanización San Silvestre,neighbourhood,-17.750572,-63.025497,Cotoca,Santa Cruz
+node/13712087572,6 de Agosto,neighbourhood,-20.64172,-65.208611,Camargo,Chuquisaca
+node/13712601627,Unidad Vecinal 39,neighbourhood,-17.349799,-66.25706,Quillacollo,Cochabamba
+node/13725916269,Seja Pata,neighbourhood,-17.353853,-66.28773,Quillacollo,Cochabamba
+node/13725939368,Nuevo Amanecer,neighbourhood,-17.408322,-66.264143,Quillacollo,Cochabamba
+node/13728161020,La Glorieta,neighbourhood,-17.397477,-66.302419,Quillacollo,Cochabamba
+node/13728657625,Villa Urkupiña,neighbourhood,-17.421575,-66.288822,Quillacollo,Cochabamba
+node/13728657626,Alto Cotapachi,neighbourhood,-17.422826,-66.294966,Quillacollo,Cochabamba
+node/13732999022,Siglo XX,neighbourhood,-17.389311,-66.270788,Quillacollo,Cochabamba
+node/13733065083,Zenteno,neighbourhood,-17.363854,-66.289406,Quillacollo,Cochabamba
+node/1374294356,Santa María,suburb,-17.851814,-60.740656,San José de Chiquitos,Santa Cruz
+node/13743711999,Cochabamba,neighbourhood,-17.396189,-66.269333,Quillacollo,Cochabamba
+node/13744093442,Huayculli Sud,neighbourhood,-17.39351,-66.267291,Quillacollo,Cochabamba
+node/13746246438,Nelida de Guerra,neighbourhood,-17.392988,-66.286828,Quillacollo,Cochabamba
+node/13746246441,Albina Patiño,neighbourhood,-17.394374,-66.284652,Quillacollo,Cochabamba
+node/13747021027,Huayllani Oeste,neighbourhood,-17.390013,-66.064637,Sacaba,Cochabamba
+node/13765629708,Comunidad Higuerani,neighbourhood,-17.469579,-66.228252,Cochabamba,Cochabamba
+node/13768852323,24 de Marzo,neighbourhood,-17.462747,-66.1321,Cochabamba,Cochabamba
+node/13768933923,Monte Calvario,neighbourhood,-17.464929,-66.09434,Cochabamba,Cochabamba
+node/13812846054,Urbanización 3 de Julio,neighbourhood,-17.643509,-67.221057,Caracollo,Oruro
+node/13812846059,Urbanización Angel Herrera,neighbourhood,-17.641754,-67.222946,Caracollo,Oruro
+node/13812916436,Leo Rengel,neighbourhood,-21.548389,-64.671344,Tarija,Tarija
+node/13812916437,Fonvis,neighbourhood,-21.55069,-64.669439,Tarija,Tarija
+node/13850154047,3 de Agosto,neighbourhood,-17.481932,-66.133851,Cochabamba,Cochabamba
+node/13850154048,Cajón Pata,neighbourhood,-17.48455,-66.135903,Cochabamba,Cochabamba
+node/13875284439,Vanguardia Solidaria,neighbourhood,-17.377461,-66.081808,Sacaba,Cochabamba
+node/13875299082,Triángulo,neighbourhood,-17.376009,-66.091519,Sacaba,Cochabamba
+node/13894821101,Taquiña Chica,neighbourhood,-17.344351,-66.163391,Cochabamba,Cochabamba
+node/13894884856,Urbanización Cooperativa Asunción Llallagua,neighbourhood,-17.350787,-66.161505,Cochabamba,Cochabamba
+node/13902404206,Urbanización Loyola,neighbourhood,-19.058472,-65.257685,Sucre,Chuquisaca
+node/13902430354,Barrio San Rafael,neighbourhood,-19.021305,-65.237697,Sucre,Chuquisaca
+node/13911366501,Rumi Rumi,neighbourhood,-19.07051,-65.24252,Sucre,Chuquisaca
+node/13911366601,Azari,neighbourhood,-19.0826,-65.23675,Sucre,Chuquisaca
+node/13950603540,Barrio Bahia,neighbourhood,-11.040895,-68.76241,Cobija,Pando
+node/13950617245,Las Arenas,neighbourhood,-11.040278,-68.794668,Cobija,Pando
+node/13950631592,Casique,neighbourhood,-11.017227,-68.779414,Cobija,Pando
+node/13952028637,Barrio Santa Cecilia,neighbourhood,-11.021876,-68.754904,Cobija,Pando
+node/13952028638,Barrio Pantanal,neighbourhood,-11.031718,-68.777268,Cobija,Pando
+node/13952028639,Barrio Paraiso,neighbourhood,-11.024971,-68.771294,Cobija,Pando
+node/13952260159,Barrio Eureka,neighbourhood,-11.04526,-68.77091,Cobija,Pando
+node/13952286099,Barrio Jaime Paz Zamora,neighbourhood,-11.043374,-68.775396,Cobija,Pando
+node/13952295677,Barrio Victoria,neighbourhood,-11.01716,-68.770037,Cobija,Pando
+node/13952295852,Barrio Copacabana,neighbourhood,-11.038361,-68.776421,Cobija,Pando
+node/13952448813,Urbanización Las Retamas Junthuma I,neighbourhood,-16.610796,-68.180804,El Alto,La Paz
+node/13960147638,Barrio Santa Maria,neighbourhood,-11.042517,-68.769569,Cobija,Pando
+node/13960218502,Santa Elenita,neighbourhood,-11.079279,-68.787731,Cobija,Pando
+node/13973678403,Lomas de Santa Bárbara,neighbourhood,-17.462809,-66.106012,Cochabamba,Cochabamba
+node/13973681601,Barrio Japón El Alto,neighbourhood,-17.458211,-66.107445,Cochabamba,Cochabamba
+node/13973682801,Nuevo Paraíso,neighbourhood,-17.477904,-66.096629,Cochabamba,Cochabamba
+node/13973694601,Algarrobos,neighbourhood,-17.476052,-66.09772,Cochabamba,Cochabamba
+node/13973694702,Panorámico 2 de Agosto Villa El Carmen,neighbourhood,-17.473906,-66.096758,Cochabamba,Cochabamba
+node/13988408101,Villa Urkupiña,neighbourhood,-17.384163,-66.27526,Quillacollo,Cochabamba
+node/14020319036,Barrio La Colorada UV 106 DM 9,neighbourhood,-17.822255,-63.169098,Santa Cruz de la Sierra,Santa Cruz
+node/14071474110,Barrio San Pedro,neighbourhood,-11.014755,-68.782756,Cobija,Pando
+node/14113590794,Barrio Villamontes,neighbourhood,-11.012453,-68.755131,Cobija,Pando
+node/14113623169,Barrio Puerto Alto,neighbourhood,-11.016084,-68.757164,Cobija,Pando
+node/14113656041,Barrio Progreso,neighbourhood,-11.02526,-68.756545,Cobija,Pando
+node/14113677153,Barrio Junin,neighbourhood,-11.017196,-68.752788,Cobija,Pando
+node/14113682207,Barrio Conavi,neighbourhood,-11.028853,-68.759704,Cobija,Pando
+node/14116006924,Barrio Evo Morales,neighbourhood,-11.03707,-68.766588,Cobija,Pando
+node/14116006925,Barrio Tunari,neighbourhood,-11.039327,-68.764139,Cobija,Pando
+node/14123673118,Los Frutales,neighbourhood,-21.539393,-64.681086,Tarija,Tarija
+node/14123673119,8 de Marzo,neighbourhood,-21.54119,-64.67863,Tarija,Tarija
+node/14168229284,27 de Mayo,neighbourhood,-11.023389,-68.767141,Cobija,Pando
+node/14193403867,Urbanizacion España,neighbourhood,-16.618998,-68.185304,El Alto,La Paz
+node/14212407201,Villa Esmeralda Paucarpata,neighbourhood,-17.373023,-66.28998,Quillacollo,Cochabamba
+node/14244133120,Barrio Las Brisas,neighbourhood,-11.019317,-68.760827,Cobija,Pando
+node/14244133121,Barrio Paraiso 2,neighbourhood,-11.024774,-68.775542,Cobija,Pando
+node/14255916144,Alto Anzaldo,neighbourhood,-17.478968,-66.143141,Cochabamba,Cochabamba
+node/14275087034,Amachuma - Distrito 10,neighbourhood,-16.639023,-68.144934,El Alto,La Paz
+node/14316291445,Barrio Nuevo Amanecer,neighbourhood,-21.536147,-64.688755,Tarija,Tarija
+node/14323478999,Gatty Ribeiro,neighbourhood,-11.030444,-68.786452,Cobija,Pando
+node/14336869136,Urbanizacion San Pastor,neighbourhood,-11.025189,-68.785499,Cobija,Pando
+node/14336869137,Urbanizacion Bolivia,neighbourhood,-11.03591,-68.787023,Cobija,Pando
+node/14336869138,Barrio Caminero,neighbourhood,-11.070309,-68.790199,Cobija,Pando
+node/14336869139,Barrio Luis Adolfo Flores,neighbourhood,-11.063664,-68.795947,Cobija,Pando
+node/14336883335,Barrio San Carlos,neighbourhood,-11.059976,-68.785753,Cobija,Pando
+node/14337240848,Bella Vista Km 28,neighbourhood,-11.067459,-68.784641,Cobija,Pando
+node/14337261204,Barrio Tajibos,neighbourhood,-11.030421,-68.769002,Cobija,Pando
+node/14337261945,Dick,neighbourhood,-11.020045,-68.758781,Cobija,Pando
+node/14352943045,Lipez,neighbourhood,-20.489876,-66.853189,Uyuni,Potosí
+node/14393477073,Barrio Antofagasta,neighbourhood,-11.047376,-68.778083,Cobija,Pando
+node/14434413240,Barrio Belen,neighbourhood,-11.037651,-68.793918,Cobija,Pando
+node/14442622383,Urbanización don José,neighbourhood,-17.89159,-63.264832,La Guardia,Santa Cruz
+node/14442624608,Urbanización palmeras,neighbourhood,-17.939331,-63.245753,La Guardia,Santa Cruz
+node/14442624736,Urbanización Santos Dumont,neighbourhood,-17.924928,-63.222891,La Guardia,Santa Cruz
+node/14451653534,Urbanización Tamborada Irpa Irpa,neighbourhood,-17.441398,-66.173586,Cochabamba,Cochabamba
+node/14497083972,Villa Providencia Sud,neighbourhood,-17.414894,-66.280343,Quillacollo,Cochabamba
+node/14497083973,Villa Asunción,neighbourhood,-17.414275,-66.290644,Quillacollo,Cochabamba
+node/14497083974,Sapenco,neighbourhood,-17.410251,-66.28448,Quillacollo,Cochabamba
+node/14497083975,Demetrio Canelas,neighbourhood,-17.411861,-66.277423,Quillacollo,Cochabamba
+node/14497083976,Ubanización Santo Domingo,neighbourhood,-17.411265,-66.271486,Quillacollo,Cochabamba
+node/14497083977,Villa Providencia Norte,neighbourhood,-17.409647,-66.279184,Quillacollo,Cochabamba
+node/14497083978,Pata,neighbourhood,-17.403408,-66.286506,Quillacollo,Cochabamba
+node/14497083983,Santo Domingo,neighbourhood,-17.403901,-66.274329,Quillacollo,Cochabamba
+node/14497083984,Villa Militar,neighbourhood,-17.401275,-66.267014,Quillacollo,Cochabamba
+node/14497083985,Morro Iquircollo,neighbourhood,-17.40267,-66.264181,Quillacollo,Cochabamba
+node/14497083986,Esquilán Chico,neighbourhood,-17.403015,-66.256209,Quillacollo,Cochabamba
+node/14497083987,Patata Este,neighbourhood,-17.399743,-66.272202,Quillacollo,Cochabamba
+node/14497083988,Municipal,neighbourhood,-17.39819,-66.270797,Quillacollo,Cochabamba
+node/14497083989,Coboce,neighbourhood,-17.394123,-66.27193,Quillacollo,Cochabamba
+node/14497083990,El Ceibo,neighbourhood,-17.398228,-66.266554,Quillacollo,Cochabamba
+node/14497083991,Urbanización Vino F. Cambell,neighbourhood,-17.395972,-66.260413,Quillacollo,Cochabamba
+node/14497083992,14 de Septiembre,neighbourhood,-17.392441,-66.252141,Quillacollo,Cochabamba
+node/14533092001,Urbanización Altos de San Pedro,neighbourhood,-17.402377,-66.118158,Sacaba,Cochabamba
+node/1740962925,Pampahasi,neighbourhood,-16.499721,-68.103771,Nuestra Señora de La Paz,La Paz
+node/2030471074,Amancayas,neighbourhood,-17.380374,-66.091126,Sacaba,Cochabamba
+node/2165834539,Misión Evangélica Suiza,neighbourhood,-11.008359,-66.041893,Riberalta,Beni
+node/2187904600,San Juan Bosco,neighbourhood,-17.436183,-66.158306,Cochabamba,Cochabamba
+node/2199345607,San Luis,neighbourhood,-21.567785,-64.699097,Tarija,Tarija
+node/2410607134,Buen Retiro,neighbourhood,-14.417865,-67.553901,San Buenaventura,La Paz
+node/2472331182,Río Seco,neighbourhood,-16.532375,-68.170744,El Alto,La Paz
+node/2628594748,Mallasilla,neighbourhood,-16.567146,-68.098277,Nuestra Señora de La Paz,La Paz
+node/2660089661,Zona Brasil,neighbourhood,-16.49378,-68.208301,El Alto,La Paz
+node/2690527945,Urbanización Muyurina Incacollo,neighbourhood,-17.383753,-66.143654,Cochabamba,Cochabamba
+node/2865383585,Kollpana,neighbourhood,-18.858615,-65.021537,Sucre,Chuquisaca
+node/2904910320,Falsuri,neighbourhood,-19.020142,-66.020728,Colquechaca,Potosí
+node/2956797033,Urbanización El Vergel,neighbourhood,-17.390269,-66.101642,Sacaba,Cochabamba
+node/3023825270,Barrio Pueblo Nuevo,suburb,-16.374834,-60.953769,San Ignacio de Velasco,Santa Cruz
+node/3049822600,Satelite Norte,suburb,-17.602993,-63.134249,Warnes,Santa Cruz
+node/3098096980,Moco Moco,neighbourhood,-17.931446,-64.4483,Comarapa,Santa Cruz
+node/3193806360,Monte Livano,neighbourhood,-11.091134,-68.773709,Cobija,Pando
+node/3203123453,Chacapata,neighbourhood,-16.571991,-68.177469,Achocalla,La Paz
+node/3247699106,Chasquipampa,neighbourhood,-16.539151,-68.047605,Nuestra Señora de La Paz,La Paz
+node/3247732910,Cota Cota,neighbourhood,-16.539992,-68.06635,Nuestra Señora de La Paz,La Paz
+node/3254906730,Villa Lourdes,neighbourhood,-14.42699,-67.504561,Rurrenabaque,Beni
+node/3257516668,Urbanización Eucaliptos,neighbourhood,-17.398638,-66.199846,Cochabamba,Cochabamba
+node/3257516669,Urbanización Seton,neighbourhood,-17.396782,-66.20351,Cochabamba,Cochabamba
+node/3262573219,Magisterio Urbano Adela Zamudio,neighbourhood,-17.407623,-66.198295,Cochabamba,Cochabamba
+node/3262573220,Militar,neighbourhood,-17.402866,-66.174076,Cochabamba,Cochabamba
+node/3262573221,Chavez Rancho,neighbourhood,-17.396971,-66.190056,Cochabamba,Cochabamba
+node/3262573222,Urbanización ENDE,neighbourhood,-17.3853,-66.197877,Cochabamba,Cochabamba
+node/3262573223,Gran Chaco,neighbourhood,-17.400742,-66.177379,Cochabamba,Cochabamba
+node/3262573224,Hipódromo Sud,neighbourhood,-17.397275,-66.183917,Cochabamba,Cochabamba
+node/3262573225,Villa Juan XXIII,neighbourhood,-17.388958,-66.201836,Cochabamba,Cochabamba
+node/3262573226,Juan De La Rosa,neighbourhood,-17.398768,-66.17136,Cochabamba,Cochabamba
+node/3262573228,Villa Las Delicias,neighbourhood,-17.394185,-66.206794,Cochabamba,Cochabamba
+node/3262573229,Villa Los Alamos,neighbourhood,-17.386053,-66.203199,Cochabamba,Cochabamba
+node/3262573230,Magisterio Rural Villa Busch,neighbourhood,-17.402942,-66.197917,Cochabamba,Cochabamba
+node/3262573231,Óscar Alfaro,neighbourhood,-17.391042,-66.205972,Cochabamba,Cochabamba
+node/3262573232,Pampa Grande,neighbourhood,-17.397741,-66.208529,Cochabamba,Cochabamba
+node/3262573233,Barrio Quijarro,neighbourhood,-17.382483,-66.200977,Cochabamba,Cochabamba
+node/3262573234,Riosinho,neighbourhood,-17.395297,-66.172355,Cochabamba,Cochabamba
+node/3262573235,Rosedal,neighbourhood,-17.390629,-66.201308,Cochabamba,Cochabamba
+node/3262573236,Urbanización San José,neighbourhood,-17.388158,-66.197937,Cochabamba,Cochabamba
+node/3262573237,Sergio Almaraz Paz,neighbourhood,-17.398439,-66.21253,Cochabamba,Cochabamba
+node/3262573238,Uyuni,neighbourhood,-17.401567,-66.188306,Cochabamba,Cochabamba
+node/3262573239,Villa Busch Sud,neighbourhood,-17.396307,-66.196139,Cochabamba,Cochabamba
+node/3262573240,Villa Coña Coña,neighbourhood,-17.38257,-66.20586,Cochabamba,Cochabamba
+node/3262573241,Villa Rosario,neighbourhood,-17.395684,-66.178878,Cochabamba,Cochabamba
+node/3262573242,Monseñor Walter Rosales,neighbourhood,-17.385665,-66.200822,Cochabamba,Cochabamba
+node/3263807762,Barrio Asociación de Mutilados e Inválidos de la Guerra,neighbourhood,-17.405444,-66.188689,Cochabamba,Cochabamba
+node/3263807763,Amazonas,neighbourhood,-17.404885,-66.185477,Cochabamba,Cochabamba
+node/3264157124,Chimba Central,neighbourhood,-17.405362,-66.178106,Cochabamba,Cochabamba
+node/3264157125,Chimba Grande,neighbourhood,-17.40468,-66.18168,Cochabamba,Cochabamba
+node/3264157126,Huanuni,neighbourhood,-17.407344,-66.1816,Cochabamba,Cochabamba
+node/3264157127,Urbanización Doctor José Daza Cardenas,neighbourhood,-17.409408,-66.18368,Cochabamba,Cochabamba
+node/3264157128,Villa Paraíso,neighbourhood,-17.407533,-66.175105,Cochabamba,Cochabamba
+node/3264534847,Martín Cárdenas,neighbourhood,-17.378884,-66.140483,Cochabamba,Cochabamba
+node/3264534848,San Pedro,neighbourhood,-17.3897,-66.145585,Cochabamba,Cochabamba
+node/3264534850,Seminario San Luis,neighbourhood,-17.382745,-66.148982,Cochabamba,Cochabamba
+node/3265422154,Villa Busch Norte,neighbourhood,-17.389487,-66.193932,Cochabamba,Cochabamba
+node/3265460932,Pardo Rancho,neighbourhood,-17.390416,-66.189034,Cochabamba,Cochabamba
+node/3265476754,Villa Litoral,neighbourhood,-17.39119,-66.185797,Cochabamba,Cochabamba
+node/3265528120,Villa Antofagasta,neighbourhood,-17.38788,-66.184284,Cochabamba,Cochabamba
+node/3265541981,18 de Mayo,neighbourhood,-17.385277,-66.178864,Cochabamba,Cochabamba
+node/3265599864,San Jorge,neighbourhood,-17.384981,-66.182912,Cochabamba,Cochabamba
+node/3265654666,Villa San José,neighbourhood,-17.384254,-66.187277,Cochabamba,Cochabamba
+node/3265968110,Mariscal Sucre,neighbourhood,-17.385461,-66.194279,Cochabamba,Cochabamba
+node/3265968111,Villa Belén Tokio,neighbourhood,-17.383009,-66.193855,Cochabamba,Cochabamba
+node/3265968112,Villa Mercedes,neighbourhood,-17.385969,-66.190078,Cochabamba,Cochabamba
+node/3266042378,Municipal Sarco,neighbourhood,-17.379345,-66.178986,Cochabamba,Cochabamba
+node/3266213118,Villa Victoria,neighbourhood,-17.378578,-66.194642,Cochabamba,Cochabamba
+node/3266329296,San Gabriel,neighbourhood,-17.379481,-66.201022,Cochabamba,Cochabamba
+node/3266329297,San Rafael,neighbourhood,-17.375087,-66.200494,Cochabamba,Cochabamba
+node/3266348376,Villa Belén,neighbourhood,-17.379045,-66.193488,Cochabamba,Cochabamba
+node/3266371033,PIL Sarcobamba,neighbourhood,-17.380994,-66.192166,Cochabamba,Cochabamba
+node/3266619973,La Concordia,neighbourhood,-17.391867,-66.136191,Cochabamba,Cochabamba
+node/3266619974,Parque del Maestro,neighbourhood,-17.394979,-66.138834,Cochabamba,Cochabamba
+node/3266619975,Solterito Alto,neighbourhood,-17.38921,-66.136133,Cochabamba,Cochabamba
+node/3267530531,Villa Santa Mónica,neighbourhood,-17.36841,-66.177702,Cochabamba,Cochabamba
+node/3267779268,Colquiri Sud,neighbourhood,-17.360855,-66.184365,Cochabamba,Cochabamba
+node/3267779269,San Lorenzo,neighbourhood,-17.364377,-66.180827,Cochabamba,Cochabamba
+node/3267966870,La Vertiente,neighbourhood,-17.357771,-66.187422,Cochabamba,Cochabamba
+node/3268116694,El Carmen,neighbourhood,-17.355348,-66.18973,Cochabamba,Cochabamba
+node/3268163359,Condebamba,neighbourhood,-17.361212,-66.189727,Cochabamba,Cochabamba
+node/3268302761,Fabril de Sarcobamba,neighbourhood,-17.375916,-66.186958,Cochabamba,Cochabamba
+node/3268302762,Quechisla,neighbourhood,-17.375685,-66.185727,Cochabamba,Cochabamba
+node/3268302763,Sarco Central,neighbourhood,-17.3781,-66.182876,Cochabamba,Cochabamba
+node/3268302764,Sebastian Irigoyen,neighbourhood,-17.375244,-66.184304,Cochabamba,Cochabamba
+node/3268302765,Villa Granado,neighbourhood,-17.381638,-66.187038,Cochabamba,Cochabamba
+node/3268355878,Ferroviario,neighbourhood,-17.37664,-66.188786,Cochabamba,Cochabamba
+node/3268355879,Carolina,neighbourhood,-17.371783,-66.187949,Cochabamba,Cochabamba
+node/3268355881,Topater,neighbourhood,-17.374981,-66.190928,Cochabamba,Cochabamba
+node/3268376900,Magisterio,neighbourhood,-17.370423,-66.18146,Cochabamba,Cochabamba
+node/3268434263,Carmela Cerruto,neighbourhood,-17.398333,-66.144885,Cochabamba,Cochabamba
+node/3268434264,Parque Universitario y Calles Adyacentes,neighbourhood,-17.394607,-66.146043,Cochabamba,Cochabamba
+node/3268434312,9 de Abril,neighbourhood,-17.40002,-66.141737,Cochabamba,Cochabamba
+node/3269457977,La Campana Periodista,neighbourhood,-17.368627,-66.183426,Cochabamba,Cochabamba
+node/3269457978,La Promotora,neighbourhood,-17.365782,-66.182178,Cochabamba,Cochabamba
+node/3269567254,Urbanización El Profesional,neighbourhood,-17.367424,-66.185288,Cochabamba,Cochabamba
+node/3269567255,Las Américas,neighbourhood,-17.36847,-66.187946,Cochabamba,Cochabamba
+node/3269637474,Hallein,neighbourhood,-17.367237,-66.190268,Cochabamba,Cochabamba
+node/3269637475,Linda Pozzi,neighbourhood,-17.37271,-66.191758,Cochabamba,Cochabamba
+node/3269819946,Bartolomé Guzmán,neighbourhood,-17.403941,-66.162463,Cochabamba,Cochabamba
+node/3269819947,Centro Histórico,neighbourhood,-17.395805,-66.156057,Cochabamba,Cochabamba
+node/3269819948,Gerónimo de Osorio,neighbourhood,-17.395802,-66.162388,Cochabamba,Cochabamba
+node/3269819949,Jacaranda,neighbourhood,-17.365086,-66.187533,Cochabamba,Cochabamba
+node/3269819950,Santa Teresa,neighbourhood,-17.390229,-66.157316,Cochabamba,Cochabamba
+node/3269819951,Tupuraya,neighbourhood,-17.372729,-66.140484,Cochabamba,Cochabamba
+node/3269819952,Villa Coronilla,neighbourhood,-17.40361,-66.16631,Cochabamba,Cochabamba
+node/3272127278,Ecológico,neighbourhood,-17.365078,-66.149837,Cochabamba,Cochabamba
+node/3272215484,Alto Queru Queru,neighbourhood,-17.361064,-66.151741,Cochabamba,Cochabamba
+node/3273605675,Calle Claure,neighbourhood,-17.361934,-66.154055,Cochabamba,Cochabamba
+node/3274047662,Cantarrana,neighbourhood,-17.364294,-66.156966,Cochabamba,Cochabamba
+node/3274047663,Eduardo Plaza,neighbourhood,-17.363391,-66.159939,Cochabamba,Cochabamba
+node/3274047664,Magisterio IV Centenario,neighbourhood,-17.359087,-66.157535,Cochabamba,Cochabamba
+node/3274047665,Moisés Asbún,neighbourhood,-17.358569,-66.154967,Cochabamba,Cochabamba
+node/3274047666,Temporal de Cala Cala,neighbourhood,-17.361659,-66.163931,Cochabamba,Cochabamba
+node/3275132518,Maryknoll,neighbourhood,-17.365682,-66.16529,Cochabamba,Cochabamba
+node/3276961870,Calampampa Mayorazgo,neighbourhood,-17.364054,-66.172518,Cochabamba,Cochabamba
+node/3276961871,La Salle,neighbourhood,-17.361635,-66.175299,Cochabamba,Cochabamba
+node/3276961872,Barrio Petrolero Mayorazgo,neighbourhood,-17.363599,-66.176862,Cochabamba,Cochabamba
+node/3277539791,Beato Salomón,neighbourhood,-17.36056,-66.173131,Cochabamba,Cochabamba
+node/3277539792,Pajcha Norte,neighbourhood,-17.360041,-66.167185,Cochabamba,Cochabamba
+node/3277874161,Prefectural,neighbourhood,-17.352927,-66.156343,Cochabamba,Cochabamba
+node/3277874162,San Juan de Dios,neighbourhood,-17.356125,-66.1588,Cochabamba,Cochabamba
+node/3277934740,Barrio Minero Huanuni,neighbourhood,-17.353282,-66.159819,Cochabamba,Cochabamba
+node/3277934741,Ferrocaja,neighbourhood,-17.357104,-66.164816,Cochabamba,Cochabamba
+node/3277934742,Temporal Unificado,neighbourhood,-17.355748,-66.162178,Cochabamba,Cochabamba
+node/3277934743,Villa Huanuni,neighbourhood,-17.353373,-66.163585,Cochabamba,Cochabamba
+node/3278549938,Hiroshima,neighbourhood,-17.351519,-66.166813,Cochabamba,Cochabamba
+node/3278549939,Los Ceibos,neighbourhood,-17.348754,-66.166171,Cochabamba,Cochabamba
+node/3278549940,Ticti Norte,neighbourhood,-17.349079,-66.170131,Cochabamba,Cochabamba
+node/3278552179,27 de Mayo Policial,neighbourhood,-17.348304,-66.167972,Cochabamba,Cochabamba
+node/3278649268,Villa Colón,neighbourhood,-17.353467,-66.16971,Cochabamba,Cochabamba
+node/3279097521,Urbanización Anexo Colón,neighbourhood,-17.357259,-66.171723,Cochabamba,Cochabamba
+node/3279097522,Ernesto Pereira,neighbourhood,-17.358293,-66.169814,Cochabamba,Cochabamba
+node/3279097523,Primero de Mayo,neighbourhood,-17.355162,-66.172878,Cochabamba,Cochabamba
+node/3279097524,Señor de Mayo,neighbourhood,-17.354436,-66.168495,Cochabamba,Cochabamba
+node/3279601058,Santa Ana de Mayorazgo,neighbourhood,-17.358855,-66.178989,Cochabamba,Cochabamba
+node/3279659495,Barrio Colquiri,neighbourhood,-17.356532,-66.18169,Cochabamba,Cochabamba
+node/3279659496,Barrio Policial,neighbourhood,-17.352047,-66.187911,Cochabamba,Cochabamba
+node/3279659497,Jarka Pampa,neighbourhood,-17.353554,-66.185,Cochabamba,Cochabamba
+node/3280589201,Mineros Huanuni Condebamba,neighbourhood,-17.339899,-66.173334,Cochabamba,Cochabamba
+node/3280589202,Nuestra Señora de Guadalupe,neighbourhood,-17.342758,-66.173005,Cochabamba,Cochabamba
+node/3280589203,Villa Candelaria,neighbourhood,-17.343812,-66.171942,Cochabamba,Cochabamba
+node/3280589204,Villa Paraíso,neighbourhood,-17.343674,-66.175349,Cochabamba,Cochabamba
+node/3280634999,Urbanización Dora Halkier,neighbourhood,-17.345079,-66.176583,Cochabamba,Cochabamba
+node/3280930966,Urbanización Adela Jordan,neighbourhood,-17.349591,-66.179527,Cochabamba,Cochabamba
+node/3280930967,Barrio Jardín Taquiña,neighbourhood,-17.353105,-66.177114,Cochabamba,Cochabamba
+node/3280930968,Villa Taquiña,neighbourhood,-17.346304,-66.181187,Cochabamba,Cochabamba
+node/3281400261,Abaroa,neighbourhood,-17.339792,-66.175801,Cochabamba,Cochabamba
+node/3281400262,Sindicato Agrario Taquiña,neighbourhood,-17.340781,-66.180166,Cochabamba,Cochabamba
+node/3281516901,Cobija,neighbourhood,-17.390566,-66.163006,Cochabamba,Cochabamba
+node/3281552206,Ciudad del Niño,neighbourhood,-17.345656,-66.191155,Tiquipaya,Cochabamba
+node/3284841928,Villa Moscú,neighbourhood,-17.364814,-66.143954,Cochabamba,Cochabamba
+node/3285394829,Alto Aranjuez,neighbourhood,-17.368036,-66.141089,Cochabamba,Cochabamba
+node/3285394830,Alto Mirador Ecológico,neighbourhood,-17.36447,-66.138014,Cochabamba,Cochabamba
+node/3285394831,Miraflores,neighbourhood,-17.368959,-66.138711,Cochabamba,Cochabamba
+node/3287023038,El Frutillar,neighbourhood,-17.366466,-66.133541,Cochabamba,Cochabamba
+node/3287023039,Las Delicias,neighbourhood,-17.362759,-66.131893,Cochabamba,Cochabamba
+node/3287023040,Mesadilla,neighbourhood,-17.370737,-66.134264,Cochabamba,Cochabamba
+node/3287932637,Pacata Central,neighbourhood,-17.371943,-66.125457,Sacaba,Cochabamba
+node/3287932638,Urbanización Villa Graciela,neighbourhood,-17.371899,-66.128994,Sacaba,Cochabamba
+node/3289608113,Pacata Alta,neighbourhood,-17.369101,-66.127899,Sacaba,Cochabamba
+node/3290372969,Pacata Alta Plan 300,neighbourhood,-17.364853,-66.130599,Sacaba,Cochabamba
+node/3290372970,Virgen de Luján,neighbourhood,-17.367158,-66.129886,Sacaba,Cochabamba
+node/3290784322,Plan 335 Prefectural Fortaleza,neighbourhood,-17.364834,-66.127492,Sacaba,Cochabamba
+node/3290784323,Urbanización SEMAPA,neighbourhood,-17.375052,-66.125407,Sacaba,Cochabamba
+node/3291788224,Villa Presidente General René Barrientos,neighbourhood,-17.37587,-66.118252,Sacaba,Cochabamba
+node/3291832261,Urbanización Alborada,neighbourhood,-17.37449,-66.1219,Sacaba,Cochabamba
+node/3291839225,Aeronáutica FAB,neighbourhood,-17.373129,-66.118706,Sacaba,Cochabamba
+node/3291853478,Urbanización COMTECO,neighbourhood,-17.372799,-66.115669,Sacaba,Cochabamba
+node/3291853479,Urbanización ENTEL,neighbourhood,-17.371929,-66.119168,Sacaba,Cochabamba
+node/3292628168,Villa Jarkas,neighbourhood,-17.372402,-66.114592,Sacaba,Cochabamba
+node/3292691265,Japón,neighbourhood,-17.370096,-66.118544,Sacaba,Cochabamba
+node/3292825406,10 de Diciembre,neighbourhood,-17.367981,-66.122144,Sacaba,Cochabamba
+node/3293917540,Primavera,neighbourhood,-17.364832,-66.123803,Sacaba,Cochabamba
+node/3295185734,Villa Carlos Berdecio,neighbourhood,-17.390976,-66.177468,Cochabamba,Cochabamba
+node/3295185735,Villa Ingavi,neighbourhood,-17.391071,-66.173006,Cochabamba,Cochabamba
+node/3295340761,Villa Galindo,neighbourhood,-17.390416,-66.168581,Cochabamba,Cochabamba
+node/3296016816,La Glorieta,neighbourhood,-17.381614,-66.172422,Cochabamba,Cochabamba
+node/3296017861,Carlos III,neighbourhood,-17.383722,-66.173496,Cochabamba,Cochabamba
+node/3296017862,El Progreso,neighbourhood,-17.386806,-66.172179,Cochabamba,Cochabamba
+node/3296025663,Venezuela,neighbourhood,-17.379502,-66.172865,Cochabamba,Cochabamba
+node/3296063992,Verbo Divino,neighbourhood,-17.377175,-66.171961,Cochabamba,Cochabamba
+node/3296125247,Pulacayo,neighbourhood,-17.37077,-66.17371,Cochabamba,Cochabamba
+node/3297595037,Villa Montenegro,neighbourhood,-17.384926,-66.166782,Cochabamba,Cochabamba
+node/3297629222,Salomon Klein,neighbourhood,-17.374099,-66.17091,Cochabamba,Cochabamba
+node/3297692923,Adela Zamudio,neighbourhood,-17.374284,-66.165784,Cochabamba,Cochabamba
+node/3297763961,Sebastián Barba de Padilla,neighbourhood,-17.385704,-66.158189,Cochabamba,Cochabamba
+node/3297980479,Magisterio 6 de Junio,neighbourhood,-17.379236,-66.16536,Cochabamba,Cochabamba
+node/3298009433,Portales,neighbourhood,-17.37649,-66.157964,Cochabamba,Cochabamba
+node/3298035193,Recoleta,neighbourhood,-17.37631,-66.152194,Cochabamba,Cochabamba
+node/3298622605,Queru Queru Central,neighbourhood,-17.369753,-66.153178,Cochabamba,Cochabamba
+node/3300171288,Santa Ana de Cala Cala,neighbourhood,-17.369167,-66.16387,Cochabamba,Cochabamba
+node/3300290606,Aranjuez,neighbourhood,-17.371181,-66.146876,Cochabamba,Cochabamba
+node/3300290607,Bajo Aranjuez,neighbourhood,-17.375675,-66.146178,Cochabamba,Cochabamba
+node/3300376291,General Román,neighbourhood,-17.39637,-66.142138,Cochabamba,Cochabamba
+node/3301398415,Guillermo Killman,neighbourhood,-17.408974,-66.168605,Cochabamba,Cochabamba
+node/3301986313,Urbanización La Huerta,neighbourhood,-17.389076,-66.100409,Sacaba,Cochabamba
+node/3303503741,Barrio Fuerza Aérea,neighbourhood,-17.41887,-66.169609,Cochabamba,Cochabamba
+node/3303558680,6 de Agosto,neighbourhood,-17.411681,-66.161605,Cochabamba,Cochabamba
+node/3303584416,Jaihuayco,neighbourhood,-17.414377,-66.165771,Cochabamba,Cochabamba
+node/3305037798,Plaza Libertad,neighbourhood,-17.415144,-66.162481,Cochabamba,Cochabamba
+node/3305051056,Tercera Villa Norte,neighbourhood,-17.4169,-66.16267,Cochabamba,Cochabamba
+node/3305144369,Tercera Villa Sud,neighbourhood,-17.420971,-66.163496,Cochabamba,Cochabamba
+node/3305176526,Base Aérea,neighbourhood,-17.424814,-66.163736,Cochabamba,Cochabamba
+node/3306545221,Lindo,neighbourhood,-17.429581,-66.161242,Cochabamba,Cochabamba
+node/3306658772,La Patria,neighbourhood,-17.415588,-66.162118,Cochabamba,Cochabamba
+node/3306658773,Loreto Sud,neighbourhood,-17.424779,-66.159876,Cochabamba,Cochabamba
+node/3306972559,Central Santa Maria,neighbourhood,-17.386016,-66.153203,Cochabamba,Cochabamba
+node/3307231461,Canata,neighbourhood,-17.41553,-66.158436,Cochabamba,Cochabamba
+node/3307231462,Independencia,neighbourhood,-17.416114,-66.155613,Cochabamba,Cochabamba
+node/3307353787,San Luis Copacabana,neighbourhood,-17.421519,-66.156819,Cochabamba,Cochabamba
+node/3307353788,Santa Bárbara Norte,neighbourhood,-17.427,-66.156072,Cochabamba,Cochabamba
+node/3307591413,Santa Bárbara Sud Este,neighbourhood,-17.430715,-66.152388,Cochabamba,Cochabamba
+node/3308579309,Pampa Ticti Sud,neighbourhood,-17.434594,-66.150815,Cochabamba,Cochabamba
+node/3308606500,El Jardín,neighbourhood,-17.437305,-66.148849,Cochabamba,Cochabamba
+node/3308828362,Barrio Universitario Bajo,neighbourhood,-17.440755,-66.146446,Cochabamba,Cochabamba
+node/3308828363,Villa Santa Bárbara Sud,neighbourhood,-17.433235,-66.153988,Cochabamba,Cochabamba
+node/3310568194,Villa Armonía,neighbourhood,-17.439435,-66.152262,Cochabamba,Cochabamba
+node/3313353192,Villa Eduardo López - Champarancho,neighbourhood,-17.42765,-66.178705,Cochabamba,Cochabamba
+node/3313353193,Lacma Cerro Blanco,neighbourhood,-17.435476,-66.166133,Cochabamba,Cochabamba
+node/3313353194,San Joaquín,neighbourhood,-17.429566,-66.171927,Cochabamba,Cochabamba
+node/3315366877,Parque Piraí,neighbourhood,-17.417063,-66.153021,Cochabamba,Cochabamba
+node/3317877647,Obrero,neighbourhood,-17.4062,-66.152257,Cochabamba,Cochabamba
+node/3317877648,San Carlos,neighbourhood,-17.409076,-66.152113,Cochabamba,Cochabamba
+node/3319201749,Villa Rosario Ticti,neighbourhood,-17.423561,-66.153148,Cochabamba,Cochabamba
+node/3322574431,San Miguel Norte,neighbourhood,-17.401599,-66.14987,Cochabamba,Cochabamba
+node/3322671992,San Miguel Alto,neighbourhood,-17.404407,-66.1478,Cochabamba,Cochabamba
+node/3325466469,La Esperanza,neighbourhood,-17.405025,-66.146302,Cochabamba,Cochabamba
+node/3325688386,Víctor Paz Estenssoro,neighbourhood,-17.405574,-66.149431,Cochabamba,Cochabamba
+node/3329410929,Libertador,neighbourhood,-17.410348,-66.144056,Cochabamba,Cochabamba
+node/3329495308,Petrolero,neighbourhood,-17.411416,-66.148017,Cochabamba,Cochabamba
+node/3331947109,Cerro Verde Central,neighbourhood,-17.415854,-66.14567,Cochabamba,Cochabamba
+node/3332421599,Villa Progreso,neighbourhood,-17.416381,-66.149372,Cochabamba,Cochabamba
+node/3335494214,Villa Santa Cruz,neighbourhood,-17.419355,-66.150869,Cochabamba,Cochabamba
+node/3335580975,Huayra K'asa,neighbourhood,-17.419466,-66.146611,Cochabamba,Cochabamba
+node/3337266444,Villa Cactus,neighbourhood,-17.416462,-66.142559,Cochabamba,Cochabamba
+node/3337317606,San Juan Bautista,neighbourhood,-17.419696,-66.14121,Cochabamba,Cochabamba
+node/3337374126,Barrio Minero Alalay,neighbourhood,-17.420032,-66.137055,Cochabamba,Cochabamba
+node/3338058431,Jaime Zudañez,neighbourhood,-17.421213,-66.13361,Cochabamba,Cochabamba
+node/3339995023,Villa El Salvador,neighbourhood,-17.424058,-66.13921,Cochabamba,Cochabamba
+node/3341806498,Villa Jerusalén,neighbourhood,-17.423089,-66.150364,Cochabamba,Cochabamba
+node/3341905569,Villa Cosmos,neighbourhood,-17.425531,-66.150368,Cochabamba,Cochabamba
+node/3344185803,El Mirador,neighbourhood,-17.422797,-66.147244,Cochabamba,Cochabamba
+node/3350252761,Alto Cochabamba,neighbourhood,-17.424409,-66.144287,Cochabamba,Cochabamba
+node/3350253917,14 de Septiembre,neighbourhood,-17.423393,-66.141773,Cochabamba,Cochabamba
+node/3350284068,Minero Siglo XX,neighbourhood,-17.425687,-66.14685,Cochabamba,Cochabamba
+node/3350284069,Villa Potosí,neighbourhood,-17.426354,-66.145272,Cochabamba,Cochabamba
+node/3352971840,Country Club La Rinconada,neighbourhood,-17.410745,-66.125089,Cochabamba,Cochabamba
+node/3354346369,Urbanización Exaltación,neighbourhood,-17.419511,-66.1255,Cochabamba,Cochabamba
+node/3356257327,Barrio Campo Ferial,neighbourhood,-17.422443,-66.127423,Cochabamba,Cochabamba
+node/3356501799,Barrio Magisterio La Rinconada,neighbourhood,-17.42158,-66.122448,Cochabamba,Cochabamba
+node/3356608235,Villa Brasilia,neighbourhood,-17.420191,-66.117048,Cochabamba,Cochabamba
+node/3362421584,Villa Venezuela,neighbourhood,-17.427842,-66.126849,Cochabamba,Cochabamba
+node/3362500595,Eucaliptos Norte,neighbourhood,-17.425282,-66.121494,Cochabamba,Cochabamba
+node/3365328293,Valle Hermoso Norte,neighbourhood,-17.436171,-66.122386,Cochabamba,Cochabamba
+node/3389568578,Luz,neighbourhood,-17.426487,-66.118219,Cochabamba,Cochabamba
+node/3391582825,Linde Sud,neighbourhood,-17.359178,-66.196989,Tiquipaya,Cochabamba
+node/3391595652,Linde Norte,neighbourhood,-17.35509,-66.192172,Tiquipaya,Cochabamba
+node/3412877665,Sebastian Pagador I,neighbourhood,-17.437324,-66.117663,Cochabamba,Cochabamba
+node/3416910930,Villa Sebastián Pagador Segundo Grupo,neighbourhood,-17.440253,-66.11682,Cochabamba,Cochabamba
+node/3418882793,Barrio Gráfico,neighbourhood,-16.48215,-68.118501,Nuestra Señora de La Paz,La Paz
+node/3418899493,Huayna Potosi 1ª Sección,neighbourhood,-16.481131,-68.194282,El Alto,La Paz
+node/3418899794,Tupak Katari,neighbourhood,-16.48574,-68.195486,El Alto,La Paz
+node/3418900793,Villa San Juan,neighbourhood,-16.483217,-68.200895,El Alto,La Paz
+node/3420135628,12 de Octubre,neighbourhood,-17.442417,-66.117918,Cochabamba,Cochabamba
+node/3422383107,Villa El Carmen,neighbourhood,-16.467183,-68.11271,Nuestra Señora de La Paz,La Paz
+node/3423728811,Sebastián Pagador Tercer Grupo,neighbourhood,-17.444978,-66.117841,Cochabamba,Cochabamba
+node/3463510626,Chuquiaguillo,neighbourhood,-16.460565,-68.104399,Nuestra Señora de La Paz,La Paz
+node/3463517368,Kalajahuira,neighbourhood,-16.452412,-68.095245,Nuestra Señora de La Paz,La Paz
+node/3463531813,Comunavi,neighbourhood,-16.457654,-68.10558,Nuestra Señora de La Paz,La Paz
+node/3477116188,Gualberto Villarroel,neighbourhood,-17.456291,-66.116079,Cochabamba,Cochabamba
+node/3477463149,Central Itocta,neighbourhood,-17.452711,-66.116348,Cochabamba,Cochabamba
+node/3477539008,Unidos,neighbourhood,-17.452392,-66.113194,Cochabamba,Cochabamba
+node/3481744726,Villa San Andres,neighbourhood,-17.458693,-66.11399,Cochabamba,Cochabamba
+node/3482764777,Alto Sebastián Pagador,neighbourhood,-17.447793,-66.115002,Cochabamba,Cochabamba
+node/3482764778,Lomas del Pagador,neighbourhood,-17.448591,-66.103921,Cochabamba,Cochabamba
+node/3493352369,Integración,neighbourhood,-17.444609,-66.110598,Cochabamba,Cochabamba
+node/3493383417,Nuevo Milenio,neighbourhood,-17.446897,-66.11075,Cochabamba,Cochabamba
+node/3534068202,Valle Hermoso Central,neighbourhood,-17.447275,-66.127884,Cochabamba,Cochabamba
+node/3534181374,El Salvador,neighbourhood,-17.445068,-66.121268,Cochabamba,Cochabamba
+node/3538976678,Mula Mayu,neighbourhood,-17.44247,-66.1272,Cochabamba,Cochabamba
+node/3539625573,El Molino,neighbourhood,-17.444724,-66.135912,Cochabamba,Cochabamba
+node/3547897257,Villa San Miguel,neighbourhood,-17.43856,-66.129282,Cochabamba,Cochabamba
+node/3564406926,Rumi Cerco,neighbourhood,-17.435695,-66.127114,Cochabamba,Cochabamba
+node/3564555309,Nuevo Amanecer,neighbourhood,-17.425993,-66.134244,Cochabamba,Cochabamba
+node/3566245271,Villa San José,neighbourhood,-17.430883,-66.130503,Cochabamba,Cochabamba
+node/3573369093,Villa San Miguel,neighbourhood,-17.439815,-66.139754,Cochabamba,Cochabamba
+node/3573683294,Ticti Sud,neighbourhood,-17.431382,-66.148144,Cochabamba,Cochabamba
+node/3577185401,Universitario Alto,neighbourhood,-17.439379,-66.142682,Cochabamba,Cochabamba
+node/3584937893,Villa Alto Salvador,neighbourhood,-17.427498,-66.138744,Cochabamba,Cochabamba
+node/3584937894,Villa Salvador Alto Ticti,neighbourhood,-17.427756,-66.142414,Cochabamba,Cochabamba
+node/3584938580,14 de Abril,neighbourhood,-17.43609,-66.144094,Cochabamba,Cochabamba
+node/3610855942,Alto Mirador Ticti Sud,neighbourhood,-17.43213,-66.134637,Cochabamba,Cochabamba
+node/3610855988,10 de Febrero,neighbourhood,-17.431725,-66.133233,Cochabamba,Cochabamba
+node/3620628388,Santa Veracruz,neighbourhood,-17.45971,-66.12442,Cochabamba,Cochabamba
+node/3620751480,Villa Nueva Santa Vera Cruz,neighbourhood,-17.462923,-66.117343,Cochabamba,Cochabamba
+node/3622573892,Nueva Esperanza Quiñi Loma,neighbourhood,-17.46602,-66.114509,Cochabamba,Cochabamba
+node/3623710468,La Serena Calicanto,neighbourhood,-17.468484,-66.111057,Cochabamba,Cochabamba
+node/3624215329,Las Rocas,neighbourhood,-17.473966,-66.111246,Cochabamba,Cochabamba
+node/3624249665,San Francisco,neighbourhood,-17.472468,-66.106838,Cochabamba,Cochabamba
+node/3625715183,Los Ángeles,neighbourhood,-17.475068,-66.107203,Cochabamba,Cochabamba
+node/3633116733,Alto Valle Hermoso 5 de Octubre,neighbourhood,-17.434438,-66.131621,Cochabamba,Cochabamba
+node/3633116734,Ch'aska Rumi,neighbourhood,-17.438508,-66.135986,Cochabamba,Cochabamba
+node/3633116735,Concordia Central,neighbourhood,-17.478243,-66.101644,Cochabamba,Cochabamba
+node/3633116736,Juan Pablo II,neighbourhood,-17.478125,-66.098963,Cochabamba,Cochabamba
+node/3633116737,Loma Pampa,neighbourhood,-17.471203,-66.095974,Cochabamba,Cochabamba
+node/3633116738,Mineros San Juan,neighbourhood,-17.481609,-66.102073,Cochabamba,Cochabamba
+node/3633116739,Nueva Jerusalén,neighbourhood,-17.431301,-66.139899,Cochabamba,Cochabamba
+node/3633116740,Uspha Uspha,neighbourhood,-17.478543,-66.109696,Cochabamba,Cochabamba
+node/3634543045,Alejo Calatayud,neighbourhood,-17.398257,-66.151128,Cochabamba,Cochabamba
+node/3634543046,Villa La Aguada,neighbourhood,-17.423931,-66.116298,Cochabamba,Cochabamba
+node/3634543047,Rocas Blancas,neighbourhood,-17.421613,-66.113103,Cochabamba,Cochabamba
+node/3634543048,San Antonio,neighbourhood,-17.402732,-66.155694,Cochabamba,Cochabamba
+node/3635514726,Alalay Alto Mirador,neighbourhood,-17.455572,-66.11116,Cochabamba,Cochabamba
+node/3635514727,Bello Horizonte,neighbourhood,-17.451886,-66.106772,Cochabamba,Cochabamba
+node/3635514728,Entre Ríos,neighbourhood,-17.452016,-66.109917,Cochabamba,Cochabamba
+node/3635514729,Santa Fe,neighbourhood,-17.44891,-66.11155,Cochabamba,Cochabamba
+node/3635514730,Urbanización Trafalgar,neighbourhood,-17.445635,-66.106649,Cochabamba,Cochabamba
+node/3635782365,Alto de la Alianza,neighbourhood,-17.441924,-66.113002,Cochabamba,Cochabamba
+node/3635800214,Alto Porvenir,neighbourhood,-17.441922,-66.11055,Cochabamba,Cochabamba
+node/3635987485,Bella Vista,neighbourhood,-17.438712,-66.111602,Cochabamba,Cochabamba
+node/3642775076,S.P.R. Nor Este,neighbourhood,-17.434196,-66.114264,Cochabamba,Cochabamba
+node/3646719538,Villa Urkupiña,neighbourhood,-17.427406,-66.113998,Cochabamba,Cochabamba
+node/3677945635,Comunidad Campesina Arrumani,neighbourhood,-17.483937,-66.112427,Cochabamba,Cochabamba
+node/3677945636,Bolivar Encañada,neighbourhood,-17.44688,-66.152162,Cochabamba,Cochabamba
+node/3677945637,Sindicato Agrario Buena Vista,neighbourhood,-17.465025,-66.156745,Cochabamba,Cochabamba
+node/3677945638,Codever,neighbourhood,-17.444104,-66.145808,Cochabamba,Cochabamba
+node/3677945639,Domingo Savio,neighbourhood,-17.450209,-66.154706,Cochabamba,Cochabamba
+node/3677945640,Encañada Integral,neighbourhood,-17.449909,-66.158177,Cochabamba,Cochabamba
+node/3677945641,Mixta Ferroviaria - Tamborada,neighbourhood,-17.448108,-66.146233,Cochabamba,Cochabamba
+node/3677945642,K'ara K'ara,neighbourhood,-17.471111,-66.127881,Cochabamba,Cochabamba
+node/3677945643,La Cabaña,neighbourhood,-17.448514,-66.141856,Cochabamba,Cochabamba
+node/3677945644,Comunidad Campesina Sindicato Agrario Mejillones,neighbourhood,-17.465644,-66.169308,Cochabamba,Cochabamba
+node/3677945645,Pampa San Miguel,neighbourhood,-17.462968,-66.134647,Cochabamba,Cochabamba
+node/3677945646,San José Plan B,neighbourhood,-17.459047,-66.150689,Cochabamba,Cochabamba
+node/3677945647,Barrio San José La Tamborada,neighbourhood,-17.444295,-66.16079,Cochabamba,Cochabamba
+node/3677945648,Tamborada San Marcos,neighbourhood,-17.442382,-66.169069,Cochabamba,Cochabamba
+node/3677945649,San Simón,neighbourhood,-17.445048,-66.14312,Cochabamba,Cochabamba
+node/3677945650,Alto Nueva Esperanza,neighbourhood,-17.472511,-66.160771,Cochabamba,Cochabamba
+node/3677947809,16 de Julio,neighbourhood,-17.472234,-66.16353,Cochabamba,Cochabamba
+node/3677947810,1ro de Mayo Tamborada,neighbourhood,-17.451093,-66.145689,Cochabamba,Cochabamba
+node/3677947811,21 de Diciembre,neighbourhood,-17.454906,-66.159845,Cochabamba,Cochabamba
+node/3677947812,24 de Junio,neighbourhood,-17.45561,-66.157877,Cochabamba,Cochabamba
+node/3684542832,Sindicato Agrario Maica Arriba,neighbourhood,-17.41972,-66.193902,Cochabamba,Cochabamba
+node/3684542833,Sindicato Agrario Maica Central,neighbourhood,-17.420435,-66.20573,Cochabamba,Cochabamba
+node/3684542834,Sandicato Agrario Maica Chica,neighbourhood,-17.423916,-66.185557,Cochabamba,Cochabamba
+node/3684542836,Sindicato Agrario Maica Quenamari,neighbourhood,-17.417893,-66.218968,Colcapirhua,Cochabamba
+node/3684542837,Sindicato Agrario Maica Sud,neighbourhood,-17.426448,-66.209201,Cochabamba,Cochabamba
+node/3686014168,Comunidad Campesina Sindicato Agrario Alba Rancho,neighbourhood,-17.431247,-66.237327,Cochabamba,Cochabamba
+node/3705946744,Urbanización San Andres,neighbourhood,-17.342175,-66.174255,Cochabamba,Cochabamba
+node/3717740627,Las Delicias,neighbourhood,-17.452013,-66.148865,Cochabamba,Cochabamba
+node/3717740628,Magisterio - Plan 40,neighbourhood,-17.445221,-66.148692,Cochabamba,Cochabamba
+node/3723238813,Villa Israel,neighbourhood,-17.490753,-66.177048,Cochabamba,Cochabamba
+node/3723238814,Villa Mejillones,neighbourhood,-17.479541,-66.172937,Cochabamba,Cochabamba
+node/3751004357,Comunidad Campesina Sindicato Agrario Azirumarca,neighbourhood,-17.461718,-66.227213,Cochabamba,Cochabamba
+node/3751004358,Bolívar,neighbourhood,-17.443855,-66.194148,Cochabamba,Cochabamba
+node/3751004359,Sindicato Agrario Caico Alto,neighbourhood,-17.456576,-66.254953,Cochabamba,Cochabamba
+node/3751004360,Sindicato Agrario Caico,neighbourhood,-17.452231,-66.238021,Cochabamba,Cochabamba
+node/3751004361,Chaquimayu,neighbourhood,-17.479831,-66.167326,Cochabamba,Cochabamba
+node/3751004362,Cuturipa,neighbourhood,-17.492662,-66.206031,Cochabamba,Cochabamba
+node/3751004363,Higuerani,neighbourhood,-17.48673,-66.234859,Cochabamba,Cochabamba
+node/3751004364,Itocta,neighbourhood,-17.458447,-66.185318,Cochabamba,Cochabamba
+node/3751004365,Sindicato Agrario Lazo Rancho,neighbourhood,-17.470722,-66.261293,Cochabamba,Cochabamba
+node/3751004366,Sindicato Agrario Monte Canto,neighbourhood,-17.437268,-66.211898,Cochabamba,Cochabamba
+node/3751004367,Comunidad Campesina Sindicato Agrario Pucarita Chica,neighbourhood,-17.456099,-66.20243,Cochabamba,Cochabamba
+node/3751004368,Sindicato Agrario San José,neighbourhood,-17.446523,-66.225474,Cochabamba,Cochabamba
+node/3751004369,Sindicato Agrario Santo Domingo,neighbourhood,-17.453119,-66.220341,Cochabamba,Cochabamba
+node/3751004370,Sivingani,neighbourhood,-17.472155,-66.182103,Cochabamba,Cochabamba
+node/3751004371,Comunidad Campesina Sindicato Agrario Tajra,neighbourhood,-17.451723,-66.170517,Cochabamba,Cochabamba
+node/3751004372,Tamborada A,neighbourhood,-17.445768,-66.196797,Cochabamba,Cochabamba
+node/3751004373,Sindicato Agrario Tamborada - B,neighbourhood,-17.439479,-66.179562,Cochabamba,Cochabamba
+node/3751004374,Tamborada C,neighbourhood,-17.435422,-66.191504,Cochabamba,Cochabamba
+node/3751007882,1ro de Mayo Popular,neighbourhood,-17.469655,-66.208286,Cochabamba,Cochabamba
+node/3778854276,13 de Enero,neighbourhood,-17.824394,-63.220617,Santa Cruz de la Sierra,Santa Cruz
+node/3803519755,Valle Hermoso,neighbourhood,-17.433068,-66.358739,Sipe Sipe,Cochabamba
+node/3832239961,Las Palmas,neighbourhood,-17.803424,-63.205518,Santa Cruz de la Sierra,Santa Cruz
+node/3832239962,Urbarí,neighbourhood,-17.797488,-63.199055,Santa Cruz de la Sierra,Santa Cruz
+node/3838383949,Villa Bonita,neighbourhood,-17.751914,-63.229334,Porongo (Ayacucho),Santa Cruz
+node/3999185773,Cooper,neighbourhood,-17.793502,-63.199008,Santa Cruz de la Sierra,Santa Cruz
+node/3999185774,Fé y Alegría,neighbourhood,-17.787069,-63.191282,Santa Cruz de la Sierra,Santa Cruz
+node/3999185775,Santa Rosita,neighbourhood,-17.787926,-63.200175,Santa Cruz de la Sierra,Santa Cruz
+node/3999196933,El Pari,neighbourhood,-17.796476,-63.188636,Santa Cruz de la Sierra,Santa Cruz
+node/3999196934,Barrio La Ramada,neighbourhood,-17.794627,-63.188389,Santa Cruz de la Sierra,Santa Cruz
+node/3999201137,Braniff,neighbourhood,-17.806872,-63.182859,Santa Cruz de la Sierra,Santa Cruz
+node/3999201138,El Pari,neighbourhood,-17.802313,-63.192923,Santa Cruz de la Sierra,Santa Cruz
+node/3999201139,Ramafa,neighbourhood,-17.802266,-63.183054,Santa Cruz de la Sierra,Santa Cruz
+node/3999201140,Santa Rosa,neighbourhood,-17.80568,-63.188273,Santa Cruz de la Sierra,Santa Cruz
+node/3999219275,Guaracal,neighbourhood,-17.81531,-63.174414,Santa Cruz de la Sierra,Santa Cruz
+node/3999219276,Barrio Militar,neighbourhood,-17.797075,-63.183212,Santa Cruz de la Sierra,Santa Cruz
+node/3999272732,Choferes,neighbourhood,-17.796207,-63.170747,Santa Cruz de la Sierra,Santa Cruz
+node/3999272733,El Trompillo,neighbourhood,-17.801976,-63.170604,Santa Cruz de la Sierra,Santa Cruz
+node/3999553718,Petrolero Sur,neighbourhood,-17.800085,-63.159828,Santa Cruz de la Sierra,Santa Cruz
+node/3999553719,Polanco,neighbourhood,-17.802337,-63.155968,Santa Cruz de la Sierra,Santa Cruz
+node/3999561057,Totaí,neighbourhood,-17.782977,-63.150147,Santa Cruz de la Sierra,Santa Cruz
+node/3999563926,COTECAR,neighbourhood,-17.791872,-63.164156,Santa Cruz de la Sierra,Santa Cruz
+node/3999587428,ENDE,neighbourhood,-17.784326,-63.154909,Santa Cruz de la Sierra,Santa Cruz
+node/4000025837,Chacarilla,neighbourhood,-17.774307,-63.158282,Santa Cruz de la Sierra,Santa Cruz
+node/4000025838,El Paraíso,neighbourhood,-17.773692,-63.170662,Santa Cruz de la Sierra,Santa Cruz
+node/4000025839,Obrero,neighbourhood,-17.775011,-63.172193,Santa Cruz de la Sierra,Santa Cruz
+node/4000025841,San José Obrero,neighbourhood,-17.779841,-63.160201,Santa Cruz de la Sierra,Santa Cruz
+node/4000025842,Villarroel,neighbourhood,-17.774548,-63.160953,Santa Cruz de la Sierra,Santa Cruz
+node/4000032126,Los Tusequis,neighbourhood,-17.766407,-63.166364,Santa Cruz de la Sierra,Santa Cruz
+node/4000033807,Petrolero Norte,neighbourhood,-17.767351,-63.173867,Santa Cruz de la Sierra,Santa Cruz
+node/4000033808,Santa Clara,neighbourhood,-17.76252,-63.172241,Santa Cruz de la Sierra,Santa Cruz
+node/4000040524,Máquina Vieja,neighbourhood,-17.772539,-63.177407,Santa Cruz de la Sierra,Santa Cruz
+node/4000041776,La Santa Cruz,neighbourhood,-17.766161,-63.178942,Santa Cruz de la Sierra,Santa Cruz
+node/4000041777,Mc Donald,neighbourhood,-17.761903,-63.177856,Santa Cruz de la Sierra,Santa Cruz
+node/4000048088,Avaroa,neighbourhood,-17.765232,-63.189242,Santa Cruz de la Sierra,Santa Cruz
+node/4000048089,Bartos,neighbourhood,-17.771801,-63.185331,Santa Cruz de la Sierra,Santa Cruz
+node/4000048090,Panamericano,neighbourhood,-17.775404,-63.19075,Santa Cruz de la Sierra,Santa Cruz
+node/4000048276,23 de Marzo,neighbourhood,-17.760248,-63.180965,Santa Cruz de la Sierra,Santa Cruz
+node/4000051913,Cervecería,neighbourhood,-17.774849,-63.200748,Santa Cruz de la Sierra,Santa Cruz
+node/4000051914,Faremafu,neighbourhood,-17.770413,-63.196444,Santa Cruz de la Sierra,Santa Cruz
+node/4000053987,Bancario,neighbourhood,-17.782818,-63.191753,Santa Cruz de la Sierra,Santa Cruz
+node/4000053988,Palermo,neighbourhood,-17.780291,-63.191439,Santa Cruz de la Sierra,Santa Cruz
+node/4000053989,Villa San Luis,neighbourhood,-17.781302,-63.201199,Santa Cruz de la Sierra,Santa Cruz
+node/4000104557,Urbanización La Madre,neighbourhood,-17.788045,-63.212957,Santa Cruz de la Sierra,Santa Cruz
+node/4000104798,Los Mangales,neighbourhood,-17.791273,-63.211092,Santa Cruz de la Sierra,Santa Cruz
+node/4000104799,Universitario,neighbourhood,-17.790907,-63.208669,Santa Cruz de la Sierra,Santa Cruz
+node/4000106155,Luz,neighbourhood,-17.807464,-63.20985,Santa Cruz de la Sierra,Santa Cruz
+node/4000106156,Mac Petrol,neighbourhood,-17.805801,-63.204045,Santa Cruz de la Sierra,Santa Cruz
+node/4000106757,Urb. Cañoto,neighbourhood,-17.803642,-63.215412,Santa Cruz de la Sierra,Santa Cruz
+node/4000106758,Villa Fátima,neighbourhood,-17.812701,-63.201303,Santa Cruz de la Sierra,Santa Cruz
+node/4000106759,Villa Rosario,neighbourhood,-17.799132,-63.210159,Santa Cruz de la Sierra,Santa Cruz
+node/4000114213,La Morita,neighbourhood,-17.818013,-63.186896,Santa Cruz de la Sierra,Santa Cruz
+node/4000115319,CRE - La Morita,neighbourhood,-17.820914,-63.180567,Santa Cruz de la Sierra,Santa Cruz
+node/4000115320,La Morita,neighbourhood,-17.816563,-63.180062,Santa Cruz de la Sierra,Santa Cruz
+node/4000124750,CONAVI Sur,neighbourhood,-17.808014,-63.165421,Santa Cruz de la Sierra,Santa Cruz
+node/4000124751,CONAVI,neighbourhood,-17.769513,-63.150926,Santa Cruz de la Sierra,Santa Cruz
+node/4000124752,Chacarilla,neighbourhood,-17.773521,-63.150146,Santa Cruz de la Sierra,Santa Cruz
+node/4000124753,Coop. La Bélgica,neighbourhood,-17.777648,-63.150126,Santa Cruz de la Sierra,Santa Cruz
+node/4000137657,Gil Reyes,neighbourhood,-17.765194,-63.152966,Santa Cruz de la Sierra,Santa Cruz
+node/4000137658,Magisterio,neighbourhood,-17.760872,-63.156074,Santa Cruz de la Sierra,Santa Cruz
+node/4000142949,Hamacas,neighbourhood,-17.752529,-63.173528,Santa Cruz de la Sierra,Santa Cruz
+node/4000172898,Belén,neighbourhood,-17.755046,-63.188957,Santa Cruz de la Sierra,Santa Cruz
+node/4000172899,ENDE,neighbourhood,-17.750684,-63.182336,Santa Cruz de la Sierra,Santa Cruz
+node/4000172900,Román Vaca,neighbourhood,-17.758216,-63.18026,Santa Cruz de la Sierra,Santa Cruz
+node/4000173180,24 de Septiembre,neighbourhood,-17.754339,-63.186264,Santa Cruz de la Sierra,Santa Cruz
+node/4000190650,Centenario,neighbourhood,-17.774007,-63.203837,Santa Cruz de la Sierra,Santa Cruz
+node/4000190651,El Carmen,neighbourhood,-17.768664,-63.205527,Santa Cruz de la Sierra,Santa Cruz
+node/4000190652,Los Chinos,neighbourhood,-17.774222,-63.207897,Santa Cruz de la Sierra,Santa Cruz
+node/4000190653,Sirari,neighbourhood,-17.762773,-63.201547,Santa Cruz de la Sierra,Santa Cruz
+node/4000190654,Villa Brígida,neighbourhood,-17.755953,-63.194423,Santa Cruz de la Sierra,Santa Cruz
+node/4000191004,2 de Abril,neighbourhood,-17.750678,-63.195062,Santa Cruz de la Sierra,Santa Cruz
+node/4000197773,Los Milagros,neighbourhood,-17.781226,-63.215858,Santa Cruz de la Sierra,Santa Cruz
+node/4000197806,4 de Noviembre,neighbourhood,-17.780759,-63.209954,Santa Cruz de la Sierra,Santa Cruz
+node/4018635289,Las Misiones,neighbourhood,-17.918984,-60.365149,San José de Chiquitos,Santa Cruz
+node/4030777904,26 de Enero,neighbourhood,-18.059707,-63.431496,El Torno,Santa Cruz
+node/4030790588,Barrio La Peñita,neighbourhood,-17.946491,-63.352332,La Guardia,Santa Cruz
+node/4030790989,Barrio San Pedro,neighbourhood,-17.952617,-63.355706,El Torno,Santa Cruz
+node/4032069598,California,neighbourhood,-17.821972,-63.217481,Santa Cruz de la Sierra,Santa Cruz
+node/4032069599,La Cuchilla,neighbourhood,-17.820783,-63.205042,Santa Cruz de la Sierra,Santa Cruz
+node/4032069600,Santa Ana,neighbourhood,-17.82078,-63.224576,Santa Cruz de la Sierra,Santa Cruz
+node/4032069601,Urbanización Flamin,neighbourhood,-17.821067,-63.212089,Santa Cruz de la Sierra,Santa Cruz
+node/4032069602,Urbanización Las Lomas,neighbourhood,-17.818752,-63.221479,Santa Cruz de la Sierra,Santa Cruz
+node/4032069640,23 de Marzo,neighbourhood,-17.823826,-63.207594,Santa Cruz de la Sierra,Santa Cruz
+node/4032069641,26 de Enero,neighbourhood,-17.818492,-63.212778,Santa Cruz de la Sierra,Santa Cruz
+node/4032109263,Copacabana,neighbourhood,-17.822518,-63.204957,Santa Cruz de la Sierra,Santa Cruz
+node/4032109264,San Antonio,neighbourhood,-17.824707,-63.199072,Santa Cruz de la Sierra,Santa Cruz
+node/4032109265,24 de Septiembre,neighbourhood,-17.81854,-63.205608,Santa Cruz de la Sierra,Santa Cruz
+node/4032112730,Bajo Olivo,neighbourhood,-17.829616,-63.179809,Santa Cruz de la Sierra,Santa Cruz
+node/4032112731,Simón Bolivar,neighbourhood,-17.824926,-63.182121,Santa Cruz de la Sierra,Santa Cruz
+node/4032112733,16 de Noviembre,neighbourhood,-17.825148,-63.175082,Santa Cruz de la Sierra,Santa Cruz
+node/4032112734,26 de Abril,neighbourhood,-17.827431,-63.172701,Santa Cruz de la Sierra,Santa Cruz
+node/4032131303,CONVIFAG,neighbourhood,-17.796623,-63.146198,Santa Cruz de la Sierra,Santa Cruz
+node/4032131304,COTAS Norte,neighbourhood,-17.749402,-63.166317,Santa Cruz de la Sierra,Santa Cruz
+node/4032131305,Cañada Pailita,neighbourhood,-17.813238,-63.150924,Santa Cruz de la Sierra,Santa Cruz
+node/4032131306,Cañada Tres Lagunas,neighbourhood,-17.805119,-63.137917,Santa Cruz de la Sierra,Santa Cruz
+node/4032131307,Dr. Melchor Pinto Parada,neighbourhood,-17.747805,-63.146742,Santa Cruz de la Sierra,Santa Cruz
+node/4032131308,Guaracachi,neighbourhood,-17.779713,-63.146336,Santa Cruz de la Sierra,Santa Cruz
+node/4032131309,Héroes del Chaco,neighbourhood,-17.801509,-63.147426,Santa Cruz de la Sierra,Santa Cruz
+node/4032131310,Luis Soruco Barba,neighbourhood,-17.802035,-63.138841,Santa Cruz de la Sierra,Santa Cruz
+node/4032131311,Magisterio,neighbourhood,-17.751323,-63.160267,Santa Cruz de la Sierra,Santa Cruz
+node/4032131312,Metropolitano,neighbourhood,-17.79256,-63.142384,Santa Cruz de la Sierra,Santa Cruz
+node/4032131313,Navidad,neighbourhood,-17.791511,-63.151168,Santa Cruz de la Sierra,Santa Cruz
+node/4032131314,Nelson Nuñez,neighbourhood,-17.812058,-63.146361,Santa Cruz de la Sierra,Santa Cruz
+node/4032131315,Nueva Esperanza,neighbourhood,-17.744199,-63.148782,Santa Cruz de la Sierra,Santa Cruz
+node/4032131316,Olender,neighbourhood,-17.805732,-63.148393,Santa Cruz de la Sierra,Santa Cruz
+node/4032131317,Petrolero Guaracachi,neighbourhood,-17.79252,-63.145895,Santa Cruz de la Sierra,Santa Cruz
+node/4032131318,San Jorge,neighbourhood,-17.74582,-63.158154,Santa Cruz de la Sierra,Santa Cruz
+node/4032131319,Soberanía,neighbourhood,-17.785788,-63.136446,Santa Cruz de la Sierra,Santa Cruz
+node/4032131320,Totaí,neighbourhood,-17.746325,-63.165083,Santa Cruz de la Sierra,Santa Cruz
+node/4032131321,Urbanización Cañada Pailita,neighbourhood,-17.815925,-63.146216,Santa Cruz de la Sierra,Santa Cruz
+node/4032131322,Villa Esperanza,neighbourhood,-17.78039,-63.137923,Santa Cruz de la Sierra,Santa Cruz
+node/4032131323,2 de Agosto,neighbourhood,-17.750515,-63.154072,Santa Cruz de la Sierra,Santa Cruz
+node/4032131324,21 de Enero,neighbourhood,-17.777228,-63.134167,Santa Cruz de la Sierra,Santa Cruz
+node/4032132714,CONVIFAG Norte,neighbourhood,-17.741267,-63.168014,Santa Cruz de la Sierra,Santa Cruz
+node/4032132715,Canada Dry,neighbourhood,-17.745182,-63.167834,Santa Cruz de la Sierra,Santa Cruz
+node/4032132717,La Merced,neighbourhood,-17.746426,-63.169784,Santa Cruz de la Sierra,Santa Cruz
+node/4032132718,Norte,neighbourhood,-17.745697,-63.175696,Santa Cruz de la Sierra,Santa Cruz
+node/4032132719,Plan 12 Hamacas,neighbourhood,-17.748498,-63.171195,Santa Cruz de la Sierra,Santa Cruz
+node/4032132720,Residencias del Norte,neighbourhood,-17.742138,-63.170475,Santa Cruz de la Sierra,Santa Cruz
+node/4032132721,2 de Febrero,neighbourhood,-17.740852,-63.17223,Santa Cruz de la Sierra,Santa Cruz
+node/4032141056,Cordecruz Norte,neighbourhood,-17.742068,-63.164323,Santa Cruz de la Sierra,Santa Cruz
+node/4032141057,Ferbo,neighbourhood,-17.735564,-63.17513,Santa Cruz de la Sierra,Santa Cruz
+node/4032141058,Metalmec,neighbourhood,-17.732441,-63.157451,Santa Cruz de la Sierra,Santa Cruz
+node/4032141059,Totaí,neighbourhood,-17.736781,-63.158105,Santa Cruz de la Sierra,Santa Cruz
+node/4032141060,Urb. Jorori,neighbourhood,-17.736192,-63.166843,Santa Cruz de la Sierra,Santa Cruz
+node/4032141061,Villa Luz,neighbourhood,-17.733977,-63.16482,Santa Cruz de la Sierra,Santa Cruz
+node/4032146870,Condominio Club Privado Los Mangos,neighbourhood,-17.720474,-63.166816,Santa Cruz de la Sierra,Santa Cruz
+node/4032146872,Magisterio Norte,neighbourhood,-17.718619,-63.161278,Santa Cruz de la Sierra,Santa Cruz
+node/4032146873,San Jorge,neighbourhood,-17.7254,-63.160683,Santa Cruz de la Sierra,Santa Cruz
+node/4032146874,San Jorge,neighbourhood,-17.726457,-63.163037,Santa Cruz de la Sierra,Santa Cruz
+node/4032146875,San Juan,neighbourhood,-17.716275,-63.153485,Santa Cruz de la Sierra,Santa Cruz
+node/4032146876,Norte,suburb,-17.73763,-63.157177,Santa Cruz de la Sierra,Santa Cruz
+node/4032146877,Urb. Viru Viru,neighbourhood,-17.721446,-63.161623,Santa Cruz de la Sierra,Santa Cruz
+node/4032146878,Villa El Carmen,neighbourhood,-17.717852,-63.169062,Santa Cruz de la Sierra,Santa Cruz
+node/4032146880,23 de Noviembre,neighbourhood,-17.722404,-63.156442,Santa Cruz de la Sierra,Santa Cruz
+node/4032212634,Aerosur,neighbourhood,-17.727608,-63.150433,Santa Cruz de la Sierra,Santa Cruz
+node/4032212635,COTAS Norte,neighbourhood,-17.729836,-63.147376,Santa Cruz de la Sierra,Santa Cruz
+node/4032212636,Claracuta,neighbourhood,-17.730915,-63.153208,Santa Cruz de la Sierra,Santa Cruz
+node/4032212637,Jenecherú,neighbourhood,-17.726144,-63.153625,Santa Cruz de la Sierra,Santa Cruz
+node/4032212638,Juan Pablo de la Cruz,neighbourhood,-17.733177,-63.153149,Santa Cruz de la Sierra,Santa Cruz
+node/4032212639,Los Jororis,neighbourhood,-17.733807,-63.15101,Santa Cruz de la Sierra,Santa Cruz
+node/4032212640,Los Pinos,neighbourhood,-17.73179,-63.136834,Santa Cruz de la Sierra,Santa Cruz
+node/4032212641,Los Tusequis,neighbourhood,-17.736126,-63.148257,Santa Cruz de la Sierra,Santa Cruz
+node/4032212642,Nuevo Progreso Yotaú,neighbourhood,-17.727212,-63.13148,Santa Cruz de la Sierra,Santa Cruz
+node/4032212643,Progreso,neighbourhood,-17.729714,-63.133259,Santa Cruz de la Sierra,Santa Cruz
+node/4032212644,Roman Valencia  antes San Andrés,neighbourhood,-17.722719,-63.142011,Santa Cruz de la Sierra,Santa Cruz
+node/4032212645,San Martín,neighbourhood,-17.723536,-63.140269,Santa Cruz de la Sierra,Santa Cruz
+node/4032212646,San Martín,neighbourhood,-17.727348,-63.140905,Santa Cruz de la Sierra,Santa Cruz
+node/4032212647,San Silvestre,neighbourhood,-17.728909,-63.139488,Santa Cruz de la Sierra,Santa Cruz
+node/4032212648,Urb. AASANA,neighbourhood,-17.733357,-63.147642,Santa Cruz de la Sierra,Santa Cruz
+node/4032212682,15 de Diciembre,neighbourhood,-17.737184,-63.144558,Santa Cruz de la Sierra,Santa Cruz
+node/4032212683,30 de Agosto,neighbourhood,-17.723041,-63.13462,Santa Cruz de la Sierra,Santa Cruz
+node/4032212684,8 de Diciembre,neighbourhood,-17.732245,-63.132439,Santa Cruz de la Sierra,Santa Cruz
+node/4032769469,Pedro Cortéz,neighbourhood,-17.71719,-63.139213,Santa Cruz de la Sierra,Santa Cruz
+node/4032769470,Barrio Toronjal U.V. 195,neighbourhood,-17.722271,-63.139907,Santa Cruz de la Sierra,Santa Cruz
+node/4032769471,Villa Retoño,neighbourhood,-17.715194,-63.142626,Santa Cruz de la Sierra,Santa Cruz
+node/4032769472,Villa Santa Cruz,neighbourhood,-17.715278,-63.147026,Santa Cruz de la Sierra,Santa Cruz
+node/4032806800,Guadalupe,neighbourhood,-17.728939,-63.124613,Santa Cruz de la Sierra,Santa Cruz
+node/4032806801,San Joaquín,neighbourhood,-17.719588,-63.134286,Santa Cruz de la Sierra,Santa Cruz
+node/4032823846,Primavera,neighbourhood,-17.749368,-63.107646,Santa Cruz de la Sierra,Santa Cruz
+node/4032823870,16 de Julio,neighbourhood,-17.75011,-63.111844,Santa Cruz de la Sierra,Santa Cruz
+node/4033681025,Banzer,neighbourhood,-17.809452,-63.114148,Santa Cruz de la Sierra,Santa Cruz
+node/4033681026,Barrio La Moliendita,neighbourhood,-17.799948,-63.111973,Santa Cruz de la Sierra,Santa Cruz
+node/4033681027,Villa Alegre,neighbourhood,-17.808926,-63.117033,Santa Cruz de la Sierra,Santa Cruz
+node/4033681028,Villa Cochabamba,neighbourhood,-17.803877,-63.112848,Santa Cruz de la Sierra,Santa Cruz
+node/4033704425,Internacional,neighbourhood,-17.819796,-63.11139,Santa Cruz de la Sierra,Santa Cruz
+node/4033704426,Mauro Bertero,neighbourhood,-17.81396,-63.114742,Santa Cruz de la Sierra,Santa Cruz
+node/4033704427,San Martín,neighbourhood,-17.815771,-63.121446,Santa Cruz de la Sierra,Santa Cruz
+node/4033704428,Villa Victoria,neighbourhood,-17.815482,-63.110966,Santa Cruz de la Sierra,Santa Cruz
+node/4033719100,Copacabana,neighbourhood,-17.824773,-63.129532,Santa Cruz de la Sierra,Santa Cruz
+node/4033719101,Daniel Campos,neighbourhood,-17.831379,-63.121487,Santa Cruz de la Sierra,Santa Cruz
+node/4033719102,Mineros,neighbourhood,-17.822956,-63.120812,Santa Cruz de la Sierra,Santa Cruz
+node/4033719103,Municipal 30 de Octubre,neighbourhood,-17.823886,-63.123982,Santa Cruz de la Sierra,Santa Cruz
+node/4033719104,Nuevo Mundo,neighbourhood,-17.828247,-63.127553,Santa Cruz de la Sierra,Santa Cruz
+node/4033719105,San Antonio,neighbourhood,-17.829589,-63.123969,Santa Cruz de la Sierra,Santa Cruz
+node/4033719106,Villa Gladys,neighbourhood,-17.821659,-63.118181,Santa Cruz de la Sierra,Santa Cruz
+node/4033719107,Zona Central,neighbourhood,-17.826141,-63.131525,Santa Cruz de la Sierra,Santa Cruz
+node/4033719108,12 de Diciembre,neighbourhood,-17.822199,-63.131797,Santa Cruz de la Sierra,Santa Cruz
+node/4033719109,24 de Septiembre,neighbourhood,-17.820577,-63.128972,Santa Cruz de la Sierra,Santa Cruz
+node/4033719110,27 de Mayo,neighbourhood,-17.83109,-63.132226,Santa Cruz de la Sierra,Santa Cruz
+node/4033784900,Casanova,neighbourhood,-17.838383,-63.167593,Santa Cruz de la Sierra,Santa Cruz
+node/4033784901,Percy Fernández,neighbourhood,-17.837856,-63.154861,Santa Cruz de la Sierra,Santa Cruz
+node/4033784902,Roca y Coronado,neighbourhood,-17.833458,-63.159645,Santa Cruz de la Sierra,Santa Cruz
+node/4033784903,San Juan,neighbourhood,-17.831206,-63.166755,Santa Cruz de la Sierra,Santa Cruz
+node/4033880405,Alto Olivo,neighbourhood,-17.833239,-63.179736,Santa Cruz de la Sierra,Santa Cruz
+node/4033880407,Las Vegas,neighbourhood,-17.830914,-63.201389,Santa Cruz de la Sierra,Santa Cruz
+node/4033880408,Salud,neighbourhood,-17.84516,-63.18397,Santa Cruz de la Sierra,Santa Cruz
+node/4033880409,Transportista,neighbourhood,-17.83727,-63.179876,Santa Cruz de la Sierra,Santa Cruz
+node/4033880410,Urbanización LAB,neighbourhood,-17.841643,-63.180895,Santa Cruz de la Sierra,Santa Cruz
+node/4033880411,Urbanización María Auxiliadora,neighbourhood,-17.836392,-63.197582,Santa Cruz de la Sierra,Santa Cruz
+node/4033882294,10 de Abril,neighbourhood,-17.845732,-63.174163,Santa Cruz de la Sierra,Santa Cruz
+node/4034691629,Bajío Sur,neighbourhood,-17.830734,-63.225787,Santa Cruz de la Sierra,Santa Cruz
+node/4034691630,Berea,neighbourhood,-17.832337,-63.235567,Santa Cruz de la Sierra,Santa Cruz
+node/4034691631,Santa María,neighbourhood,-17.832964,-63.247607,Santa Cruz de la Sierra,Santa Cruz
+node/4034691632,Telchi,neighbourhood,-17.827287,-63.234836,Santa Cruz de la Sierra,Santa Cruz
+node/4034691633,Yabog,neighbourhood,-17.82765,-63.240131,Santa Cruz de la Sierra,Santa Cruz
+node/4034727677,El Bajío,neighbourhood,-17.825344,-63.228107,Santa Cruz de la Sierra,Santa Cruz
+node/4034727678,El Recreo,neighbourhood,-17.817355,-63.229536,Santa Cruz de la Sierra,Santa Cruz
+node/4034727679,Malvinas,neighbourhood,-17.820809,-63.2343,Santa Cruz de la Sierra,Santa Cruz
+node/4034727680,Villa Bermudes,neighbourhood,-17.825687,-63.246319,Santa Cruz de la Sierra,Santa Cruz
+node/4034755989,Jardín Latino,neighbourhood,-17.810653,-63.2258,Santa Cruz de la Sierra,Santa Cruz
+node/4034755990,Los Bosques,neighbourhood,-17.811672,-63.213909,Santa Cruz de la Sierra,Santa Cruz
+node/4034755992,Santa Ana,neighbourhood,-17.813635,-63.225288,Santa Cruz de la Sierra,Santa Cruz
+node/4034755993,Urbanización Los Jardines,neighbourhood,-17.814002,-63.219096,Santa Cruz de la Sierra,Santa Cruz
+node/4034755994,Vallegrande,neighbourhood,-17.81592,-63.227817,Santa Cruz de la Sierra,Santa Cruz
+node/4034789462,Fabril 26 de Septiembre,neighbourhood,-17.840257,-63.229454,Santa Cruz de la Sierra,Santa Cruz
+node/4034789463,Mundial Alas de Paz,neighbourhood,-17.842308,-63.226011,Santa Cruz de la Sierra,Santa Cruz
+node/4034789464,Valle Hermoso 2,neighbourhood,-17.845575,-63.221791,Santa Cruz de la Sierra,Santa Cruz
+node/4034791041,30 de Agosto,neighbourhood,-17.839072,-63.210873,Santa Cruz de la Sierra,Santa Cruz
+node/4034832557,Barrio Toborochi,neighbourhood,-17.85203,-63.204894,Santa Cruz de la Sierra,Santa Cruz
+node/4034832558,Dulce Hogar,neighbourhood,-17.84621,-63.198701,Santa Cruz de la Sierra,Santa Cruz
+node/4034832559,Urbanización Patujú,neighbourhood,-17.850124,-63.196637,Santa Cruz de la Sierra,Santa Cruz
+node/4034832569,5 de Octubre,neighbourhood,-17.853867,-63.203055,Santa Cruz de la Sierra,Santa Cruz
+node/4034853592,Blooming,neighbourhood,-17.85699,-63.208128,Santa Cruz de la Sierra,Santa Cruz
+node/4034853593,Nestor Martinez,neighbourhood,-17.852433,-63.211843,Santa Cruz de la Sierra,Santa Cruz
+node/4034853594,Urbanización Galilea,neighbourhood,-17.857206,-63.199126,Santa Cruz de la Sierra,Santa Cruz
+node/4034881836,Carmen Zabala,neighbourhood,-17.851381,-63.179467,Santa Cruz de la Sierra,Santa Cruz
+node/4034881838,Fátima I,neighbourhood,-17.856254,-63.176788,Santa Cruz de la Sierra,Santa Cruz
+node/4034881839,Urb. Chiriguano,neighbourhood,-17.852025,-63.185883,Santa Cruz de la Sierra,Santa Cruz
+node/4034881840,Urb. Paitití,neighbourhood,-17.855389,-63.187981,Santa Cruz de la Sierra,Santa Cruz
+node/4035460266,La Cordillera,neighbourhood,-19.309053,-64.298385,Padilla,Chuquisaca
+node/4035460267,Ruth Sensano,neighbourhood,-19.306759,-64.306701,Padilla,Chuquisaca
+node/4035460268,Villa María,neighbourhood,-19.300676,-64.30335,Padilla,Chuquisaca
+node/4038528154,Cristal,neighbourhood,-17.823684,-63.111173,Santa Cruz de la Sierra,Santa Cruz
+node/4038528155,Cupesí Terrado,neighbourhood,-17.828819,-63.114789,Santa Cruz de la Sierra,Santa Cruz
+node/4038528156,Miraflores,neighbourhood,-17.831787,-63.11882,Santa Cruz de la Sierra,Santa Cruz
+node/4038528157,Roberto Fernández,neighbourhood,-17.828056,-63.102822,Santa Cruz de la Sierra,Santa Cruz
+node/4038528158,San Jorge,neighbourhood,-17.835122,-63.105988,Santa Cruz de la Sierra,Santa Cruz
+node/4038528159,Santa Elena,neighbourhood,-17.825936,-63.115488,Santa Cruz de la Sierra,Santa Cruz
+node/4038528160,Urkupiña,neighbourhood,-17.834568,-63.116384,Santa Cruz de la Sierra,Santa Cruz
+node/4038528161,13 de Julio,neighbourhood,-17.834864,-63.120286,Santa Cruz de la Sierra,Santa Cruz
+node/4038528162,27 de Septiembre,neighbourhood,-17.835122,-63.110657,Santa Cruz de la Sierra,Santa Cruz
+node/4038528163,7 de Julio,neighbourhood,-17.830131,-63.109082,Santa Cruz de la Sierra,Santa Cruz
+node/4052080077,Condominio Casa Campo,neighbourhood,-17.68519,-63.168318,Santa Cruz de la Sierra,Santa Cruz
+node/4052080078,Exprinter,neighbourhood,-17.697675,-63.157874,Santa Cruz de la Sierra,Santa Cruz
+node/4052093063,El Paraíso,neighbourhood,-17.710329,-63.166639,Santa Cruz de la Sierra,Santa Cruz
+node/4052093064,El Policial,neighbourhood,-17.710662,-63.164017,Santa Cruz de la Sierra,Santa Cruz
+node/4052093065,Urbanización El Remanso,neighbourhood,-17.715768,-63.169101,Santa Cruz de la Sierra,Santa Cruz
+node/4052106401,Sausalito,neighbourhood,-17.716804,-63.176724,Santa Cruz de la Sierra,Santa Cruz
+node/4052916695,Villa Carmela,neighbourhood,-17.723242,-63.177205,Santa Cruz de la Sierra,Santa Cruz
+node/4052917468,24 de Septiembre,neighbourhood,-17.722414,-63.178438,Santa Cruz de la Sierra,Santa Cruz
+node/4053028155,Sauces,neighbourhood,-17.727535,-63.179479,Santa Cruz de la Sierra,Santa Cruz
+node/4053028156,Tierras Nuevas,neighbourhood,-17.725215,-63.180069,Santa Cruz de la Sierra,Santa Cruz
+node/4053043844,Denny Guzmán,neighbourhood,-17.729707,-63.177015,Santa Cruz de la Sierra,Santa Cruz
+node/4053043845,Juan Pablo II,neighbourhood,-17.733866,-63.180866,Santa Cruz de la Sierra,Santa Cruz
+node/4053180006,Zaragoza,neighbourhood,-17.725814,-63.096379,Santa Cruz de la Sierra,Santa Cruz
+node/4053207127,Las Delicias,neighbourhood,-17.845977,-63.235838,Santa Cruz de la Sierra,Santa Cruz
+node/4053207128,Urbanización Suárez,neighbourhood,-17.843118,-63.235087,Santa Cruz de la Sierra,Santa Cruz
+node/4053208131,Triunfo,neighbourhood,-17.861186,-63.222808,La Guardia,Santa Cruz
+node/4053208133,Urbanización La Mar,neighbourhood,-17.866206,-63.226013,La Guardia,Santa Cruz
+node/4053343317,Barrio 25 de Julio,neighbourhood,-17.863467,-63.220386,La Guardia,Santa Cruz
+node/4053343319,Barrio San Carlos,neighbourhood,-17.867056,-63.20415,Santa Cruz de la Sierra,Santa Cruz
+node/4053350562,La Amistad,neighbourhood,-17.868523,-63.199852,Santa Cruz de la Sierra,Santa Cruz
+node/4053409788,El Trapiche,neighbourhood,-17.772025,-63.055731,Santa Cruz de la Sierra,Santa Cruz
+node/4059851577,Condominio El Bosque,neighbourhood,-17.745387,-63.189375,Santa Cruz de la Sierra,Santa Cruz
+node/4059851583,Urb. Los Mangales,neighbourhood,-17.739032,-63.186722,Santa Cruz de la Sierra,Santa Cruz
+node/4065254840,Simón Bolívar,neighbourhood,-17.825705,-63.136346,Santa Cruz de la Sierra,Santa Cruz
+node/4065254841,Villa Unión,neighbourhood,-17.82164,-63.141604,Santa Cruz de la Sierra,Santa Cruz
+node/4065254842,16 de Julio,neighbourhood,-17.820312,-63.132613,Santa Cruz de la Sierra,Santa Cruz
+node/4065254843,18 de Marzo,neighbourhood,-17.820904,-63.13875,Santa Cruz de la Sierra,Santa Cruz
+node/4089074675,Urbanización Piraí,neighbourhood,-17.784727,-63.219162,Santa Cruz de la Sierra,Santa Cruz
+node/4123701294,Urb. Los Penocos,neighbourhood,-17.802953,-63.151388,Santa Cruz de la Sierra,Santa Cruz
+node/4133920468,Convipet,neighbourhood,-17.790089,-63.147614,Santa Cruz de la Sierra,Santa Cruz
+node/4139417557,Ambrosio Villarroel,neighbourhood,-17.791317,-63.227295,Santa Cruz de la Sierra,Santa Cruz
+node/4139417559,Urb. La Floresta,neighbourhood,-17.799801,-63.228335,Santa Cruz de la Sierra,Santa Cruz
+node/4183820905,El Carmen,neighbourhood,-17.809211,-63.192586,Santa Cruz de la Sierra,Santa Cruz
+node/4195337118,Barrio Nuevo,neighbourhood,-22.040371,-63.681895,Yacuíba,Tarija
+node/4238543255,Huanca Rancho,neighbourhood,-17.135946,-66.138615,Tiquipaya,Cochabamba
+node/4246767892,La Adobería,neighbourhood,-17.791482,-63.184371,Santa Cruz de la Sierra,Santa Cruz
+node/4295032598,San Isidro,neighbourhood,-17.812944,-63.1329,Santa Cruz de la Sierra,Santa Cruz
+node/4297099606,Bolognia,neighbourhood,-16.519659,-68.090363,Nuestra Señora de La Paz,La Paz
+node/4328104139,Urbanización Jardín del Sur,neighbourhood,-17.869098,-63.130516,Santa Cruz de la Sierra,Santa Cruz
+node/4347699689,Kochapampa,neighbourhood,-16.46603,-68.105727,Nuestra Señora de La Paz,La Paz
+node/4357860546,Plan Autopista,neighbourhood,-16.459396,-68.147074,Nuestra Señora de La Paz,La Paz
+node/4359595268,El Paquió,neighbourhood,-17.809268,-63.105239,Santa Cruz de la Sierra,Santa Cruz
+node/4359595269,3 de Mayo,neighbourhood,-17.804202,-63.105582,Santa Cruz de la Sierra,Santa Cruz
+node/4359596570,15 de Septiembre,neighbourhood,-17.814335,-63.126825,Santa Cruz de la Sierra,Santa Cruz
+node/4359596571,Sucre,neighbourhood,-17.799564,-63.124207,Santa Cruz de la Sierra,Santa Cruz
+node/4359596572,Libertad,neighbourhood,-17.799847,-63.120661,Santa Cruz de la Sierra,Santa Cruz
+node/4359599192,Los Totaises,neighbourhood,-17.795192,-63.113951,Santa Cruz de la Sierra,Santa Cruz
+node/4359599193,Bolívar,neighbourhood,-17.794926,-63.124744,Santa Cruz de la Sierra,Santa Cruz
+node/4359599194,2 de Mayo,neighbourhood,-17.794926,-63.119787,Santa Cruz de la Sierra,Santa Cruz
+node/4359600126,Internacional,neighbourhood,-17.795294,-63.106569,Santa Cruz de la Sierra,Santa Cruz
+node/4360466043,El Porvenir,neighbourhood,-17.789563,-63.132421,Santa Cruz de la Sierra,Santa Cruz
+node/4360466044,Los Andes,neighbourhood,-17.789677,-63.126753,Santa Cruz de la Sierra,Santa Cruz
+node/4360466045,Urbanización La Cruz,neighbourhood,-17.787908,-63.121059,Santa Cruz de la Sierra,Santa Cruz
+node/4360466046,18 de Marzo,neighbourhood,-17.790033,-63.119192,Santa Cruz de la Sierra,Santa Cruz
+node/4360466047,Militar,neighbourhood,-17.804998,-63.125747,Santa Cruz de la Sierra,Santa Cruz
+node/4360466048,Fabril 18 de Mayo,neighbourhood,-17.804855,-63.120758,Santa Cruz de la Sierra,Santa Cruz
+node/4360466049,Constructor 11 de Enero,neighbourhood,-17.802874,-63.121799,Santa Cruz de la Sierra,Santa Cruz
+node/4360466050,9 de Junio,neighbourhood,-17.810749,-63.126305,Santa Cruz de la Sierra,Santa Cruz
+node/4360466051,Palmicruz,neighbourhood,-17.809278,-63.125951,Santa Cruz de la Sierra,Santa Cruz
+node/4360466052,Noel Kempff,neighbourhood,-17.810637,-63.123741,Santa Cruz de la Sierra,Santa Cruz
+node/4360466053,5 de Noviembre,neighbourhood,-17.808604,-63.130865,Santa Cruz de la Sierra,Santa Cruz
+node/4368942293,Condominio Kerana I,neighbourhood,-17.794861,-63.088324,Santa Cruz de la Sierra,Santa Cruz
+node/4381119475,Chinguri,neighbourhood,-17.576961,-65.760609,Arani,Cochabamba
+node/4381119476,Capilla Chillijchi,neighbourhood,-17.574214,-65.758863,Arani,Cochabamba
+node/4397033894,Barrio Máquina Vieja,neighbourhood,-17.773028,-63.175387,Santa Cruz de la Sierra,Santa Cruz
+node/4442599558,Urbanización Celina (en consolidación),neighbourhood,-17.581457,-63.086372,Warnes,Santa Cruz
+node/4561151462,Urbanización Campo Verde,neighbourhood,-17.877283,-63.264614,La Guardia,Santa Cruz
+node/4561157031,Barrio Integración,neighbourhood,-17.879242,-63.271145,La Guardia,Santa Cruz
+node/4575885230,Pedro DomingoMurillo 3ª Sección,neighbourhood,-16.504962,-68.207513,El Alto,La Paz
+node/4575885231,6 de Agosto,neighbourhood,-16.503367,-68.204101,El Alto,La Paz
+node/4575885232,Nueva Marca,neighbourhood,-16.502282,-68.206832,El Alto,La Paz
+node/4575885233,Pedro Murillo 2ª Sección,neighbourhood,-16.507317,-68.205915,El Alto,La Paz
+node/4575885234,6 de Marzo,neighbourhood,-16.504661,-68.202581,El Alto,La Paz
+node/4575885235,Pedro Domingo Murillo 4ª Sección,neighbourhood,-16.509066,-68.210635,El Alto,La Paz
+node/4575885236,Pedro Murillo 1ª Sección,neighbourhood,-16.503244,-68.200969,El Alto,La Paz
+node/4575893414,23 de Marzo,neighbourhood,-16.503203,-68.212674,El Alto,La Paz
+node/4575893415,Anexo 25 de Julio,neighbourhood,-16.505054,-68.217051,El Alto,La Paz
+node/4575893416,Franz Tamayo,neighbourhood,-16.498522,-68.210091,El Alto,La Paz
+node/4575893417,25 de Julio,neighbourhood,-16.508778,-68.220055,El Alto,La Paz
+node/4575893418,Barrio Municipal,neighbourhood,-16.51065,-68.222051,El Alto,La Paz
+node/4575893419,Yunguyo,neighbourhood,-16.511432,-68.216922,El Alto,La Paz
+node/4575893420,Estrella de Belén,neighbourhood,-16.50059,-68.215506,El Alto,La Paz
+node/4575902096,16 de Febrero Constructores,neighbourhood,-16.506659,-68.22484,El Alto,La Paz
+node/4575902097,Villa Yunguyo,neighbourhood,-16.493677,-68.224433,El Alto,La Paz
+node/4575902099,San José de Yunguyo,neighbourhood,-16.497909,-68.223422,El Alto,La Paz
+node/4575907316,"Juana Azurduy B, C, D y E",neighbourhood,-16.505589,-68.234604,El Alto,La Paz
+node/4575907317,Juana Azurduy A,neighbourhood,-16.503779,-68.232479,El Alto,La Paz
+node/4575907318,Juana Azurduy F y G,neighbourhood,-16.509148,-68.228209,El Alto,La Paz
+node/4575913607,Gran Poder (Río Seco),neighbourhood,-16.508531,-68.241363,El Alto,La Paz
+node/4575922058,Villa Ingenio,quarter,-16.478847,-68.210383,El Alto,La Paz
+node/4575922059,Villa Cooperativa Norte,neighbourhood,-16.472834,-68.222501,El Alto,La Paz
+node/4575922060,Puerto Mejillones,neighbourhood,-16.486322,-68.211474,El Alto,La Paz
+node/4575922061,Mariscal Sucre,neighbourhood,-16.487611,-68.226948,El Alto,La Paz
+node/4575922062,Mariscal Sucre Bajo Milluni,neighbourhood,-16.479717,-68.231661,El Alto,La Paz
+node/4575922063,Tahuantinsuyo,neighbourhood,-16.483147,-68.216373,El Alto,La Paz
+node/4575922064,Cooperativa Veleros y Mina Chojlla,neighbourhood,-16.49808,-68.231578,El Alto,La Paz
+node/4575922065,Mariscal Sucre,neighbourhood,-16.478266,-68.223209,El Alto,La Paz
+node/4575936191,El Ingenio Unidad Vecinal 1,neighbourhood,-16.475518,-68.200196,El Alto,La Paz
+node/4575936192,Alto Lima 3ª Sección,neighbourhood,-16.47841,-68.181367,El Alto,La Paz
+node/4575936193,Ballivián 1ª Sección,neighbourhood,-16.492092,-68.177869,El Alto,La Paz
+node/4575936194,Germán Busch 1-1-3,neighbourhood,-16.468193,-68.185288,El Alto,La Paz
+node/4575936195,Los Andes,neighbourhood,-16.493374,-68.188962,El Alto,La Paz
+node/4575936196,Santa Rosa de Lima,neighbourhood,-16.454736,-68.168051,El Alto,La Paz
+node/4575936197,Alto Lima 2ª Sección,neighbourhood,-16.482566,-68.176496,El Alto,La Paz
+node/4575936198,16 de Julio 3ª Sección,neighbourhood,-16.496351,-68.177526,El Alto,La Paz
+node/4575936199,Alto Lima 1ª Sección,neighbourhood,-16.481126,-68.171132,El Alto,La Paz
+node/4575936200,Mercurio,neighbourhood,-16.465363,-68.18304,El Alto,La Paz
+node/4575936201,Germán Busch 1-1-2,neighbourhood,-16.461254,-68.177794,El Alto,La Paz
+node/4575936202,Manuel Rigoberto Paredes,neighbourhood,-16.466601,-68.211711,El Alto,La Paz
+node/4575936203,Germán Busch Oeste,neighbourhood,-16.473574,-68.180015,El Alto,La Paz
+node/4575936204,Atalaya,neighbourhood,-16.458655,-68.17081,El Alto,La Paz
+node/4575936205,Ballivián 2ª Sección,neighbourhood,-16.490261,-68.185444,El Alto,La Paz
+node/4575936206,Remedios,neighbourhood,-16.462318,-68.168578,El Alto,La Paz
+node/4575936207,Alto Lima 4ª Sección,neighbourhood,-16.461651,-68.166003,El Alto,La Paz
+node/4575936208,Villa Ingavi,neighbourhood,-16.470282,-68.180101,El Alto,La Paz
+node/4575938739,Tunari 3ª Sección,neighbourhood,-16.500281,-68.199155,El Alto,La Paz
+node/4575938740,Tunari 4ª Sección,neighbourhood,-16.498265,-68.203898,El Alto,La Paz
+node/4575938741,Urbanización AASANA Loreto,neighbourhood,-16.501472,-68.189167,El Alto,La Paz
+node/4575938742,Tunari 2ª Sección,neighbourhood,-16.495282,-68.200078,El Alto,La Paz
+node/4575938743,Tunari 1ª Sección,neighbourhood,-16.496683,-68.198791,El Alto,La Paz
+node/4576111651,Urbanización Vida Nueva,neighbourhood,-17.826785,-62.94432,Cotoca,Santa Cruz
+node/4576249721,Tunari FAB,neighbourhood,-16.500217,-68.192443,El Alto,La Paz
+node/4576255066,Villa Alemania,neighbourhood,-16.519885,-68.203536,El Alto,La Paz
+node/4576263976,Calama,neighbourhood,-16.522127,-68.197166,El Alto,La Paz
+node/4576263977,Unión Achiri,neighbourhood,-16.519909,-68.195157,El Alto,La Paz
+node/4576263978,Luis Espinal,neighbourhood,-16.517331,-68.19851,El Alto,La Paz
+node/4576354369,Loza Charapaqui,neighbourhood,-16.524298,-68.192136,El Alto,La Paz
+node/4576354370,San Juan,neighbourhood,-16.523722,-68.195205,El Alto,La Paz
+node/4576354371,San Pablo,neighbourhood,-16.5251,-68.193595,El Alto,La Paz
+node/4576354372,Loza Vascal,neighbourhood,-16.522858,-68.193595,El Alto,La Paz
+node/4576354373,San Luis Tasa,neighbourhood,-16.527528,-68.196428,El Alto,La Paz
+node/4576354374,Illimani,neighbourhood,-16.526643,-68.194668,El Alto,La Paz
+node/4576354375,Antofagasta,neighbourhood,-16.524607,-68.196664,El Alto,La Paz
+node/4576354376,San José de Charapaqui,neighbourhood,-16.52582,-68.190741,El Alto,La Paz
+node/4576463294,Alto de Alianza,neighbourhood,-16.522323,-68.187995,El Alto,La Paz
+node/4578251202,San Pedro,neighbourhood,-16.518103,-68.186111,El Alto,La Paz
+node/4578251203,2 de Abril,neighbourhood,-16.519693,-68.185344,El Alto,La Paz
+node/4578251204,La Primera,neighbourhood,-16.519348,-68.183129,El Alto,La Paz
+node/4578305382,24 de Junio,neighbourhood,-16.53238,-68.204458,El Alto,La Paz
+node/4578305383,Cosmos 77,neighbourhood,-16.529048,-68.201819,El Alto,La Paz
+node/4578305384,San Nicolás,neighbourhood,-16.534149,-68.205574,El Alto,La Paz
+node/4578305385,1º de Mayo,neighbourhood,-16.535753,-68.200542,El Alto,La Paz
+node/4578305386,San Luis Zongo,neighbourhood,-16.529963,-68.202956,El Alto,La Paz
+node/4578305387,Nueva Jerusalén Sud,neighbourhood,-16.530734,-68.207108,El Alto,La Paz
+node/4578305388,Juliana,neighbourhood,-16.532688,-68.198042,El Alto,La Paz
+node/4578307589,Esther,neighbourhood,-16.529459,-68.205037,El Alto,La Paz
+node/4578307590,Cosmos 78,neighbourhood,-16.528112,-68.200445,El Alto,La Paz
+node/4578307591,Inti,neighbourhood,-16.529747,-68.206314,El Alto,La Paz
+node/4578315608,El Paraíso,neighbourhood,-16.525323,-68.214698,El Alto,La Paz
+node/4578315609,Bartolina Sisa,neighbourhood,-16.526935,-68.212625,El Alto,La Paz
+node/4578315610,"Cosmos 79 UV ""F""",neighbourhood,-16.535671,-68.224177,El Alto,La Paz
+node/4578315611,"Cosmos 79 UV ""H""",neighbourhood,-16.538016,-68.228297,El Alto,La Paz
+node/4578315612,"Cosmos 79 UV ""C""",neighbourhood,-16.538749,-68.234635,El Alto,La Paz
+node/4578315613,"Cosmos 79 UV ""G""",neighbourhood,-16.531516,-68.217719,El Alto,La Paz
+node/4578315614,Ayacucho,neighbourhood,-16.531166,-68.209093,El Alto,La Paz
+node/4578315615,Candelaria,neighbourhood,-16.529039,-68.210348,El Alto,La Paz
+node/4578315616,Cosmos 79 UV E,neighbourhood,-16.528245,-68.225358,El Alto,La Paz
+node/4578315617,"Cosmos 79 UV ""A""",neighbourhood,-16.528101,-68.234177,El Alto,La Paz
+node/4578315618,"Cosmos 79 UV ""D""",neighbourhood,-16.524131,-68.223233,El Alto,La Paz
+node/4578315619,"Cosmos 79 UV ""B""",neighbourhood,-16.532791,-68.231087,El Alto,La Paz
+node/4578518163,Pacajes,neighbourhood,-16.528663,-68.186839,El Alto,La Paz
+node/4578518164,"Bolívar ""F""",neighbourhood,-16.52333,-68.182248,El Alto,La Paz
+node/4578518165,"Villa Dolores ""F""",neighbourhood,-16.527279,-68.188256,El Alto,La Paz
+node/4578522000,16 de Julio 1ª Sección,neighbourhood,-16.499883,-68.168628,El Alto,La Paz
+node/4578522001,Bolívar B,neighbourhood,-16.517878,-68.171455,El Alto,La Paz
+node/4578522002,Bolívar A,neighbourhood,-16.510102,-68.165533,El Alto,La Paz
+node/4578522003,Ampliación Ferroviaria 2da. Sección,neighbourhood,-16.503495,-68.164245,El Alto,La Paz
+node/4578522004,Bolívar C,neighbourhood,-16.517693,-68.17697,El Alto,La Paz
+node/4578522005,12 de Octubre,neighbourhood,-16.512077,-68.162872,El Alto,La Paz
+node/4578527198,16 de Julio 2ª Sección,neighbourhood,-16.49498,-68.170404,El Alto,La Paz
+node/4578527199,Tejada Rectangular,neighbourhood,-16.518475,-68.154611,El Alto,La Paz
+node/4578527200,Alto Chamoco Chico,neighbourhood,-16.508209,-68.155641,El Alto,La Paz
+node/4578527201,Tejada Alpacoma,neighbourhood,-16.52981,-68.148946,El Alto,La Paz
+node/4578527202,Tejada Triangular,neighbourhood,-16.524707,-68.160425,El Alto,La Paz
+node/4578527203,Villa Dolores,neighbourhood,-16.513784,-68.158194,El Alto,La Paz
+node/4578530613,Exaltación 2ª Sección,neighbourhood,-16.535055,-68.155383,El Alto,La Paz
+node/4578530614,Tejada Alpacoma Bajo,neighbourhood,-16.54102,-68.150641,El Alto,La Paz
+node/4578530615,Exaltación 3ª Sección,neighbourhood,-16.539375,-68.160083,El Alto,La Paz
+node/4578530616,Exaltación 1ª Sección,neighbourhood,-16.534109,-68.160962,El Alto,La Paz
+node/4578530617,Santa Rosa,neighbourhood,-16.537277,-68.167228,El Alto,La Paz
+node/4578530618,Santiago I,neighbourhood,-16.521952,-68.164417,El Alto,La Paz
+node/4578533963,Rosas Pampa,neighbourhood,-16.540877,-68.172314,El Alto,La Paz
+node/4578533964,Pucarani,neighbourhood,-16.560047,-68.18772,El Alto,La Paz
+node/4578533965,Los Pinos Pucarani,neighbourhood,-16.563769,-68.192784,El Alto,La Paz
+node/4578533966,Rosas Pampa Industrial,neighbourhood,-16.550092,-68.180124,El Alto,La Paz
+node/4578533967,Arco Iris,neighbourhood,-16.547808,-68.16858,Achocalla,La Paz
+node/4578533968,Panorámica,neighbourhood,-16.568561,-68.183772,El Alto,La Paz
+node/4578533969,San Miguel de Pucarani,neighbourhood,-16.566505,-68.189158,El Alto,La Paz
+node/4578538215,General Pando,neighbourhood,-16.570844,-68.191776,El Alto,La Paz
+node/4578538216,San Juan Kenko,neighbourhood,-16.566176,-68.193235,El Alto,La Paz
+node/4578538217,Avaroa Senk,neighbourhood,-16.565209,-68.196389,El Alto,La Paz
+node/4578538218,Cumaravi,neighbourhood,-16.57323,-68.201389,El Alto,La Paz
+node/4578538219,ASCINALSS,neighbourhood,-16.567645,-68.198843,El Alto,La Paz
+node/4578538220,18 de Mayo Confivag,neighbourhood,-16.565209,-68.19463,El Alto,La Paz
+node/4578538221,Cooperativa El Tejar,neighbourhood,-16.571564,-68.196883,El Alto,La Paz
+node/4578538222,Virgen del Carmen,neighbourhood,-16.573394,-68.195402,El Alto,La Paz
+node/4578542998,Gran Poder,neighbourhood,-16.557907,-68.193449,El Alto,La Paz
+node/4578542999,6 de Junio,neighbourhood,-16.554192,-68.203516,El Alto,La Paz
+node/4578543000,Oro Negro,neighbourhood,-16.55618,-68.195059,El Alto,La Paz
+node/4578543002,El Kenko,neighbourhood,-16.559676,-68.193299,El Alto,La Paz
+node/4578543003,Santa Isabel,neighbourhood,-16.556673,-68.199822,El Alto,La Paz
+node/4578543004,Las Delicias II,neighbourhood,-16.55762,-68.199007,El Alto,La Paz
+node/4578543005,Khantati,neighbourhood,-16.575554,-68.202547,El Alto,La Paz
+node/4578543006,Barrio Lindo,neighbourhood,-16.558689,-68.197505,El Alto,La Paz
+node/4578545197,21 de Diciembre,neighbourhood,-16.550421,-68.187259,El Alto,La Paz
+node/4578545198,Milluni,neighbourhood,-16.553958,-68.191518,El Alto,La Paz
+node/4578545199,Las Delicias,neighbourhood,-16.553979,-68.199865,El Alto,La Paz
+node/4578545200,Aroma,neighbourhood,-16.555254,-68.19096,El Alto,La Paz
+node/4578545201,Wara,neighbourhood,-16.551725,-68.186453,El Alto,La Paz
+node/4578545202,Cupilupaca,neighbourhood,-16.552066,-68.1939,El Alto,La Paz
+node/4578545872,Bolívar D,neighbourhood,-16.526148,-68.178107,El Alto,La Paz
+node/4578545874,Bolívar E,neighbourhood,-16.530921,-68.174888,El Alto,La Paz
+node/4580127616,2 de Febrero,neighbourhood,-16.519865,-68.216331,El Alto,La Paz
+node/4580127617,El Paraíso II,neighbourhood,-16.521861,-68.218519,El Alto,La Paz
+node/4580140153,Jardín,neighbourhood,-16.523536,-68.204743,El Alto,La Paz
+node/4580140154,Villa Adela Yunguyo,neighbourhood,-16.516662,-68.217176,El Alto,La Paz
+node/4580140155,Villa Adela,neighbourhood,-16.523002,-68.210408,El Alto,La Paz
+node/4580142239,10 de Febrero,neighbourhood,-16.52471,-68.206353,El Alto,La Paz
+node/4580142240,Santa Ana,neighbourhood,-16.527096,-68.207211,El Alto,La Paz
+node/4580142241,AMIG Chaco,neighbourhood,-16.525944,-68.204164,El Alto,La Paz
+node/4580606852,San José de Charapaqui,neighbourhood,-16.538755,-68.214627,El Alto,La Paz
+node/4580606853,Charapaqui Municipal,neighbourhood,-16.54036,-68.209434,El Alto,La Paz
+node/4580606854,Jaime Paz Zamora,neighbourhood,-16.534363,-68.215636,El Alto,La Paz
+node/4580606855,Las Kiswaras,neighbourhood,-16.54292,-68.23087,El Alto,La Paz
+node/4580606856,Marcelina,neighbourhood,-16.535176,-68.214981,El Alto,La Paz
+node/4580606857,1º de Marzo Norte,neighbourhood,-16.537871,-68.218658,El Alto,La Paz
+node/4580606858,San Agustín,neighbourhood,-16.538755,-68.223006,El Alto,La Paz
+node/4580606859,Natividad,neighbourhood,-16.540215,-68.217599,El Alto,La Paz
+node/4580606860,Las Rosas,neighbourhood,-16.544227,-68.222738,El Alto,La Paz
+node/4580606861,Santa Lucía,neighbourhood,-16.542612,-68.223038,El Alto,La Paz
+node/4580606862,Eugenio,neighbourhood,-16.543352,-68.218801,El Alto,La Paz
+node/4580606863,Jesús de Nazareth,neighbourhood,-16.541761,-68.221164,El Alto,La Paz
+node/4580606864,San Salvador,neighbourhood,-16.544114,-68.234239,El Alto,La Paz
+node/4580606865,Loza,neighbourhood,-16.544648,-68.223704,El Alto,La Paz
+node/4580606866,1º de Marzo Sur,neighbourhood,-16.539526,-68.221408,El Alto,La Paz
+node/4580606867,Romero Pampa,neighbourhood,-16.543013,-68.209027,El Alto,La Paz
+node/4580606868,Illampu,neighbourhood,-16.537562,-68.211677,El Alto,La Paz
+node/4580608227,Los Pocitos,neighbourhood,-16.54761,-68.221729,El Alto,La Paz
+node/4580608228,Mururata,neighbourhood,-16.545749,-68.211784,El Alto,La Paz
+node/4580608229,Charapaqui II,neighbourhood,-16.546798,-68.212116,El Alto,La Paz
+node/4580608230,Cruz del Sur,neighbourhood,-16.548515,-68.219863,El Alto,La Paz
+node/4580608231,Charapaqui I,neighbourhood,-16.54461,-68.210314,El Alto,La Paz
+node/4580608232,Ingavi Pampa,neighbourhood,-16.548988,-68.21659,El Alto,La Paz
+node/4580608233,3 de Mayo,neighbourhood,-16.548495,-68.213071,El Alto,La Paz
+node/4580608234,Sajama,neighbourhood,-16.548412,-68.215442,El Alto,La Paz
+node/4580611654,América,neighbourhood,-16.548958,-68.229218,El Alto,La Paz
+node/4580611655,Villa Merced A,neighbourhood,-16.558121,-68.207299,El Alto,La Paz
+node/4580611656,Villa Merced F,neighbourhood,-16.570831,-68.207643,El Alto,La Paz
+node/4580611657,Villa Merced I,neighbourhood,-16.561905,-68.202793,El Alto,La Paz
+node/4580611658,Nuevo Amanecer Mercedes,neighbourhood,-16.569762,-68.22159,El Alto,La Paz
+node/4580611659,Alto Chijini,quarter,-16.556362,-68.222819,El Alto,La Paz
+node/4580611660,Villa Merced B,neighbourhood,-16.56127,-68.210313,El Alto,La Paz
+node/4580611661,Villa Mercedes C,neighbourhood,-16.564332,-68.214724,El Alto,La Paz
+node/4580611662,Villa Merced G,neighbourhood,-16.567952,-68.203866,El Alto,La Paz
+node/4580611663,Villa Merced H,neighbourhood,-16.563697,-68.199802,El Alto,La Paz
+node/4580611664,San Martín de Porres,neighbourhood,-16.564784,-68.222405,El Alto,La Paz
+node/4580611665,Villa Merced E,neighbourhood,-16.567623,-68.211505,El Alto,La Paz
+node/4580611666,Villa Merced D,neighbourhood,-16.568939,-68.216311,El Alto,La Paz
+node/4580611667,Chijini Alto,neighbourhood,-16.549081,-68.233295,El Alto,La Paz
+node/4580617800,Mercedario,neighbourhood,-16.515746,-68.225882,El Alto,La Paz
+node/4580617801,Mercedario 5-2,neighbourhood,-16.532985,-68.246138,El Alto,La Paz
+node/4580617802,Mercedario FONVIS,neighbourhood,-16.525077,-68.23322,El Alto,La Paz
+node/4580617803,San Felipe de Seque,neighbourhood,-16.515129,-68.241589,El Alto,La Paz
+node/4580617804,Bautista Saavedra,neighbourhood,-16.487149,-68.236868,El Alto,La Paz
+node/4580617805,Libertad,neighbourhood,-16.514456,-68.220353,El Alto,La Paz
+node/4580617806,Puerto Camacho,neighbourhood,-16.492085,-68.238632,El Alto,La Paz
+node/4580617807,Mercedario 5-1,neighbourhood,-16.527596,-68.243005,El Alto,La Paz
+node/4580617808,Mercedario 7,neighbourhood,-16.534466,-68.241031,El Alto,La Paz
+node/4580620721,El Porvenir I,neighbourhood,-16.473321,-68.253219,El Alto,La Paz
+node/4580620722,El Progreso Jichusirca,neighbourhood,-16.478219,-68.252446,El Alto,La Paz
+node/4583084857,César Augusto,neighbourhood,-16.535699,-68.209601,El Alto,La Paz
+node/4583084859,San Luis II Charapaqui,neighbourhood,-16.532717,-68.211221,El Alto,La Paz
+node/4583087417,San Luis Pampa,neighbourhood,-16.540378,-68.202628,El Alto,La Paz
+node/4583087418,Amor de Dios,neighbourhood,-16.540986,-68.205659,El Alto,La Paz
+node/4584667757,Villazón,neighbourhood,-16.538889,-68.190364,El Alto,La Paz
+node/4584667758,Bolívar Municipal,neighbourhood,-16.536534,-68.188818,El Alto,La Paz
+node/4584667759,Jankho Kalani,neighbourhood,-16.547138,-68.200298,El Alto,La Paz
+node/4584667760,Asunción de San Pedro,neighbourhood,-16.544422,-68.197305,El Alto,La Paz
+node/4584667761,Beneméritos,neighbourhood,-16.545873,-68.199075,El Alto,La Paz
+node/4584667762,El Porvenir,neighbourhood,-16.540885,-68.192391,El Alto,La Paz
+node/4584667763,Concepción,neighbourhood,-16.542921,-68.194419,El Alto,La Paz
+node/4584669488,Horizontes CONVIFAG,neighbourhood,-16.545718,-68.189709,El Alto,La Paz
+node/4584669489,Copacabana,neighbourhood,-16.540236,-68.186941,El Alto,La Paz
+node/4584669490,Corazón de Jesús,neighbourhood,-16.54782,-68.189742,El Alto,La Paz
+node/4584669491,Nuevos Horizontes 3,neighbourhood,-16.54396,-68.19031,El Alto,La Paz
+node/4584669592,Litoral,neighbourhood,-16.549081,-68.188175,El Alto,La Paz
+node/4584674435,Nuevos Horizontes 2,neighbourhood,-16.545934,-68.187145,El Alto,La Paz
+node/4584674436,Pedro Murillo Sud,neighbourhood,-16.548485,-68.183883,El Alto,La Paz
+node/4584680768,Victoria,neighbourhood,-16.544772,-68.180536,El Alto,La Paz
+node/4584680769,Nuevos Horizontes,neighbourhood,-16.541748,-68.183615,El Alto,La Paz
+node/4584681642,Primavera,neighbourhood,-16.538632,-68.196157,El Alto,La Paz
+node/4585892823,7 de Septiembre,neighbourhood,-16.547406,-68.204552,El Alto,La Paz
+node/4585904426,Miguelito,neighbourhood,-16.544171,-68.202263,El Alto,La Paz
+node/4585904427,Los Sauces,neighbourhood,-16.544933,-68.202574,El Alto,La Paz
+node/4590186019,San Luis Senkata,neighbourhood,-16.587104,-68.181317,El Alto,La Paz
+node/4590186020,6 de Agosto Senkata,neighbourhood,-16.587754,-68.179951,El Alto,La Paz
+node/4590186021,Florida Senkata,neighbourhood,-16.587001,-68.175781,El Alto,La Paz
+node/4590186022,Atipiris,neighbourhood,-16.59136,-68.179687,El Alto,La Paz
+node/4590186023,Los Pinos Senkata,neighbourhood,-16.586157,-68.179129,El Alto,La Paz
+node/4590186024,San Jorge Senkata,neighbourhood,-16.588646,-68.175867,El Alto,La Paz
+node/4590186025,Andino,neighbourhood,-16.585314,-68.180867,El Alto,La Paz
+node/4590192762,San Miguel Senkata,neighbourhood,-16.583196,-68.177541,El Alto,La Paz
+node/4590192763,Mirador Atiripis,neighbourhood,-16.582312,-68.17621,El Alto,La Paz
+node/4590192764,Virgen de Copacabana,neighbourhood,-16.580687,-68.179729,El Alto,La Paz
+node/4590192765,18 de Diciembre Senkata,neighbourhood,-16.585355,-68.176318,El Alto,La Paz
+node/4590192766,25 de Julio,neighbourhood,-16.582003,-68.182476,El Alto,La Paz
+node/4590192767,Virgen de Urkupiña,neighbourhood,-16.586384,-68.173271,El Alto,La Paz
+node/4590214762,La Modelo,neighbourhood,-16.625309,-68.180159,El Alto,La Paz
+node/4590214763,14 de Septiembre,neighbourhood,-16.610052,-68.175331,El Alto,La Paz
+node/4590214764,Ventilla I,neighbourhood,-16.613865,-68.170685,El Alto,La Paz
+node/4590214765,Luis Espinal Nuevo,neighbourhood,-16.613712,-68.178099,El Alto,La Paz
+node/4590214766,Junthuma,neighbourhood,-16.595635,-68.179671,El Alto,La Paz
+node/4590214767,Alonso de Mendoza,neighbourhood,-16.616098,-68.179408,El Alto,La Paz
+node/4590214768,Junthuma Tarapacá,quarter,-16.612147,-68.188501,El Alto,La Paz
+node/4590214769,Topater,neighbourhood,-16.593273,-68.186296,El Alto,La Paz
+node/4590214770,Urbanización 31 de Octubre,neighbourhood,-16.620313,-68.187368,El Alto,La Paz
+node/4590216088,27 de Mayo Senkata,neighbourhood,-16.600279,-68.190486,El Alto,La Paz
+node/4590216489,San Sebastián Sección II,neighbourhood,-16.598599,-68.192904,El Alto,La Paz
+node/4590216490,Urbanización San Silvestre,neighbourhood,-16.605858,-68.185266,El Alto,La Paz
+node/4590216491,Inti Raymi,neighbourhood,-16.604007,-68.194385,El Alto,La Paz
+node/4590216492,San Pedro - San Pablo,neighbourhood,-16.593787,-68.188913,El Alto,La Paz
+node/4590219012,Ingavi B,neighbourhood,-16.593026,-68.19387,El Alto,La Paz
+node/4590219013,Senkata 79,neighbourhood,-16.591725,-68.191534,El Alto,La Paz
+node/4590219014,Chijimarca,neighbourhood,-16.589098,-68.196638,El Alto,La Paz
+node/4590219015,San Francisco II,neighbourhood,-16.592512,-68.195544,El Alto,La Paz
+node/4590219016,Juancito Pinto,neighbourhood,-16.589966,-68.190278,El Alto,La Paz
+node/4590219017,Las Nieves,neighbourhood,-16.60374,-68.197861,El Alto,La Paz
+node/4590219018,Cristal,neighbourhood,-16.593766,-68.201767,El Alto,La Paz
+node/4590219019,Cristal II,neighbourhood,-16.601395,-68.199556,El Alto,La Paz
+node/4590219020,Antofagasta Senkata,neighbourhood,-16.588687,-68.186939,El Alto,La Paz
+node/4590219021,San Miguel Patasirca,neighbourhood,-16.596871,-68.195093,El Alto,La Paz
+node/4590219022,Urbanización San Carlos,neighbourhood,-16.59171,-68.204449,El Alto,La Paz
+node/4590220823,Anexo 16 de Noviembre,neighbourhood,-16.585417,-68.192089,El Alto,La Paz
+node/4590220824,Urbanización Encarnación,neighbourhood,-16.589695,-68.207217,El Alto,La Paz
+node/4590220825,Apóstol Santiago,neighbourhood,-16.581345,-68.195394,El Alto,La Paz
+node/4590220826,16 de Noviembre,neighbourhood,-16.582744,-68.193355,El Alto,La Paz
+node/4590221857,Unificada Potosí,neighbourhood,-16.579047,-68.197524,El Alto,La Paz
+node/4590221858,Polonia,neighbourhood,-16.585211,-68.190501,El Alto,La Paz
+node/4590221859,Litoral Senkata,neighbourhood,-16.580337,-68.186896,El Alto,La Paz
+node/4590221860,San Pedro II Senkata,neighbourhood,-16.584965,-68.187197,El Alto,La Paz
+node/4590221861,San Pedro Senkata,neighbourhood,-16.586651,-68.188506,El Alto,La Paz
+node/4590221862,Senkata Pucarani,neighbourhood,-16.582744,-68.188677,El Alto,La Paz
+node/4654656459,Irpavi II,neighbourhood,-16.500652,-68.082941,Nuestra Señora de La Paz,La Paz
+node/4654656460,El Vergel,neighbourhood,-16.507503,-68.084336,Nuestra Señora de La Paz,La Paz
+node/4654656461,Peña Azul,neighbourhood,-16.510897,-68.082608,Nuestra Señora de La Paz,La Paz
+node/4654656462,Urbanización Bella,neighbourhood,-16.510856,-68.086567,Nuestra Señora de La Paz,La Paz
+node/4654656463,Caliri,neighbourhood,-16.512071,-68.089103,Nuestra Señora de La Paz,La Paz
+node/4654656464,Urbanización Virgen de las Nieves,neighbourhood,-16.519116,-68.082451,Nuestra Señora de La Paz,La Paz
+node/4654656465,Los Claveles,neighbourhood,-16.518715,-68.079765,Nuestra Señora de La Paz,La Paz
+node/4654656466,Alto Irpavi,neighbourhood,-16.522993,-68.080559,Nuestra Señora de La Paz,La Paz
+node/4654656467,Irpavi Bajo,neighbourhood,-16.525195,-68.085108,Nuestra Señora de La Paz,La Paz
+node/4654656468,Koani,neighbourhood,-16.531633,-68.079572,Nuestra Señora de La Paz,La Paz
+node/4654656469,La Glorieta,neighbourhood,-16.548747,-68.060775,Nuestra Señora de La Paz,La Paz
+node/4654656470,Santa Fe de Khessini,neighbourhood,-16.530173,-68.047793,Nuestra Señora de La Paz,La Paz
+node/4654656472,Rosas de Wilacota,neighbourhood,-16.527643,-68.036764,Nuestra Señora de La Paz,La Paz
+node/4654656473,Ovejuyo,suburb,-16.535418,-68.03884,Nuestra Señora de La Paz,La Paz
+node/4654656474,Virgen de la Merced,neighbourhood,-16.536081,-68.04118,Nuestra Señora de La Paz,La Paz
+node/4654656475,Kupillani,neighbourhood,-16.539861,-68.043821,Nuestra Señora de La Paz,La Paz
+node/4654656476,Kokeni,neighbourhood,-16.535089,-68.045969,Nuestra Señora de La Paz,La Paz
+node/4654656477,Pedregal,neighbourhood,-16.546999,-68.052087,Nuestra Señora de La Paz,La Paz
+node/4654656478,Los Almedros,neighbourhood,-16.546032,-68.055883,Nuestra Señora de La Paz,La Paz
+node/4654656479,Los Pinos,neighbourhood,-16.543029,-68.074122,Nuestra Señora de La Paz,La Paz
+node/4654656480,Urbanización S. Pareamo,neighbourhood,-16.542991,-68.0656,Nuestra Señora de La Paz,La Paz
+node/4654656481,Los Geranios,neighbourhood,-16.547184,-68.062706,Nuestra Señora de La Paz,La Paz
+node/4654656482,San Juan de Hualapata,neighbourhood,-16.548912,-68.063135,Nuestra Señora de La Paz,La Paz
+node/4654656483,Los Olivos,neighbourhood,-16.546423,-68.064358,Nuestra Señora de La Paz,La Paz
+node/4654656484,El Periodista,neighbourhood,-16.546162,-68.066487,Nuestra Señora de La Paz,La Paz
+node/4654656485,Serranías de Calacoto,neighbourhood,-16.546753,-68.068545,Nuestra Señora de La Paz,La Paz
+node/4654656486,Lomas de Auquisamaña,neighbourhood,-16.54776,-68.071246,Nuestra Señora de La Paz,La Paz
+node/4654656487,Reyes Carvajal,neighbourhood,-16.542689,-68.099329,Nuestra Señora de La Paz,La Paz
+node/4654656488,Bajo Seguencoma,neighbourhood,-16.541075,-68.096481,Nuestra Señora de La Paz,La Paz
+node/4654657089,Auquisamaña,neighbourhood,-16.54776,-68.076031,Nuestra Señora de La Paz,La Paz
+node/4654657090,Virgen de Copacabana,neighbourhood,-16.546012,-68.099206,Nuestra Señora de La Paz,La Paz
+node/4654657091,Gramadal,neighbourhood,-16.548871,-68.094657,Nuestra Señora de La Paz,La Paz
+node/4654657092,Amor de Dios,neighbourhood,-16.551051,-68.092811,Nuestra Señora de La Paz,La Paz
+node/4654657093,La Rinconada,neighbourhood,-16.55204,-68.086478,Nuestra Señora de La Paz,La Paz
+node/4654657094,Los Sauces,neighbourhood,-16.553795,-68.081882,Nuestra Señora de La Paz,La Paz
+node/4654657095,Valle de Aranjuez,neighbourhood,-16.559176,-68.099742,Nuestra Señora de La Paz,La Paz
+node/4654657096,Providencia,neighbourhood,-16.562446,-68.098626,Nuestra Señora de La Paz,La Paz
+node/4654657097,Nazareno,neighbourhood,-16.559666,-68.092732,Nuestra Señora de La Paz,La Paz
+node/4654657098,El Porvenir,neighbourhood,-16.535871,-68.071268,Nuestra Señora de La Paz,La Paz
+node/4654657099,San Miguel,neighbourhood,-16.542063,-68.078928,Nuestra Señora de La Paz,La Paz
+node/4654657101,Huantaqui 2,neighbourhood,-16.522978,-68.058189,Nuestra Señora de La Paz,La Paz
+node/4661403957,Huayna Potosi 2ª Sección,neighbourhood,-16.478313,-68.192223,El Alto,La Paz
+node/4661403958,Huayna Potosi 3ª Sección,neighbourhood,-16.475041,-68.189326,El Alto,La Paz
+node/4661403959,Huayna Potosí Anexo,neighbourhood,-16.473251,-68.195162,El Alto,La Paz
+node/4710464629,Villa Obrajes,suburb,-17.405668,-66.01597,Sacaba,Cochabamba
+node/4712237728,Churu Rancho,neighbourhood,-17.084355,-65.999679,Colomi,Cochabamba
+node/4712237729,Wasa Rancho,neighbourhood,-17.083953,-66.001523,Colomi,Cochabamba
+node/4712237730,Pucara,neighbourhood,-17.080871,-65.996089,Colomi,Cochabamba
+node/4747675227,Barrio Venezuela,neighbourhood,-17.778426,-63.124774,Santa Cruz de la Sierra,Santa Cruz
+node/4753621616,Encanto Pampa,neighbourhood,-17.320707,-66.224131,Tiquipaya,Cochabamba
+node/4775851986,Isla Verde,neighbourhood,-16.565817,-68.11405,Achocalla,La Paz
+node/4792470395,Trojes,neighbourhood,-17.345196,-66.204069,Tiquipaya,Cochabamba
+node/4797543937,San José Kami,neighbourhood,-17.365622,-66.234161,Colcapirhua,Cochabamba
+node/4797543938,Collpapampa Don Bosco,neighbourhood,-17.360751,-66.240928,Colcapirhua,Cochabamba
+node/4797543939,San José Reducto,neighbourhood,-17.374439,-66.232632,Colcapirhua,Cochabamba
+node/4797543941,Kanaudt,neighbourhood,-17.372322,-66.213883,Colcapirhua,Cochabamba
+node/4797543942,Willcataco,neighbourhood,-17.3748,-66.246456,Colcapirhua,Cochabamba
+node/4797543943,Callajchullpa,neighbourhood,-17.353275,-66.243895,Tiquipaya,Cochabamba
+node/4797543944,Cielo Mocko,neighbourhood,-17.375493,-66.239633,Colcapirhua,Cochabamba
+node/4797543945,Capacachi Norte,neighbourhood,-17.372324,-66.223187,Colcapirhua,Cochabamba
+node/4797543946,Villa Rosedal Dios es Amor,neighbourhood,-17.361616,-66.249026,Colcapirhua,Cochabamba
+node/4797543947,Taramocko,neighbourhood,-17.356778,-66.247352,Colcapirhua,Cochabamba
+node/4797543948,Cuatro Esquinas,neighbourhood,-17.358285,-66.230509,Tiquipaya,Cochabamba
+node/4797543949,Collpapampa,neighbourhood,-17.365645,-66.241947,Colcapirhua,Cochabamba
+node/4797605517,23 de Marzo,neighbourhood,-17.367328,-66.23155,Colcapirhua,Cochabamba
+node/4815878528,Torrecillas,neighbourhood,-21.551489,-64.672968,Tarija,Tarija
+node/4834828788,Urbanización San Jorge,neighbourhood,-17.629876,-63.160518,Warnes,Santa Cruz
+node/4910892704,Barrio Cupesi,neighbourhood,-17.823674,-63.08422,Santa Cruz de la Sierra,Santa Cruz
+node/4934719691,Lirios,neighbourhood,-17.401046,-66.222134,Colcapirhua,Cochabamba
+node/4934719692,Urbanización La Paz,neighbourhood,-17.400518,-66.219811,Colcapirhua,Cochabamba
+node/4934719693,Oasis,neighbourhood,-17.403754,-66.220266,Colcapirhua,Cochabamba
+node/4934719694,Cucardas,neighbourhood,-17.403355,-66.222101,Colcapirhua,Cochabamba
+node/4934719695,Santa Rosa Catavi,neighbourhood,-17.398121,-66.221891,Colcapirhua,Cochabamba
+node/4934719696,Villa Santa Isabel,neighbourhood,-17.398538,-66.224631,Colcapirhua,Cochabamba
+node/4934719697,Elizabeth Seton,neighbourhood,-17.394161,-66.209326,Colcapirhua,Cochabamba
+node/4934719698,Comercial Cochabamba,neighbourhood,-17.394691,-66.2131,Colcapirhua,Cochabamba
+node/4934719699,Santa Rosa Central,neighbourhood,-17.395028,-66.21675,Colcapirhua,Cochabamba
+node/4934719700,La Pradera,neighbourhood,-17.394611,-66.223137,Colcapirhua,Cochabamba
+node/4934719701,Nueva Jerusalén,neighbourhood,-17.393658,-66.225689,Colcapirhua,Cochabamba
+node/4934719702,Martín Cardenas,neighbourhood,-17.38029,-66.212019,Colcapirhua,Cochabamba
+node/4934719703,Magisterio,neighbourhood,-17.375337,-66.208803,Colcapirhua,Cochabamba
+node/4934719704,Fabril Capacachi,neighbourhood,-17.375534,-66.216904,Colcapirhua,Cochabamba
+node/4934719705,Bartos Coña Coña,neighbourhood,-17.383112,-66.208408,Colcapirhua,Cochabamba
+node/4934719706,Villa San Alfonso,neighbourhood,-17.384473,-66.209688,Colcapirhua,Cochabamba
+node/4934719707,Sausalito,neighbourhood,-17.383187,-66.211469,Colcapirhua,Cochabamba
+node/4934719708,Municipal Coña Coña,neighbourhood,-17.387974,-66.2117,Colcapirhua,Cochabamba
+node/4934719709,Holanda,neighbourhood,-17.389669,-66.216177,Colcapirhua,Cochabamba
+node/4934719710,Huanuni,neighbourhood,-17.389746,-66.218709,Colcapirhua,Cochabamba
+node/4934719711,Morococala,neighbourhood,-17.386878,-66.218352,Colcapirhua,Cochabamba
+node/4934719712,California,neighbourhood,-17.389207,-66.220702,Colcapirhua,Cochabamba
+node/4934719713,Bloques Florida,neighbourhood,-17.390616,-66.224569,Colcapirhua,Cochabamba
+node/4934719714,Florida Norte,neighbourhood,-17.386883,-66.225586,Colcapirhua,Cochabamba
+node/4934719715,Capacachi Central,neighbourhood,-17.38343,-66.222126,Colcapirhua,Cochabamba
+node/4995013433,Paitití,neighbourhood,-17.8329,-63.098132,Santa Cruz de la Sierra,Santa Cruz
+node/4995013434,30 de Enero / Los Pinos,neighbourhood,-17.83196,-63.085536,Santa Cruz de la Sierra,Santa Cruz
+node/4995013435,Melgar,neighbourhood,-17.835331,-63.10238,Santa Cruz de la Sierra,Santa Cruz
+node/5133349201,Yanackacka Pampa 1,neighbourhood,-16.961512,-66.087176,Villa Tunari,Cochabamba
+node/5135933677,Bajo Llojeta,neighbourhood,-16.531114,-68.127671,Nuestra Señora de La Paz,La Paz
+node/5145321873,Alto Pampahasi,neighbourhood,-16.491498,-68.103746,Nuestra Señora de La Paz,La Paz
+node/5145325675,Villa Salomé,neighbourhood,-16.487297,-68.096376,Nuestra Señora de La Paz,La Paz
+node/5211062292,Los Sauces,neighbourhood,-16.488847,-68.079334,Nuestra Señora de La Paz,La Paz
+node/5230125119,Comunidad Ckari Ckari,neighbourhood,-18.655059,-65.72448,Ravelo,Potosí
+node/5230125522,Comunidad Percka,neighbourhood,-18.923832,-65.678002,Ocurí,Potosí
+node/5230125560,Comunidad Chillague,neighbourhood,-18.839623,-65.727972,Ocurí,Potosí
+node/5230553480,Comunidad Kea Kea (Ayllu Phari),neighbourhood,-18.705818,-66.303861,Pocoata,Potosí
+node/5235431022,Urbanización Cataluña,neighbourhood,-17.711565,-63.15601,Santa Cruz de la Sierra,Santa Cruz
+node/5235682099,Urbanización Verde Olivo,neighbourhood,-16.52169,-68.096698,Nuestra Señora de La Paz,La Paz
+node/5236353925,TupaRuete,neighbourhood,-17.801408,-63.071252,Santa Cruz de la Sierra,Santa Cruz
+node/5239857051,El Porvenir,neighbourhood,-17.33106,-63.24093,Montero,Santa Cruz
+node/5244761821,Siripita Qollu,neighbourhood,-17.359397,-66.211599,Tiquipaya,Cochabamba
+node/5258911223,Urbanización Vida Nueva,neighbourhood,-18.380788,-66.980681,Poopó,Oruro
+node/5294896085,Barrio Los Tajibos,neighbourhood,-17.449066,-63.661545,Buena Vista,Santa Cruz
+node/5317836429,Alto Las Delicias,neighbourhood,-16.471618,-68.124602,Nuestra Señora de La Paz,La Paz
+node/5340988226,Hilanderia,neighbourhood,-17.80493,-63.218679,Santa Cruz de la Sierra,Santa Cruz
+node/5368712204,Okosuru,neighbourhood,-17.315727,-66.272617,Quillacollo,Cochabamba
+node/5383912696,Chajrahuasi,neighbourhood,-21.438397,-65.715254,Tupiza,Potosí
+node/5396844627,Barrio Los Olivos,neighbourhood,-21.503813,-64.754247,Tarija,Tarija
+node/5449194022,Barrio San Javier,neighbourhood,-17.766966,-63.133568,Santa Cruz de la Sierra,Santa Cruz
+node/5497267633,Pata Rancho,neighbourhood,-18.064723,-65.91338,Toro Toro,Potosí
+node/5497267649,Ura Rancho,neighbourhood,-18.066171,-65.912334,Toro Toro,Potosí
+node/5509262273,Central,neighbourhood,-10.998506,-66.074967,Riberalta,Beni
+node/5509262274,Flor de Mayo,neighbourhood,-11.000613,-66.079819,Riberalta,Beni
+node/5509262275,18 de Noviembre,neighbourhood,-10.997664,-66.077238,Riberalta,Beni
+node/5509262276,San Antonio,neighbourhood,-11.002989,-66.079434,Riberalta,Beni
+node/5509262277,Pueblo Nuevo,neighbourhood,-11.009596,-66.080592,Riberalta,Beni
+node/5509262278,Unido,neighbourhood,-11.010477,-66.077461,Riberalta,Beni
+node/5509262279,El Cerrito,neighbourhood,-11.016685,-66.079002,Riberalta,Beni
+node/5509262280,1º de Diciembre,neighbourhood,-11.014155,-66.0721,Riberalta,Beni
+node/5509262281,6 de Julio,neighbourhood,-11.010349,-66.069421,Riberalta,Beni
+node/5509262282,El Sol,neighbourhood,-11.011544,-66.063655,Riberalta,Beni
+node/5509262284,El Palmar,neighbourhood,-10.994686,-66.054297,Riberalta,Beni
+node/5509262285,11 de Octubre,neighbourhood,-10.994367,-66.048146,Riberalta,Beni
+node/5509262286,Las Palmeras,neighbourhood,-11.003514,-66.04506,Riberalta,Beni
+node/5525826536,Alto Omereque,neighbourhood,-18.104768,-64.903967,Omereque,Cochabamba
+node/5538924831,Urbanización Arco Iris,neighbourhood,-17.879357,-63.259331,La Guardia,Santa Cruz
+node/5548372364,Integración del Norte,suburb,-17.598165,-63.170898,Warnes,Santa Cruz
+node/5577329781,Maica Norte,neighbourhood,-17.409301,-66.206264,Cochabamba,Cochabamba
+node/5589031763,Judicial,neighbourhood,-17.399891,-66.181085,Cochabamba,Cochabamba
+node/5597285182,Jorge Wilstermann,neighbourhood,-17.414108,-66.168252,Cochabamba,Cochabamba
+node/560196025,Irpavi,quarter,-16.521517,-68.087362,Nuestra Señora de La Paz,La Paz
+node/5604857513,Parque del Niño,neighbourhood,-17.386319,-66.161936,Cochabamba,Cochabamba
+node/5607875039,Los Alamos,neighbourhood,-17.373146,-66.186965,Cochabamba,Cochabamba
+node/561523024,Las Lomas,neighbourhood,-16.524193,-68.137117,Nuestra Señora de La Paz,La Paz
+node/561523027,San Martín,neighbourhood,-16.531894,-68.143847,Nuestra Señora de La Paz,La Paz
+node/561523031,Cotahuma,quarter,-16.5171,-68.141204,Nuestra Señora de La Paz,La Paz
+node/561523034,Gran Poder,neighbourhood,-16.499556,-68.141711,Nuestra Señora de La Paz,La Paz
+node/561523039,Kantutani,neighbourhood,-16.514796,-68.125974,Nuestra Señora de La Paz,La Paz
+node/561523127,Villa Armonía,neighbourhood,-16.505022,-68.108463,Nuestra Señora de La Paz,La Paz
+node/561523130,IV Centenario,neighbourhood,-16.51352,-68.111979,Nuestra Señora de La Paz,La Paz
+node/561523132,Casco Viejo,neighbourhood,-16.497923,-68.132964,Nuestra Señora de La Paz,La Paz
+node/561523134,San Sebastián,neighbourhood,-16.490548,-68.138846,Nuestra Señora de La Paz,La Paz
+node/561523136,San Antonio,neighbourhood,-16.497915,-68.111958,Nuestra Señora de La Paz,La Paz
+node/561523142,Villa de la Cruz,neighbourhood,-16.485539,-68.135618,Nuestra Señora de La Paz,La Paz
+node/561523150,Villa Copacabana,neighbourhood,-16.490741,-68.117862,Nuestra Señora de La Paz,La Paz
+node/561523151,Villa Fátima,neighbourhood,-16.479661,-68.121389,Nuestra Señora de La Paz,La Paz
+node/561523155,Barrio Petrolero,neighbourhood,-16.477708,-68.114295,Nuestra Señora de La Paz,La Paz
+node/561523159,La Merced,neighbourhood,-16.469947,-68.117975,Nuestra Señora de La Paz,La Paz
+node/5622482732,Sidums Norte Plan B,neighbourhood,-17.38109,-66.089983,Sacaba,Cochabamba
+node/564237393,Mallasa,suburb,-16.569345,-68.090183,Nuestra Señora de La Paz,La Paz
+node/564237952,Calacoto,suburb,-16.539199,-68.084193,Nuestra Señora de La Paz,La Paz
+node/568203307,Ciudad Satélite,neighbourhood,-16.524777,-68.151411,El Alto,La Paz
+node/5683224181,Huallatiri,neighbourhood,-17.172771,-68.441395,Minicipio CoroCoro,La Paz
+node/5696835680,Cantumarca,neighbourhood,-19.584991,-65.780125,Potosí,Potosí
+node/5696843938,Papel Pampa,neighbourhood,-17.997289,-67.128341,Oruro,Oruro
+node/5737770978,El Abra,neighbourhood,-17.40124,-66.11151,Sacaba,Cochabamba
+node/5737770979,Arocagua,neighbourhood,-17.37867,-66.113531,Sacaba,Cochabamba
+node/5737770980,Esmeralda,neighbourhood,-17.404363,-66.080881,Sacaba,Cochabamba
+node/5737770981,Huayllani Grande,neighbourhood,-17.390775,-66.068273,Sacaba,Cochabamba
+node/5737772102,Quintanilla,suburb,-17.385315,-66.101995,Sacaba,Cochabamba
+node/5737772104,Puntiti,neighbourhood,-17.390356,-66.095745,Sacaba,Cochabamba
+node/5797542758,Cohana Grande,neighbourhood,-16.368738,-68.653873,Pucarani,La Paz
+node/5797542759,Cumaná Grande,neighbourhood,-16.348143,-68.633856,Puerto Pérez,La Paz
+node/5797572453,San Pedro,neighbourhood,-16.367772,-68.650584,Pucarani,La Paz
+node/581020558,Villa Esperanza,neighbourhood,-16.488969,-68.198084,El Alto,La Paz
+node/5833855554,El Palmar del Oratorio,suburb,-17.881624,-63.15153,Santa Cruz de la Sierra,Santa Cruz
+node/5837188999,Excombatiente,neighbourhood,-17.385972,-66.175903,Cochabamba,Cochabamba
+node/5934917959,Molle Molle,neighbourhood,-17.318338,-66.263636,Quillacollo,Cochabamba
+node/6053221989,Lotes y Servicios,neighbourhood,-16.495864,-68.213948,El Alto,La Paz
+node/612588100,Barrio San Francisco,suburb,-20.032695,-63.52324,Camiri,Santa Cruz
+node/612588330,Barrio Antezana,suburb,-20.038239,-63.526674,Camiri,Santa Cruz
+node/612588331,Barrio Lindo,suburb,-20.026547,-63.523369,Camiri,Santa Cruz
+node/612588332,Barrio Primero de Mayo,suburb,-20.033139,-63.517962,Camiri,Santa Cruz
+node/6188428485,Barrio El Trigal,neighbourhood,-17.861569,-63.214544,Santa Cruz de la Sierra,Santa Cruz
+node/6200559385,10 de Noviembre Tajibos,neighbourhood,-17.487392,-66.184742,Cochabamba,Cochabamba
+node/6289972506,Santiago II,neighbourhood,-16.537233,-68.178876,El Alto,La Paz
+node/6432737965,Estancia Pakollo,neighbourhood,-17.355382,-66.134813,Cochabamba,Cochabamba
+node/6437231095,Chualluma,neighbourhood,-16.497415,-68.159918,Nuestra Señora de La Paz,La Paz
+node/6482125813,OTB Mosoj Rancho,neighbourhood,-17.319975,-66.274102,Quillacollo,Cochabamba
+node/6482125814,Jove Rancho,neighbourhood,-17.315643,-66.257247,Quillacollo,Cochabamba
+node/6563554957,Villa 16 de Julio,neighbourhood,-16.304723,-68.476642,Batallas,La Paz
+node/6685154917,La Fontana Riviera I,neighbourhood,-17.694378,-63.130341,Santa Cruz de la Sierra,Santa Cruz
+node/6770360538,Limanipata,neighbourhood,-16.44002,-68.142903,Nuestra Señora de La Paz,La Paz
+node/6770360539,Alto San Pedro,neighbourhood,-16.444159,-68.152393,Nuestra Señora de La Paz,La Paz
+node/6770360540,Las Nieves,neighbourhood,-16.448819,-68.145009,Nuestra Señora de La Paz,La Paz
+node/6770360541,Caja Ferroviaria,neighbourhood,-16.448758,-68.150456,Nuestra Señora de La Paz,La Paz
+node/6770360542,Alto Ciudadela,neighbourhood,-16.455536,-68.15379,Nuestra Señora de La Paz,La Paz
+node/6770360543,Tangani,neighbourhood,-16.459884,-68.145507,Nuestra Señora de La Paz,La Paz
+node/6770360544,Ciudadela Ferroviaria,neighbourhood,-16.459526,-68.151122,Nuestra Señora de La Paz,La Paz
+node/6770360545,Alto Pura Pura,neighbourhood,-16.461308,-68.159158,Nuestra Señora de La Paz,La Paz
+node/6770360546,Achachicala,neighbourhood,-16.47026,-68.151047,Nuestra Señora de La Paz,La Paz
+node/6770360547,Alto Vino Tinto,neighbourhood,-16.475407,-68.144869,Nuestra Señora de La Paz,La Paz
+node/6770360548,Villa 18 de Mayo,neighbourhood,-16.479306,-68.145472,Nuestra Señora de La Paz,La Paz
+node/6770360549,Vino Tinto,neighbourhood,-16.481392,-68.14028,Nuestra Señora de La Paz,La Paz
+node/6770360550,Pura Pura,neighbourhood,-16.481488,-68.149786,Nuestra Señora de La Paz,La Paz
+node/6770360551,Unión Alianza,neighbourhood,-16.475179,-68.16653,Nuestra Señora de La Paz,La Paz
+node/6770360552,Alto Villa Victoria,neighbourhood,-16.479839,-68.165276,El Alto,La Paz
+node/6770360553,Alto Munaypata,neighbourhood,-16.483844,-68.162909,Nuestra Señora de La Paz,La Paz
+node/6770360554,Rincón La Portada,neighbourhood,-16.486615,-68.169087,Nuestra Señora de La Paz,La Paz
+node/6770360555,Munaypata,neighbourhood,-16.487955,-68.159781,Nuestra Señora de La Paz,La Paz
+node/6770360556,La Portada,neighbourhood,-16.489691,-68.16553,Nuestra Señora de La Paz,La Paz
+node/6770360557,Villa Antofagasta,neighbourhood,-16.492661,-68.167372,Nuestra Señora de La Paz,La Paz
+node/6770360558,Alto Mariscal Santa Cruz,neighbourhood,-16.494655,-68.162878,Nuestra Señora de La Paz,La Paz
+node/6770360559,Mariscal Santa Cruz,neighbourhood,-16.492158,-68.156621,Nuestra Señora de La Paz,La Paz
+node/6770360560,El Tejar,neighbourhood,-16.496696,-68.156398,Nuestra Señora de La Paz,La Paz
+node/6770360561,Challampaya,neighbourhood,-16.495379,-68.151311,Nuestra Señora de La Paz,La Paz
+node/6770360562,Villa Victoria,neighbourhood,-16.490986,-68.151221,Nuestra Señora de La Paz,La Paz
+node/6770360563,14 de Septiembre,neighbourhood,-16.49564,-68.145958,Nuestra Señora de La Paz,La Paz
+node/6770360564,Los Andes,neighbourhood,-16.499041,-68.147521,Nuestra Señora de La Paz,La Paz
+node/6770360565,San Sebastián,neighbourhood,-16.492539,-68.140375,Nuestra Señora de La Paz,La Paz
+node/6770360566,El Rosario,neighbourhood,-16.495935,-68.140248,Nuestra Señora de La Paz,La Paz
+node/6770360567,Central,neighbourhood,-16.495676,-68.133578,Nuestra Señora de La Paz,La Paz
+node/6770360568,Agua de la Vida,neighbourhood,-16.490447,-68.132003,Nuestra Señora de La Paz,La Paz
+node/6770360569,Agua de la Vida Norte,neighbourhood,-16.486195,-68.129472,Nuestra Señora de La Paz,La Paz
+node/6770360570,Challapampa,neighbourhood,-16.486728,-68.142853,Nuestra Señora de La Paz,La Paz
+node/6770360571,Villa Pabón,neighbourhood,-16.49315,-68.128923,Nuestra Señora de La Paz,La Paz
+node/6770360572,San Juan,neighbourhood,-16.492055,-68.125778,Nuestra Señora de La Paz,La Paz
+node/6770360573,Miraflores,quarter,-16.494407,-68.121329,Nuestra Señora de La Paz,La Paz
+node/6770360574,27 de Mayo,neighbourhood,-16.482407,-68.130296,Nuestra Señora de La Paz,La Paz
+node/6770360575,Miraflores Alto,neighbourhood,-16.482271,-68.124804,Nuestra Señora de La Paz,La Paz
+node/6770360576,Santa Rosa,neighbourhood,-16.481289,-68.126177,Nuestra Señora de La Paz,La Paz
+node/6770360577,Cupilupaca,neighbourhood,-16.479638,-68.129278,Nuestra Señora de La Paz,La Paz
+node/6770360578,Pokeni - Chapuma,neighbourhood,-16.477204,-68.12522,Nuestra Señora de La Paz,La Paz
+node/6770360579,Santa Rosa Tiji,neighbourhood,-16.474571,-68.128349,Nuestra Señora de La Paz,La Paz
+node/6770360580,Las Delicias,neighbourhood,-16.473575,-68.12324,Nuestra Señora de La Paz,La Paz
+node/6770360581,Santiago de Lacaya,neighbourhood,-16.468015,-68.132352,Nuestra Señora de La Paz,La Paz
+node/6770360582,Rosasani,neighbourhood,-16.467659,-68.124356,Nuestra Señora de La Paz,La Paz
+node/6770360583,Alto La Merced,neighbourhood,-16.465508,-68.119806,Nuestra Señora de La Paz,La Paz
+node/6770360584,Condorini,neighbourhood,-16.463631,-68.118274,Nuestra Señora de La Paz,La Paz
+node/6770370485,3 de Mayo,neighbourhood,-16.464229,-68.114665,Nuestra Señora de La Paz,La Paz
+node/6770370486,24 de Junio,neighbourhood,-16.478983,-68.109571,Nuestra Señora de La Paz,La Paz
+node/6770370487,Pacasa,neighbourhood,-16.484649,-68.113485,Nuestra Señora de La Paz,La Paz
+node/6770370488,Valle Hermoso,neighbourhood,-16.487891,-68.109348,Nuestra Señora de La Paz,La Paz
+node/6770370489,Escobar Uría,neighbourhood,-16.492214,-68.109571,Nuestra Señora de La Paz,La Paz
+node/6770370490,Valle de las Flores,neighbourhood,-16.498176,-68.097048,Nuestra Señora de La Paz,La Paz
+node/6770370491,Callapa,neighbourhood,-16.501205,-68.091004,Nuestra Señora de La Paz,La Paz
+node/6770370492,Ciudad del Niño,neighbourhood,-16.493556,-68.092961,Nuestra Señora de La Paz,La Paz
+node/6770370493,Primavera,neighbourhood,-16.479613,-68.096541,Nuestra Señora de La Paz,La Paz
+node/6773315693,Rasu Pampa,neighbourhood,-17.072396,-66.007134,Colomi,Cochabamba
+node/6806410412,El Terrado,neighbourhood,-17.804369,-63.099528,Santa Cruz de la Sierra,Santa Cruz
+node/6806430075,Barrio San Juan,neighbourhood,-17.790045,-63.138946,Santa Cruz de la Sierra,Santa Cruz
+node/6816183256,Pampa de la Cruz,neighbourhood,-17.793328,-63.128937,Santa Cruz de la Sierra,Santa Cruz
+node/6816185056,Urbanización Campos del Este,neighbourhood,-17.796652,-63.068673,Santa Cruz de la Sierra,Santa Cruz
+node/6868626271,Barrio El Molino,neighbourhood,-21.532305,-64.736445,Tarija,Tarija
+node/6868626272,Barrio San Roque,neighbourhood,-21.528177,-64.73211,Tarija,Tarija
+node/6868626273,Barrio 4 de Julio,neighbourhood,-21.523791,-64.736565,Tarija,Tarija
+node/6872593604,Barrio La Pampa,neighbourhood,-21.53265,-64.727557,Tarija,Tarija
+node/6872593605,Barrio Las Panosas,neighbourhood,-21.536883,-64.727791,Tarija,Tarija
+node/6872593606,Barrio Fátima,neighbourhood,-21.537716,-64.721092,Tarija,Tarija
+node/6882491024,Villa Dolores F sector Franz Tamayo,neighbourhood,-16.521464,-68.18319,El Alto,La Paz
+node/6882491028,SONATEX,neighbourhood,-16.526602,-68.185047,El Alto,La Paz
+node/6882491029,Caluyo,neighbourhood,-16.53159,-68.192283,El Alto,La Paz
+node/6882699218,Barrio Madrid,neighbourhood,-16.526533,-68.208422,El Alto,La Paz
+node/6882739187,MOCOPOL,neighbourhood,-16.523799,-68.216949,El Alto,La Paz
+node/6882739188,25 de Diciembre,neighbourhood,-16.518801,-68.220462,El Alto,La Paz
+node/6882739189,Mercedario Calama,neighbourhood,-16.520052,-68.230812,El Alto,La Paz
+node/691446483,Zona Norte,neighbourhood,-16.489339,-68.135769,Nuestra Señora de La Paz,La Paz
+node/6949601777,FerroPetrol,neighbourhood,-16.502702,-68.168126,El Alto,La Paz
+node/6996836791,PLAN 175,neighbourhood,-16.526007,-68.149326,El Alto,La Paz
+node/7001702742,PLAN 405,neighbourhood,-16.524242,-68.153417,El Alto,La Paz
+node/7001805591,PLAN 561,neighbourhood,-16.523045,-68.150061,El Alto,La Paz
+node/7001805592,PLAN 97,neighbourhood,-16.520914,-68.153028,El Alto,La Paz
+node/7001805593,PLAN 129,neighbourhood,-16.520365,-68.154193,El Alto,La Paz
+node/7001805594,PLAN 405,neighbourhood,-16.523959,-68.15555,El Alto,La Paz
+node/7001805595,PLAN 361,neighbourhood,-16.527345,-68.156594,El Alto,La Paz
+node/7001805596,PLAN 148,neighbourhood,-16.526335,-68.154107,El Alto,La Paz
+node/7001805597,PLAN 482,neighbourhood,-16.527865,-68.151003,El Alto,La Paz
+node/7001805598,PLAN 482,neighbourhood,-16.532155,-68.151738,El Alto,La Paz
+node/7001805599,PLAN 226,neighbourhood,-16.531326,-68.153683,El Alto,La Paz
+node/7001805600,PLAN 328,neighbourhood,-16.53245,-68.154064,El Alto,La Paz
+node/7001805601,PLAN 220,neighbourhood,-16.529754,-68.155269,El Alto,La Paz
+node/7001805602,PLAN 220,neighbourhood,-16.527561,-68.155794,El Alto,La Paz
+node/7002647445,PLAN 112,neighbourhood,-16.530189,-68.156678,El Alto,La Paz
+node/7002647446,PLAN 220,neighbourhood,-16.53062,-68.156897,El Alto,La Paz
+node/7002647447,"COOP. LITORAL JHON KENNEDY, PLAN 24",neighbourhood,-16.525383,-68.156407,El Alto,La Paz
+node/7061988333,Villa Santa Fe,neighbourhood,-19.56103,-65.78582,Potosí,Potosí
+node/7132236863,Zona Villa Lourdes,neighbourhood,-21.445419,-65.724368,Tupiza,Potosí
+node/7132236864,Zona Central,neighbourhood,-21.444101,-65.720666,Tupiza,Potosí
+node/7132236865,Zona Pueblo Nuevo,neighbourhood,-21.442775,-65.722901,Tupiza,Potosí
+node/7287592445,Larati Baja,neighbourhood,-17.382435,-66.027309,Sacaba,Cochabamba
+node/7301199745,Arcangel San Miguel,neighbourhood,-17.333685,-66.216451,Tiquipaya,Cochabamba
+node/7331191984,Urbanización Santa Rita,neighbourhood,-17.74332,-62.956022,Cotoca,Santa Cruz
+node/7352091924,KUPINI,neighbourhood,-16.508651,-68.100372,Nuestra Señora de La Paz,La Paz
+node/7399827419,Huachacalla,neighbourhood,-19.593876,-65.766048,Potosí,Potosí
+node/7399827420,Villa Magisterio,neighbourhood,-19.56715,-65.760899,Potosí,Potosí
+node/7399827421,Plaza Manazos,neighbourhood,-19.594968,-65.747938,Potosí,Potosí
+node/7399827422,Plaza El Minero,neighbourhood,-19.593957,-65.749569,Potosí,Potosí
+node/7399827423,San Gerardo,neighbourhood,-19.585103,-65.745707,Potosí,Potosí
+node/7399827424,Chapini,neighbourhood,-19.566422,-65.773387,Potosí,Potosí
+node/7399827425,Cementerio General,neighbourhood,-19.574307,-65.751886,Potosí,Potosí
+node/7399827426,San Clemente,neighbourhood,-19.57831,-65.763044,Potosí,Potosí
+node/7399827429,Ex Estación Sucre,neighbourhood,-19.577575,-65.755472,Potosí,Potosí
+node/7399827430,Vivero CORDEPO,neighbourhood,-19.554614,-65.763989,Potosí,Potosí
+node/7399827431,Las Lecherías,neighbourhood,-19.560518,-65.757895,Potosí,Potosí
+node/7399827432,Villa Santiago,neighbourhood,-19.595453,-65.757337,Potosí,Potosí
+node/7399827433,Villa Costanera,neighbourhood,-19.576976,-65.746951,Potosí,Potosí
+node/7399827434,Pampa Ingenio,neighbourhood,-19.593917,-65.740042,Potosí,Potosí
+node/7399827435,Villa Concepción,neighbourhood,-19.567352,-65.75356,Potosí,Potosí
+node/7399827436,Villa España,neighbourhood,-19.594928,-65.761714,Potosí,Potosí
+node/7399827437,Villa Nueva Imperial,neighbourhood,-19.583728,-65.763731,Potosí,Potosí
+node/7399827439,Wenceslao Alba,neighbourhood,-19.582434,-65.757508,Potosí,Potosí
+node/7399827440,Villa Unificada,neighbourhood,-19.568969,-65.769868,Potosí,Potosí
+node/7399827441,Vicuñas,neighbourhood,-19.587488,-65.757036,Potosí,Potosí
+node/7399827442,Santa Rosa,neighbourhood,-19.594887,-65.742617,Potosí,Potosí
+node/7399827443,Concepción,neighbourhood,-19.592381,-65.747681,Potosí,Potosí
+node/7399827444,San Pedro,neighbourhood,-19.5942,-65.751844,Potosí,Potosí
+node/7399827445,Teatro Al Aire Libre,neighbourhood,-19.586605,-65.758988,Potosí,Potosí
+node/7399827446,Urbanización CORDEPO,neighbourhood,-19.569576,-65.762272,Potosí,Potosí
+node/7399827447,San Martín,neighbourhood,-19.58761,-65.746908,Potosí,Potosí
+node/7399827448,San Juan,neighbourhood,-19.59048,-65.746865,Potosí,Potosí
+node/7399827449,Villa Tomás Frías,neighbourhood,-19.574024,-65.768623,Potosí,Potosí
+node/7399827450,Villa Copacabana,neighbourhood,-19.575763,-65.773602,Potosí,Potosí
+node/7399827451,Villa Alonso de Ibáñez,neighbourhood,-19.582272,-65.770469,Potosí,Potosí
+node/7399827452,Cervecería,neighbourhood,-19.58316,-65.749082,Potosí,Potosí
+node/7399827453,Plaza Sucre,neighbourhood,-19.590197,-65.744162,Potosí,Potosí
+node/7399827454,Ticka Loma,neighbourhood,-19.581302,-65.744677,Potosí,Potosí
+node/7399827455,Batallón Tren,neighbourhood,-19.571557,-65.759096,Potosí,Potosí
+node/7399827456,Villa Buena Vista,neighbourhood,-19.567878,-65.776391,Potosí,Potosí
+node/7399827457,Garita San Roque,neighbourhood,-19.575075,-65.749312,Potosí,Potosí
+node/7399827459,Central,neighbourhood,-19.589227,-65.75356,Potosí,Potosí
+node/7399827460,Nueva Luis Soux,neighbourhood,-19.600992,-65.743346,Potosí,Potosí
+node/7399827461,Plaza España,neighbourhood,-19.58955,-65.749054,Potosí,Potosí
+node/7399827462,Villa Banzer,neighbourhood,-19.55886,-65.766177,Potosí,Potosí
+node/7399827463,Chuquimia,neighbourhood,-19.580979,-65.763259,Potosí,Potosí
+node/7399827464,Litoral,neighbourhood,-19.580534,-65.756006,Potosí,Potosí
+node/7399827465,Cantumarca,neighbourhood,-19.590743,-65.77365,Potosí,Potosí
+node/7399827466,Cachirrancho,neighbourhood,-19.59606,-65.753861,Potosí,Potosí
+node/7399827467,Villa Imperial,neighbourhood,-19.564926,-65.766349,Potosí,Potosí
+node/7399827468,Urbanización Catedral,neighbourhood,-19.568929,-65.747981,Potosí,Potosí
+node/7399827469,Alto Rotonda,neighbourhood,-19.574711,-65.770512,Potosí,Potosí
+node/7399827470,Villa Colón,neighbourhood,-19.591168,-65.737939,Potosí,Potosí
+node/7399827471,San Cristóbal,neighbourhood,-19.598202,-65.742745,Potosí,Potosí
+node/7399827472,Cuartel Fe y Alegría,neighbourhood,-19.5792,-65.748539,Potosí,Potosí
+node/7399827473,Villa Mendez,neighbourhood,-19.574347,-65.745363,Potosí,Potosí
+node/7399827474,Villa Fátima,neighbourhood,-19.571634,-65.755113,Potosí,Potosí
+node/7399827475,La Chacra,neighbourhood,-19.584941,-65.749483,Potosí,Potosí
+node/7399827477,Plan 40,neighbourhood,-19.560558,-65.769997,Potosí,Potosí
+node/7399827478,Villa Esperanza,neighbourhood,-19.571598,-65.763216,Potosí,Potosí
+node/7399827479,San Benito Central,neighbourhood,-19.591248,-65.75768,Potosí,Potosí
+node/7399827480,Cerro Pari Orcko,neighbourhood,-19.589672,-65.76592,Potosí,Potosí
+node/7399827481,La Chaca,neighbourhood,-19.585992,-65.763559,Potosí,Potosí
+node/7399827482,Prolongación Bilbao La Vieja,neighbourhood,-19.593512,-65.769868,Potosí,Potosí
+node/7399827483,Villa Armonía,neighbourhood,-19.581423,-65.766735,Potosí,Potosí
+node/7399827484,Yacimientos Petrolíferos Fiscal,neighbourhood,-19.577016,-65.761328,Potosí,Potosí
+node/7399830385,San Alcelmo,neighbourhood,-19.59331,-65.754461,Potosí,Potosí
+node/7399830387,San Francisco Chico,neighbourhood,-19.598445,-65.749955,Potosí,Potosí
+node/7399830388,Villa Venezuela,neighbourhood,-19.5792,-65.772271,Potosí,Potosí
+node/7399830389,Calvario,neighbourhood,-19.597798,-65.747337,Potosí,Potosí
+node/7399830390,Alto Bracamonte,neighbourhood,-19.580655,-65.765405,Potosí,Potosí
+node/7399830391,Alonso de Ibañez,neighbourhood,-19.585386,-65.753474,Potosí,Potosí
+node/7399830392,Plazuela Zampa,neighbourhood,-19.581758,-65.751834,Potosí,Potosí
+node/7399830393,Ciudad Satélite,neighbourhood,-19.572164,-65.765748,Potosí,Potosí
+node/7399830394,Campamento Pailaviri,neighbourhood,-19.604954,-65.743775,Potosí,Potosí
+node/7438724741,Urbanización Nueva Esperanza,neighbourhood,-16.530671,-68.033856,Nuestra Señora de La Paz,La Paz
+node/7472017390,Urbanización San Lorenzo,neighbourhood,-17.769299,-63.124975,Santa Cruz de la Sierra,Santa Cruz
+node/7499937880,Urbanización Magisterio,neighbourhood,-17.416766,-66.096874,Sacaba,Cochabamba
+node/7579082351,Pocpocollo,neighbourhood,-17.373477,-66.254928,Quillacollo,Cochabamba
+node/7704145586,Chiquicollo,neighbourhood,-17.36754,-66.197554,Tiquipaya,Cochabamba
+node/7704145587,Rumy Mayu,neighbourhood,-17.366099,-66.213958,Tiquipaya,Cochabamba
+node/7830807819,Zona Urkupiña,neighbourhood,-16.044744,-68.681377,Achacachi,La Paz
+node/7830807820,Zona Masaya,neighbourhood,-16.046695,-68.682808,Achacachi,La Paz
+node/7832778140,Villa Lealtad,neighbourhood,-16.048833,-68.68617,Achacachi,La Paz
+node/7834973864,Villa Nueva Esperanza,neighbourhood,-16.035343,-68.690056,Achacachi,La Paz
+node/7834973865,Zona 2 de febrero,neighbourhood,-16.033124,-68.690544,Achacachi,La Paz
+node/783766803,Churubamba,neighbourhood,-17.391851,-66.030491,Sacaba,Cochabamba
+node/7837902842,Jose Diaz Gainza,neighbourhood,-19.574516,-65.756816,Potosí,Potosí
+node/7905491200,Urbanización Tierra Quinta,neighbourhood,-17.804811,-62.945317,Cotoca,Santa Cruz
+node/794506825,Senkata,suburb,-16.583001,-68.184543,El Alto,La Paz
+node/796495046,Comunidad Montecato,neighbourhood,-17.38646,-66.343519,Vinto,Cochabamba
+node/796510851,Montecillo Bajo,neighbourhood,-17.327687,-66.217919,Tiquipaya,Cochabamba
+node/7985830622,Urbanización Sequoia,neighbourhood,-16.556146,-68.111972,Achocalla,La Paz
+node/8064104389,Kanarancho,neighbourhood,-17.352016,-66.205146,Tiquipaya,Cochabamba
+node/8078344650,Barrio La Playa,neighbourhood,-22.018614,-63.673059,Yacuíba,Tarija
+node/8078344651,Barrio Las Delicias,neighbourhood,-22.023262,-63.674508,Yacuíba,Tarija
+node/8078344652,Barrio Municipal,neighbourhood,-22.026331,-63.676408,Yacuíba,Tarija
+node/8078344653,Barrio Fray Quebracho,neighbourhood,-22.027148,-63.673509,Yacuíba,Tarija
+node/8078344654,Barrio La Cruz,neighbourhood,-22.025387,-63.680267,Yacuíba,Tarija
+node/8078344655,Barrio San José Obrero,neighbourhood,-22.021846,-63.685399,Yacuíba,Tarija
+node/8078344656,Barrio Juan XXIII,neighbourhood,-22.020157,-63.679601,Yacuíba,Tarija
+node/8078344657,Barrio San Pedro,neighbourhood,-22.016096,-63.686746,Yacuíba,Tarija
+node/8078344658,Barrio Centro Sur,neighbourhood,-22.017524,-63.678582,Yacuíba,Tarija
+node/8078344659,Barrio Centro Norte,neighbourhood,-22.013819,-63.676114,Yacuíba,Tarija
+node/8099465384,Barrio Comibol,neighbourhood,-16.4757,-68.116283,Nuestra Señora de La Paz,La Paz
+node/8106058142,Urbanización Ferrobeni,neighbourhood,-16.482366,-68.14711,Nuestra Señora de La Paz,La Paz
+node/8151567042,Urbanización Colinas del Norte,neighbourhood,-16.472548,-68.097605,Nuestra Señora de La Paz,La Paz
+node/8169375195,Barrio Los Olivos,neighbourhood,-19.06536,-65.231448,Sucre,Chuquisaca
+node/8169375196,Barrio Alemán,neighbourhood,-19.055394,-65.236037,Sucre,Chuquisaca
+node/8169375197,Barrio Japón,neighbourhood,-19.051221,-65.232067,Sucre,Chuquisaca
+node/8169375198,Barrio Santa Ana,neighbourhood,-19.051071,-65.247678,Sucre,Chuquisaca
+node/8169375200,Mesa Verde,neighbourhood,-19.035801,-65.243736,Sucre,Chuquisaca
+node/8171750529,Barrio Holanda,neighbourhood,-19.036863,-65.276273,Sucre,Chuquisaca
+node/8171750530,San Cristobal,neighbourhood,-19.044902,-65.267465,Sucre,Chuquisaca
+node/8171750531,San Roque,neighbourhood,-19.051012,-65.2668,Sucre,Chuquisaca
+node/8171750532,Bajo Aranjuez,neighbourhood,-19.054712,-65.271138,Sucre,Chuquisaca
+node/8171750535,Noria Alta,neighbourhood,-19.035025,-65.266485,Sucre,Chuquisaca
+node/8171750536,San Juan de Dios,neighbourhood,-19.039451,-65.270249,Sucre,Chuquisaca
+node/8171750602,Los Tarcos,neighbourhood,-19.018426,-65.270047,Sucre,Chuquisaca
+node/8171750603,Pujsupaya Alta,neighbourhood,-19.01804,-65.274535,Sucre,Chuquisaca
+node/8177645343,Periodista,neighbourhood,-19.050438,-65.252166,Sucre,Chuquisaca
+node/8177645346,El Guereo,neighbourhood,-19.054604,-65.253033,Sucre,Chuquisaca
+node/8177645347,Poconas,neighbourhood,-19.045643,-65.249637,Sucre,Chuquisaca
+node/8186177093,Cusimayu,neighbourhood,-19.583116,-65.74135,Potosí,Potosí
+node/8188384247,Agua de Castilla,neighbourhood,-19.594956,-65.735371,Potosí,Potosí
+node/8255231569,Alto Pedregal,neighbourhood,-16.55233,-68.051185,Nuestra Señora de La Paz,La Paz
+node/8257668928,Plan 19,neighbourhood,-16.514085,-68.108062,Nuestra Señora de La Paz,La Paz
+node/8257668929,San Isidro Bajo,neighbourhood,-16.511315,-68.10606,Nuestra Señora de La Paz,La Paz
+node/8257668930,Barrio Minero,neighbourhood,-16.512116,-68.110511,Nuestra Señora de La Paz,La Paz
+node/8257668931,German Jordan,neighbourhood,-16.511104,-68.111945,Nuestra Señora de La Paz,La Paz
+node/8257668932,Plan 40 Primavera,neighbourhood,-16.51567,-68.110267,Nuestra Señora de La Paz,La Paz
+node/8257668933,San Cayetano,neighbourhood,-16.517441,-68.109343,Nuestra Señora de La Paz,La Paz
+node/8257668934,Alto Obrajes Sector D,neighbourhood,-16.518242,-68.107673,Nuestra Señora de La Paz,La Paz
+node/8257668935,Taypijahuira - Nueva Esperanza,neighbourhood,-16.515795,-68.103947,Nuestra Señora de La Paz,La Paz
+node/8257668936,Taypijahuira,neighbourhood,-16.519321,-68.104556,Nuestra Señora de La Paz,La Paz
+node/8260160727,Urbanización Sinaí,neighbourhood,-17.506169,-66.172156,Cochabamba,Cochabamba
+node/8298283945,Urbanización Los Olivos III,neighbourhood,-17.391413,-66.085965,Sacaba,Cochabamba
+node/8304838031,El Morro,neighbourhood,-17.399141,-66.033108,Sacaba,Cochabamba
+node/8304838032,Oroncota Pampa,neighbourhood,-17.398014,-66.049917,Sacaba,Cochabamba
+node/8304838033,Chimboco,neighbourhood,-17.387257,-66.045337,Sacaba,Cochabamba
+node/8312122850,Pacajes,neighbourhood,-16.576815,-68.165213,Achocalla,La Paz
+node/8312122851,Huancarami,neighbourhood,-16.574375,-68.153087,Achocalla,La Paz
+node/8316478476,21 de Septiembre,neighbourhood,-17.397509,-66.248529,Colcapirhua,Cochabamba
+node/8319183217,Puntiti,neighbourhood,-17.379793,-66.099712,Sacaba,Cochabamba
+node/8320400387,Barrio Río Seco,neighbourhood,-17.491598,-66.170925,Cochabamba,Cochabamba
+node/8320542458,San Jorge B,neighbourhood,-17.484644,-66.167884,Cochabamba,Cochabamba
+node/8320557852,Santa Rosa,neighbourhood,-17.493389,-66.112405,Cochabamba,Cochabamba
+node/8320557856,Urbanización 20 de Octubre,neighbourhood,-17.489611,-66.117003,Cochabamba,Cochabamba
+node/8388532355,Alto Potosí,neighbourhood,-19.579128,-65.736031,Potosí,Potosí
+node/8433621831,Barrio Jardín,neighbourhood,-17.955865,-67.105151,Oruro,Oruro
+node/8439965058,Andrada,neighbourhood,-17.352247,-66.139764,Cochabamba,Cochabamba
+node/8439965059,Oroni Pampa,neighbourhood,-17.356527,-66.130601,Cochabamba,Cochabamba
+node/8439965060,Tirani,neighbourhood,-17.338351,-66.161522,Cochabamba,Cochabamba
+node/8451592620,Pucara,neighbourhood,-17.367355,-66.084623,Sacaba,Cochabamba
+node/8454470304,Coripila,neighbourhood,-17.394945,-66.111845,Sacaba,Cochabamba
+node/8454525434,Chaupisuyo,neighbourhood,-17.400931,-66.097474,Sacaba,Cochabamba
+node/8454525435,Chacacollo,neighbourhood,-17.394239,-66.094345,Sacaba,Cochabamba
+node/8483955960,Urbanización Álamos Caperuza,neighbourhood,-17.400682,-66.107719,Sacaba,Cochabamba
+node/8551939417,Villa Andrani 2,neighbourhood,-16.486969,-68.276658,El Alto,La Paz
+node/8551939517,Urbanización San Martín,neighbourhood,-16.484897,-68.278468,El Alto,La Paz
+node/8599204302,Urbanización Jardín,neighbourhood,-16.571401,-68.229833,Viacha,La Paz
+node/8631030220,El Pueblito,neighbourhood,-17.374975,-66.140182,Cochabamba,Cochabamba
+node/8637427903,Urbanización Colinas de Andalucía,neighbourhood,-17.385958,-66.125051,Sacaba,Cochabamba
+node/8638861300,Urbanización Paraíso,neighbourhood,-17.380749,-66.130053,Sacaba,Cochabamba
+node/8638863857,Huerta Mayu,neighbourhood,-17.379496,-66.127103,Sacaba,Cochabamba
+node/8639107628,Irlandés,neighbourhood,-17.377561,-66.135533,Cochabamba,Cochabamba
+node/8642252871,Santa Ana,neighbourhood,-17.5416,-65.854753,Punata,Cochabamba
+node/8642252872,Toko,neighbourhood,-17.532456,-65.856219,Punata,Cochabamba
+node/8642252873,Mayu Huyu,neighbourhood,-17.532805,-65.846894,Punata,Cochabamba
+node/8689790031,Barrio Catavi,neighbourhood,-17.381591,-66.255296,Quillacollo,Cochabamba
+node/8825868655,La Pradera,neighbourhood,-17.803921,-63.102013,Santa Cruz de la Sierra,Santa Cruz
+node/8919549054,Retamani IV,neighbourhood,-16.575464,-68.095939,Achocalla,La Paz
+node/8995043287,Barrio Militar,neighbourhood,-17.442097,-66.201296,Cochabamba,Cochabamba
+node/9018290314,Urbanización Colorado,neighbourhood,-18.470172,-66.562165,Uncía,Potosí
+node/9018290315,Urbanización Bella Vista,neighbourhood,-18.472279,-66.560909,Uncía,Potosí
+node/9051254010,Urbanización Cristo Viene,neighbourhood,-15.830004,-67.561107,Caranavi,La Paz
+node/9051254011,Urbanización Alto Caranavi,neighbourhood,-15.829675,-67.559205,Caranavi,La Paz
+node/9051297453,Urbanización Villa La Paz,neighbourhood,-15.8412,-67.553156,Caranavi,La Paz
+node/9096900876,Molle Molle,neighbourhood,-17.347715,-66.198105,Tiquipaya,Cochabamba
+node/9096900877,Santiaguilla,neighbourhood,-17.350379,-66.211184,Tiquipaya,Cochabamba
+node/9096900878,Villa Esperanza,neighbourhood,-17.360274,-66.20675,Tiquipaya,Cochabamba
+node/9096900879,Chacancalle,neighbourhood,-17.373777,-66.195138,Cochabamba,Cochabamba
+node/9096900880,Tika Kathu,neighbourhood,-17.352221,-66.197898,Tiquipaya,Cochabamba
+node/9096900881,Porvenir,neighbourhood,-17.337259,-66.190029,Tiquipaya,Cochabamba
+node/9096900882,Juventud Chillimarca,neighbourhood,-17.340767,-66.197759,Tiquipaya,Cochabamba
+node/9096900883,Siripita,neighbourhood,-17.359155,-66.220992,Tiquipaya,Cochabamba
+node/9096900884,Bruno Mokho,neighbourhood,-17.351998,-66.225987,Tiquipaya,Cochabamba
+node/9096900885,Barrio Flores,neighbourhood,-17.351327,-66.219157,Tiquipaya,Cochabamba
+node/9096900886,Piña Pata,neighbourhood,-17.344704,-66.214972,Tiquipaya,Cochabamba
+node/9096900887,Tolavi,neighbourhood,-17.345285,-66.220158,Tiquipaya,Cochabamba
+node/9096900888,Los Ceibos,neighbourhood,-17.340039,-66.226333,Tiquipaya,Cochabamba
+node/9096900889,Kollpapampa,neighbourhood,-17.337638,-66.234439,Tiquipaya,Cochabamba
+node/9096900890,Tinti Moqho,neighbourhood,-17.330435,-66.23457,Tiquipaya,Cochabamba
+node/9096900891,Villa Oruro,neighbourhood,-17.328075,-66.230798,Tiquipaya,Cochabamba
+node/9096900892,Khora,neighbourhood,-17.332594,-66.212273,Tiquipaya,Cochabamba
+node/9096900893,Río Tolavi,neighbourhood,-17.320557,-66.231268,Tiquipaya,Cochabamba
+node/9096900894,Molinos,neighbourhood,-17.32124,-66.209286,Tiquipaya,Cochabamba
+node/9096900895,Putucu,neighbourhood,-17.338378,-66.208297,Tiquipaya,Cochabamba
+node/9096900896,Chillimarca,neighbourhood,-17.334292,-66.202384,Tiquipaya,Cochabamba
+node/9096900897,Villa Satélite,neighbourhood,-17.333541,-66.19423,Tiquipaya,Cochabamba
+node/9096900898,Max Fernandez,neighbourhood,-17.33196,-66.198367,Tiquipaya,Cochabamba
+node/9096900899,Miraflores,neighbourhood,-17.328557,-66.198104,Tiquipaya,Cochabamba
+node/9096900900,26 de Febrero,neighbourhood,-17.32784,-66.201585,Tiquipaya,Cochabamba
+node/9119045236,Magisterio Urbano Guadalupe,neighbourhood,-17.379271,-66.074414,Sacaba,Cochabamba
+node/9119279824,La Joya,neighbourhood,-17.450375,-66.151829,Cochabamba,Cochabamba
+node/9216550633,Condominio Villa Linda,neighbourhood,-21.486932,-64.797597,Villa San Lorenzo,Tarija
+node/9252021768,Olivos Norte,neighbourhood,-17.378973,-66.094554,Sacaba,Cochabamba
+node/9262745587,Libertad,neighbourhood,-17.38284,-66.266589,Quillacollo,Cochabamba
+node/9262755339,Geranios,neighbourhood,-17.379264,-66.266507,Quillacollo,Cochabamba
+node/9346419388,Urbanización Santa Rita,neighbourhood,-16.611251,-68.260745,Viacha,La Paz
+node/9347601392,Villa Lacma,neighbourhood,-17.433449,-66.156626,Cochabamba,Cochabamba
+node/9370926411,Urbanización Sol del Sur,neighbourhood,-16.559827,-68.115661,Achocalla,La Paz
+node/9408501289,Las Peñas,neighbourhood,-17.430881,-66.108966,Cochabamba,Cochabamba
+node/9408533699,San Antonio,neighbourhood,-17.445766,-66.038675,Sacaba,Cochabamba
+node/9408533714,Sindicato Agrario Koriuma,neighbourhood,-17.455507,-66.040908,Sacaba,Cochabamba
+node/9426919343,Chiri Pujio,neighbourhood,-17.976895,-67.143788,Oruro,Oruro
+node/9490888551,Copacabana,neighbourhood,-17.465559,-66.162262,Cochabamba,Cochabamba
+node/9490906415,1ro de Septiembre La Remonta,neighbourhood,-17.441144,-66.194509,Cochabamba,Cochabamba
+node/9517850670,Jacarndá 27 de Octubre,neighbourhood,-17.472366,-66.141112,Cochabamba,Cochabamba
+node/9533706254,Pampitas Mejillones,neighbourhood,-17.475632,-66.165932,Cochabamba,Cochabamba
+node/9533858566,El Portal,neighbourhood,-17.478475,-66.184388,Cochabamba,Cochabamba
+node/9609168712,Santa María,neighbourhood,-17.821933,-63.255334,Santa Cruz de la Sierra,Santa Cruz
+node/9609204402,San Andrés,neighbourhood,-17.822337,-63.255633,Santa Cruz de la Sierra,Santa Cruz
+node/9625848723,Rosas,neighbourhood,-17.464396,-66.102512,Cochabamba,Cochabamba
+node/9632444552,José Martí,neighbourhood,-17.373638,-66.178233,Cochabamba,Cochabamba
+node/9665870822,El Quior,neighbourhood,-17.847229,-63.087821,Santa Cruz de la Sierra,Santa Cruz
+node/9665870823,Guapurú 1,neighbourhood,-17.849934,-63.098905,Santa Cruz de la Sierra,Santa Cruz
+node/9803056657,Urbanización Vidrio Lux,neighbourhood,-17.346705,-66.174886,Cochabamba,Cochabamba
+node/9824011215,El Samaritano,neighbourhood,-17.451173,-66.163437,Cochabamba,Cochabamba
+node/9824011216,Francisco I,neighbourhood,-17.457048,-66.165132,Cochabamba,Cochabamba
+node/9824024596,21 de Septiembre Manantial,neighbourhood,-17.457768,-66.162191,Cochabamba,Cochabamba
+node/9826865382,Urbanización 27 de Mayo,neighbourhood,-17.391543,-66.11826,Sacaba,Cochabamba
+node/9843467257,Santa Ana,neighbourhood,-17.393384,-66.151878,Cochabamba,Cochabamba
+node/9900734513,Tres Chorros,neighbourhood,-17.377087,-66.275329,Quillacollo,Cochabamba
+node/9900734514,Villa Morena,neighbourhood,-17.382369,-66.280476,Quillacollo,Cochabamba
+node/9953594008,Parcopata,neighbourhood,-16.593855,-68.212239,El Alto,La Paz
+relation/19398355,Urbanización 9 de Abril,neighbourhood,-14.862456,-66.760307,San Borja,Beni
+way/1041952379,Urbanización San Miguel de Arrayanes,neighbourhood,-16.637855,-68.047798,Mecapaca,La Paz
+way/1087376494,Zona San Martín,neighbourhood,-16.527046,-68.137143,Nuestra Señora de La Paz,La Paz
+way/1167455180,Urb. La Rinconada de Huajchilla,neighbourhood,-16.628542,-68.028835,Mecapaca,La Paz
+way/1352778900,Huaychani,neighbourhood,-16.472402,-68.111833,Nuestra Señora de La Paz,La Paz
+way/1352778901,Unión Catalina,neighbourhood,-16.474506,-68.1131,Nuestra Señora de La Paz,La Paz
+way/1384107362,Manzano 4,suburb,-16.872047,-65.130791,Chimoré,Cochabamba
+way/1490258133,Urbanización Rio Seco Comunidad Yunguyo - Sector 31 de Junio,quarter,-16.496087,-68.231216,El Alto,La Paz
+way/1490258490,Urbanización Complemento Rio Seco,quarter,-16.494856,-68.231373,El Alto,La Paz
+way/1490262256,Urbanización Nueva Jerusalen,quarter,-16.554828,-68.234609,El Alto,La Paz
+way/1490288212,Urbanización 29 de Junio,quarter,-16.494414,-68.262089,El Alto,La Paz
+way/1510404028,Urbanización Copacabana Sector I y II,quarter,-16.596896,-68.207006,El Alto,La Paz
+way/1510412610,Urbanización Bolivia,quarter,-16.598975,-68.199091,El Alto,La Paz
+way/1539818777,Barrio San Lorenzo La Colorada,neighbourhood,-17.821861,-63.168993,Santa Cruz de la Sierra,Santa Cruz
+way/1560020170,UV-59,neighbourhood,-17.7578,-63.195832,Santa Cruz de la Sierra,Santa Cruz
+way/1562552611,UV-60,neighbourhood,-17.755525,-63.189169,Santa Cruz de la Sierra,Santa Cruz
+way/166141705,Barrio Chiquitano,suburb,-16.367847,-60.963917,San Ignacio de Velasco,Santa Cruz
+way/166267780,Barrio San Antonio,suburb,-16.363122,-60.971274,San Ignacio de Velasco,Santa Cruz
+way/175923167,Barrio San Andrés,suburb,-16.369976,-60.973793,San Ignacio de Velasco,Santa Cruz
+way/175923422,Barrio Santa Rosita,suburb,-16.374077,-60.977042,San Ignacio de Velasco,Santa Cruz
+way/175926187,Barrio Casco Viejo,suburb,-16.374767,-60.9602,San Ignacio de Velasco,Santa Cruz
+way/175926190,Barrio El Riabe,suburb,-16.372757,-60.966641,San Ignacio de Velasco,Santa Cruz
+way/175934250,Barrio 27 de Mayo,suburb,-16.387135,-60.974405,San Ignacio de Velasco,Santa Cruz
+way/175934392,Barrio Fátima Nº 6,suburb,-16.37752,-60.967128,San Ignacio de Velasco,Santa Cruz
+way/175934396,Barrio Madersbacher,suburb,-16.382052,-60.957944,San Ignacio de Velasco,Santa Cruz
+way/175934402,Barrio San Francisco,suburb,-16.381321,-60.969187,San Ignacio de Velasco,Santa Cruz
+way/175934477,Barrio San José Obrero,suburb,-16.387974,-60.958054,San Ignacio de Velasco,Santa Cruz
+way/175934478,Barrio San Martín,suburb,-16.383404,-60.972444,San Ignacio de Velasco,Santa Cruz
+way/175936062,Barrio El Bisito,suburb,-16.377927,-60.977526,San Ignacio de Velasco,Santa Cruz
+way/175936063,Barrio El Dorado,suburb,-16.392198,-60.957916,San Ignacio de Velasco,Santa Cruz
+way/410401227,Comunidad Valle Hermoso,neighbourhood,-18.068659,-64.426547,Comarapa,Santa Cruz
+way/442109498,Condominio Bella Vista,neighbourhood,-17.769145,-63.109455,Santa Cruz de la Sierra,Santa Cruz
+way/442112666,Urbanización Espíritu Santo,neighbourhood,-17.768968,-63.103438,Santa Cruz de la Sierra,Santa Cruz
+way/450456587,Urbanización Reservas del Este,neighbourhood,-17.687358,-62.967208,Cotoca,Santa Cruz
+way/450456588,Urbanización Reservas del Este fase 2,neighbourhood,-17.687781,-62.973587,Cotoca,Santa Cruz
+way/490025230,Barrio Coronel Ignacio Warnes,neighbourhood,-17.663186,-63.18754,Warnes,Santa Cruz
+way/623948965,Barrio Santa Rosa,neighbourhood,-17.909436,-60.360459,San José de Chiquitos,Santa Cruz
+way/725969161,Barrio Venezuela,neighbourhood,-17.776952,-63.125812,Santa Cruz de la Sierra,Santa Cruz
+way/770919657,Villa Florida de San Antonio de Esmoruco,neighbourhood,-21.946439,-66.516829,San Antonio de Esmoruco,Potosí
+way/784607975,Ciudad El Triunfo,neighbourhood,-17.727561,-62.895677,Cotoca,Santa Cruz
+way/825081789,Barrio 13 de Enero,neighbourhood,-17.825627,-63.219531,Santa Cruz de la Sierra,Santa Cruz
