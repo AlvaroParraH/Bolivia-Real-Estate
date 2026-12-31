@@ -38,12 +38,6 @@ lump-sum lease), the price, the size, the city and the link to the listing.
 Where it's possible, I also open each listing's own page once to get the
 details the cards leave out, such as parking, amenities and the photos.
 
-The photos are for a step I'm adding next: rating the quality of each
-property's finishes. An AI model will look at the listing photos (the floors,
-the kitchen, the bathrooms) and give each property a finish-quality score.
-That way I can compare my apartment with places that are finished to a
-similar standard, not just ones of the same size in the same area.
-
 ## The tools I'm using
 
 **Python** does the scraping. Each agency's website is built differently, so
