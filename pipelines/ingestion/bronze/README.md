@@ -5,7 +5,7 @@ collect) and a runner script (CLI). All runners publish through `publish.py`.
 
 | Source | Module | Runner | Method | What it collects by default |
 |---|---|---|---|---|
-| Century 21 (c21.com.bo) | `c21_scraper.py` | `run_c21.py` | Playwright (headless Chromium) | 40 search pages: 8 departments x {house, house in condominium, apartment, land} x {sale, rent} |
+| Century 21 (c21.com.bo) | `c21_scraper.py` | `run_c21.py` | Playwright (headless Chromium) | 40 searches: 8 departments (all but Pando) x {houses for sale, houses for rent, apartments for sale, apartments for rent, land for sale}; houses include houses in condominiums |
 | RE/MAX (remax.bo) | `remax_scraper.py` | `run_remax.py` | Playwright, reads the server-rendered page data | Whole site (`/search/`): every property and transaction type, all of Bolivia (~5,750 listings). `--scope categories` instead runs 8 searches: houses/apartments/land for sale and rent, houses/apartments in anticretico |
 | Firmacasas (firmacasas.com) | `firmacasas_scraper.py` | `run_firmacasas.py` | Public JSON API | Everything: no category or transaction-type filter, so all categories (including `Depósito`, and any category the site adds later, labelled `Unknown (<id>)`) and sale, rent and anticretico, all cities |
 | ALFA (alfa.bo) | `alfa_scraper.py` | `run_alfa.py` | Plain HTTP, parses the server-rendered results grid (no browser) | 7 searches, one per site property type (Departamento, Casa, Terreno, Oficina, Local Comercial, Galpón o Industrial, Otro); together they cover the whole catalogue (~5,100 listings). A type above the site's 600-result cap is split by department and price range ([site cap](#alfa-600-result-site-cap)) |

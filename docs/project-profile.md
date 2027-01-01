@@ -80,17 +80,18 @@ row-level data here.
 
 ## Open issues
 
-- The local `.env` Azure container still points at another project's
-  container; set `AZURE_STORAGE_CONTAINER` to a real-estate container before
-  the next full run.
 - No masking policy on Firmacasas `agent_name` / `agent_phone`.
-- C21 map columns are empty (detail-page enrichment disabled in the scraper).
 - C21 searches cover 5 type/operation combinations in 8 departments; Pando,
   commercial property types and land for rent are not scraped.
 - ALFA cards show one area without saying land or built; prices mix BOB and
   USD (see `currency`).
-- Silver covers C21 only so far; no Gold models; no schedule on the Airflow
-  DAG (manual trigger only).
+- No Gold models yet; no schedule on the Airflow DAG (manual trigger only),
+  which runs only the listing scrapers.
+- Merging to `main` does not deploy dbt to Snowflake; `snow dbt deploy` is run
+  by hand.
+- Zones: OpenStreetMap has almost no district outlines for Santa Cruz and none
+  for Chuquisaca, Tarija, Oruro and Potosí, and listings on default pins (high
+  `listings_at_same_point`) only get that pin's zone.
 - 2026-12-23: alfa.bo now serves at most 50 pages (600 listings) per search;
   later page numbers repeat page 50. The 2026-12-23 ALFA batch kept 2,819 of
   ~5,100 listings yet passed the check (it counted rows, not unique listings)
@@ -129,11 +130,28 @@ row-level data here.
   `SILVER.STG_C21__LISTINGS` (view; one row per listing per batch). BOB prices
   convert to USD at the fixed `usd_bob_rate` variable (12).
 - ALFA has provided written authorization to collect public property listing
-  data for statistical/market analysis. Conditions: at least five seconds
-  between requests, ALFA attribution when publishing statistics, and no
+  data for statistical/market analysis. Conditions: at least one second
+  between requests (reduced from five), ALFA attribution when publishing statistics, and no
   redistribution of raw data or direct commercial use. The detail scraper
   stores allow-listed listing facts and excludes descriptions, contact details,
   agents and offices. Do not bypass access controls or automate challenges.
-- The ALFA detail Bronze table/COPY schema and Silver staging model are defined
-  locally; applying the Snowflake changes and running a bulk collection are
-  separate operations requiring explicit target/run approval.
+- 2026-12-26 to 2026-12-27: listing details for all four agencies, fetched once
+  per listing into `BRONZE.RAW_<source>_LISTING_DETAILS` and cleaned in
+  `SILVER.STG_<source>__LISTING_DETAILS`.
+- 2026-12-29: added `SILVER.INT_LISTING_LIFECYCLE` (one row per listing across
+  scrapes). Listings that disappear are `removed_sale`/`removed_rental`, not
+  "sold": at C21, which keeps the reason, only about a third of departures were
+  closed deals.
+- 2026-12-31: a listing needs two missed scrapes in a row to count as removed;
+  one miss is `missing_once`, because live listings can be skipped (11 RE/MAX
+  listings gone on 2026-12-23 came back).
+- 2026-12-31: dropped the experiment of rating finishes from photos (too much
+  time and compute for pricing one apartment). Photo URLs are still stored.
+- 2026-12-31: added `SILVER.INT_LISTING_DETAILS__UNIFIED` (all agencies' details
+  in one shape). C21 construction years entered as an age are converted and
+  flagged with `is_year_built_from_age`.
+- 2026-12-31: zones from OpenStreetMap (ODbL), stored as dbt seeds, and
+  `SILVER.INT_LISTING_ZONE`. `market_zone_name` uses the names agents use, by
+  majority vote per OpenStreetMap zone (at least 3 votes and half of them).
+  Hiding each listing's own label, the vote agreed with it 79% of the time
+  (81% in La Paz).

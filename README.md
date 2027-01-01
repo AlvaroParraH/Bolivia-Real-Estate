@@ -14,10 +14,13 @@ already put all their listings on their websites, so I started scraping them.
 With that data I can compare my apartment with similar ones and see what
 they're asking per square metre.
 
-I also wanted to know if homes are actually selling. The agencies don't say,
-so I'm using a simple rule: if a property was listed in one scrape and is gone
-in the next, I count it as sold. It's not perfect, since some listings are just
-taken down, but over a few months it should show how fast the market is moving.
+I also wanted to know if homes are actually selling. The agencies rarely
+say, so I'm using a simple rule: if a property was listed before and is missing
+from two scrapes in a row, I count it as off the market. I wait for two because
+a single scrape can miss a listing that's still there. Off the market doesn't
+always mean sold, since some listings are just taken down, so I read it as the
+most that could have sold. Over a few months it should show how fast the market
+is moving.
 
 ## What it collects
 
@@ -26,7 +29,7 @@ on each agency's website.
 
 | Agency | What I read |
 |---|---|
-| [Century 21](https://c21.com.bo) | The search results for houses, apartments and land, for sale and for rent, department by department. Then, once per listing, its own page. |
+| [Century 21](https://c21.com.bo) | The search results for houses and apartments, for sale and for rent, and land for sale, department by department. |
 | [RE/MAX](https://remax.bo) | The search results for the whole country. |
 | [ALFA](https://alfa.bo) | The search results, one search for each type of property. |
 | [Firmacasas](https://firmacasas.com) | The property list, read from the same data the website uses to show it. |
@@ -36,7 +39,12 @@ property, whether it's for sale, for rent or in *anticrético* (the Bolivian
 lump-sum lease), the price, the size, the city and the link to the listing.
 
 Where it's possible, I also open each listing's own page once to get the
-details the cards leave out, such as parking, amenities and the photos.
+details the cards leave out, such as parking, amenities, the photos and the
+location on the map.
+
+I also use [OpenStreetMap](https://www.openstreetmap.org), the free map anyone
+can edit. Its zones, districts and municipalities help me work out where each
+listing really is (map data © OpenStreetMap contributors).
 
 ## The tools I'm using
 
@@ -62,7 +70,9 @@ finished than the last:
   agency. Each row also records which file it came from and when it was
   loaded, so I can always trace a number back to the scrape it came from.
 - **Silver** is the cleaned data: the same listings, with prices in dollars,
-  consistent names and one row per listing per scrape.
+  consistent names and one row per listing per scrape. It's also where the four
+  agencies come together, with one row per listing that says how long it has
+  been listed, how its price has moved and which neighbourhood it's in.
 - **Gold** will hold the answers: price per square metre by neighbourhood,
   how many listings disappear each month, and so on. It's the part I'm
   building next.
@@ -76,11 +86,15 @@ It also keeps costs low. Snowflake only charges while it's actually running
 a query. I use its smallest size, and it switches itself off after five
 minutes without work, so a project like this costs very little to run.
 
-This is how the tables fit together. The `RAW_` tables are Bronze, the `STG_`
-tables are Silver. Each scrape adds new rows to Bronze, and each Bronze table
+This is how the tables fit together. The `RAW_` tables are Bronze, and all the
+others are Silver. Each scrape adds new rows to Bronze, and each Bronze table
 is cleaned into one Silver table with the same shape for every agency. Each
 agency's listing details, fetched once per listing, are linked to its
-listings by the listing id. Only the main columns are shown.
+listings by the listing id.
+
+The `INT_` tables then put the four agencies together: one follows each listing
+from scrape to scrape, one holds its details and one says where it is, using the
+`OSM_` tables that come from OpenStreetMap. Only the main columns are shown.
 
 ```mermaid
 erDiagram
@@ -100,6 +114,21 @@ erDiagram
     STG_REMAX__LISTINGS }o--o| STG_REMAX__LISTING_DETAILS : "listing_id"
     STG_ALFA__LISTINGS }o--o| STG_ALFA__LISTING_DETAILS : "listing_id"
     STG_FIRMACASAS__LISTINGS }o--o| STG_FIRMACASAS__LISTING_DETAILS : "listing_id"
+    STG_C21__LISTINGS }o--|| INT_LISTING_LIFECYCLE : "combined into"
+    STG_REMAX__LISTINGS }o--|| INT_LISTING_LIFECYCLE : "combined into"
+    STG_ALFA__LISTINGS }o--|| INT_LISTING_LIFECYCLE : "combined into"
+    STG_FIRMACASAS__LISTINGS }o--|| INT_LISTING_LIFECYCLE : "combined into"
+    STG_C21__LISTING_DETAILS ||--o| INT_LISTING_DETAILS__UNIFIED : "combined into"
+    STG_REMAX__LISTING_DETAILS ||--o| INT_LISTING_DETAILS__UNIFIED : "combined into"
+    STG_ALFA__LISTING_DETAILS ||--o| INT_LISTING_DETAILS__UNIFIED : "combined into"
+    STG_FIRMACASAS__LISTING_DETAILS ||--o| INT_LISTING_DETAILS__UNIFIED : "combined into"
+    INT_LISTING_LIFECYCLE ||--o| INT_LISTING_DETAILS__UNIFIED : "listing_key"
+    INT_LISTING_LIFECYCLE ||--|| INT_LISTING_ZONE : "listing_key"
+    OSM_ZONES |o--o{ INT_LISTING_ZONE : "nearest zone"
+    OSM_DISTRICTS |o--o{ INT_LISTING_ZONE : "lies in"
+    OSM_MUNICIPALITIES |o--o{ INT_LISTING_ZONE : "lies in"
+    OSM_ZONES ||--o| INT_OSM_ZONE_MARKET_NAMES : "name agents use"
+    OSM_ZONES ||--o| ZONE_NAME_OVERRIDES : "fixed by hand"
 
     RAW_C21_LISTINGS {
         string PROPERTY_ID "listing id at the agency"
@@ -256,6 +285,64 @@ erDiagram
         boolean has_security
         variant photo_urls
     }
+    INT_LISTING_LIFECYCLE {
+        string listing_key PK "agency and listing id"
+        string lifecycle_status "active, missing_once, removed_sale..."
+        timestamp first_seen_at
+        timestamp last_seen_at
+        number batches_missed "scrapes missed in a row"
+        number first_price_usd
+        number last_price_usd
+        number price_changes
+    }
+    INT_LISTING_DETAILS__UNIFIED {
+        string listing_key PK
+        string property_type
+        float latitude
+        float longitude
+        number bedrooms
+        number parking_spaces
+        number year_built
+        boolean has_elevator
+        variant photo_urls
+    }
+    INT_LISTING_ZONE {
+        string listing_key PK
+        string market_zone_name "the name agents use"
+        string market_zone_source "where that name came from"
+        string osm_zone_name
+        string osm_district_name
+        string osm_municipality
+    }
+    INT_OSM_ZONE_MARKET_NAMES {
+        string osm_zone_id PK
+        string osm_zone_name
+        string agent_zone_name "most used by agents"
+        string market_zone_name
+        number listings
+    }
+    OSM_ZONES {
+        string osm_id PK
+        string zone_name
+        float latitude "centre of the zone"
+        float longitude
+        string municipality
+    }
+    OSM_DISTRICTS {
+        string osm_id PK
+        string district_name
+        string outline_wkt "its borders"
+    }
+    OSM_MUNICIPALITIES {
+        string osm_id PK
+        string municipality_name
+        string department
+        string outline_wkt "its borders"
+    }
+    ZONE_NAME_OVERRIDES {
+        string osm_zone_id PK
+        string market_zone_name
+    }
 ```
 
 **dbt** turns those raw tables into clean ones. With dbt, every cleaning step
@@ -273,6 +360,14 @@ This is where most of the real work happens:
 - Each agency's columns are lined up, so the four can be compared.
 - Prices that can't be right are flagged, and the price per square metre
   is worked out from the built area, or the land area for a plot.
+- Each listing is followed from one scrape to the next: when it first showed
+  up, whether the price moved, and whether it's still there. When an agency
+  says on the listing's page that it was sold or rented, I use that instead of
+  guessing.
+- Each listing gets a neighbourhood: the one its agency gives, or else the one
+  closest to its spot on the map. OpenStreetMap often splits the city into
+  smaller zones than people do, so I name each zone the way most agents do:
+  what the map calls "Huantaqui 2", they call Achumani.
 
 dbt also tests the results every time it runs. It checks, for example, that
 no listing shows up twice in the same scrape, and it warns me when an
