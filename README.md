@@ -96,7 +96,7 @@ listings by the listing id.
 The `INT_` tables then put the four agencies together: one follows each listing
 from scrape to scrape, one holds its details and one says where it is, using the
 `OSM_` tables that come from OpenStreetMap. Gold is built from those: `DIM_`
-tables describe the listings and the zones, the `FCT_` tables hold dates and
+tables describe the listings, the homes behind them and the zones, the `FCT_` tables hold dates and
 prices, and the `MART_` table is the one I read. Only the main columns are shown.
 
 ```mermaid
@@ -138,6 +138,9 @@ erDiagram
     DIM_LISTING ||--|| FCT_LISTING_LIFECYCLE : "listing_key"
     DIM_ZONE ||--o{ DIM_LISTING : "zone_key"
     DIM_ZONE ||--o{ FCT_LISTING_LIFECYCLE : "zone_key"
+    INT_LISTING_LIFECYCLE ||--|| INT_LISTING_PROPERTY : "listing_key"
+    INT_LISTING_PROPERTY }|--|| DIM_PROPERTY : "same home"
+    DIM_PROPERTY ||--|{ DIM_LISTING : "property_key"
     DIM_LISTING ||--|{ FCT_LISTING_HISTORY : "listing_key"
     DIM_ZONE ||--o{ FCT_LISTING_HISTORY : "zone_key"
     DIM_LISTING ||--o| MART_APARTMENT_COMPARABLES : "listing_key"
@@ -355,8 +358,22 @@ erDiagram
         string osm_zone_id PK
         string market_zone_name
     }
+    INT_LISTING_PROPERTY {
+        string listing_key PK
+        string property_key "the home it belongs to"
+        string match_type "single, cross_agency, repost"
+        boolean is_in_development
+    }
+    DIM_PROPERTY {
+        string property_key PK
+        number listings
+        number agencies
+        boolean is_listed_now
+        number lowest_price_now_usd
+    }
     DIM_LISTING {
         string listing_key PK
+        string property_key FK
         string zone_key FK
         string property_type
         string operation
@@ -420,6 +437,10 @@ This is where most of the real work happens:
   closest to its spot on the map. OpenStreetMap often splits the city into
   smaller zones than people do, so I name each zone the way most agents do:
   what the map calls "Huantaqui 2", they call Achumani.
+- The same home can be listed twice, by two agencies or by one that takes it
+  down and publishes it again. When I'm fairly sure it's the same one, it counts
+  once. New buildings full of near-identical apartments are marked, so they
+  don't drag the prices of a whole neighbourhood.
 
 dbt also tests the results every time it runs. It checks, for example, that
 no listing shows up twice in the same scrape, and it warns me when an

@@ -12,6 +12,7 @@ with final as (
             'zones.osm_municipality',
             'zones.market_zone_name'
         ) }} as zone_key,
+        property_links.property_key,
         listings.property_type,
         listings.operation,
         coalesce(listings.built_m2, details.built_m2) as built_m2,
@@ -31,6 +32,8 @@ with final as (
         details.has_balcony,
         details.has_security,
         details.photo_count,
+        property_links.is_in_development,
+        property_links.similar_units_nearby,
         zones.latitude,
         zones.longitude,
         zones.market_zone_source,
@@ -44,6 +47,8 @@ with final as (
     from {{ ref('int_listing_lifecycle') }} as listings
     inner join {{ ref('int_listing_zone') }} as zones
         on listings.listing_key = zones.listing_key
+    inner join {{ ref('int_listing_property') }} as property_links
+        on listings.listing_key = property_links.listing_key
     left join {{ ref('int_listing_details__unified') }} as details
         on listings.listing_key = details.listing_key
 
