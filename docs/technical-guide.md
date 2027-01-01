@@ -36,9 +36,10 @@ OpenStreetMap ─> dbt seeds osm_* ─────────────>┤
                                                ▼
                        SILVER int_listing_lifecycle, int_listing_details__unified,
                               int_listing_zone  (all agencies, one row per listing),
+                              int_listing_property  (listings that are likely the same home),
                               int_osm_zone_market_names  (one row per zone, for review)
                                                ▼
-                       GOLD dim_listing, dim_zone, fct_listing_lifecycle, fct_listing_history,
+                       GOLD dim_listing, dim_property, dim_zone, fct_listing_lifecycle, fct_listing_history,
                               mart_apartment_comparables  (tables)
                        planned: monthly market movement
 ```
@@ -57,6 +58,11 @@ OpenStreetMap ─> dbt seeds osm_* ─────────────>┤
   is, in order: the agency's own zone label, a manual override, the label most
   agents use for that OpenStreetMap zone, the OpenStreetMap name, or a broad
   agency label such as "Sur".
+- `int_listing_property` joins listings of one home only when each is the
+  other's single candidate, so it misses some repeats rather than merging
+  different homes. Near-identical units of a development are flagged
+  (`is_in_development`), not merged. Medians do not exclude either by
+  themselves: filter or count by `property_key`.
 - OpenStreetMap data is © OpenStreetMap contributors under the ODbL: credit it
   when publishing results, and share any published derived database under the
   same licence.
@@ -172,7 +178,7 @@ See [pipelines/orchestration/airflow/README.md](../pipelines/orchestration/airfl
 | Listing details | Loaded for all four agencies (first full runs 2026-12-26 and 2026-12-27, new listings added 2026-12-29) |
 | Bronze | Loaded by COPY INTO from Azure Blob |
 | Silver staging | Listings and listing details for all four agencies |
-| Silver intermediate | Listing lifecycle, unified details, zones and market zone names, built in Snowflake |
-| Gold | `dim_listing`, `dim_zone`, `fct_listing_lifecycle`, `fct_listing_history` and `mart_apartment_comparables` built. Planned: `dim_agency`, `dim_date` and `mart_market_monthly`, once there are more scrapes |
+| Silver intermediate | Listing lifecycle, unified details, likely same homes, zones and market zone names, built in Snowflake |
+| Gold | `dim_listing`, `dim_property`, `dim_zone`, `fct_listing_lifecycle`, `fct_listing_history` and `mart_apartment_comparables` built. Planned: `dim_agency`, `dim_date` and `mart_market_monthly`, once there are more scrapes |
 | Airflow | Runs the four listing scrapers only (no detail runs, Bronze load or dbt). Ported, not yet started in this project (set `AIRFLOW_UID` in `.env`) |
 | Tests | Python unit tests for scrapers, completeness checks and the listing-detail workflows |

@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: int_listing_property
+    description: >
+      Silver intermediate (table): one row per listing with the likely home it belongs to. A careful best
+      guess: listings are joined only when each is the only candidate for the other, so some repeats are
+      missed (agencies often place the pin elsewhere or ask another price). Sale and rent listings of
+      one home are not joined. Identical units of a development are flagged, not merged.
+    columns:
+      - name: listing_key
+        description: "Agency code and listing id ('c21:12345')."
+        data_tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('int_listing_lifecycle')
+                field: listing_key
+      - name: property_key
+        description: "Smallest listing_key among the listings of the home. Can change when new scrapes are matched."
+        data_tests:
+          - not_null
+      - name: match_type
+        description: "single, cross_agency (same home at another agency), repost (published again by the same agency under a new id) or cross_agency+repost."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["single", "cross_agency", "repost", "cross_agency+repost"]
+      - name: match_confidence
+        description: "high when price is within 1% and bathrooms agree, else medium; NULL for single listings."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["high", "medium"]
+      - name: is_matchable
+        description: "FALSE when the listing lacks a reliable pin, a price or a size, so repeats cannot be detected."
+        data_tests:
+          - not_null
+      - name: similar_units_nearby
+        description: "Near-identical listings within 100 m; NULL when the listing cannot be matched."
+      - name: is_in_development
+        description: "TRUE when at least 4 near-identical listings (size within 10%, price per m2 within 15%) are within 100 m: likely units of one development, not repeats of one home."
+        data_tests:
+          - not_null

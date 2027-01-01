@@ -162,3 +162,8 @@ row-level data here.
   of the apartment being priced is kept out of it.
 - 2027-01-01: added `FCT_LISTING_HISTORY` (one row per listing per scrape). Named
   "history" rather than "snapshot" to avoid confusion with dbt snapshots.
+- 2027-01-01: added `SILVER.INT_LISTING_PROPERTY` and `GOLD.DIM_PROPERTY`. 74
+  pairs of listings joined: 28 across agencies and 46 published again by the
+  same agency. 5,721 of 18,401 listings cannot be checked (no reliable pin,
+  price or size). Cross-agency repeats proved rare; developments with many
+  near-identical units distort medians far more.

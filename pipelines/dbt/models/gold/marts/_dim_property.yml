@@ -1,0 +1,91 @@
+version: 2
+
+models:
+  - name: dim_property
+    description: >
+      Gold dimension: one row per likely home. Listings of the same home at several agencies, or published
+      again by one agency, count once; see int_listing_property for the rules. A careful best guess that
+      misses some repeats. Details come from the most recently seen listing. Joins dim_listing on property_key.
+    columns:
+      - name: property_key
+        description: "Likely home; one row each. Can change when new scrapes are matched."
+        data_tests:
+          - not_null
+          - unique
+      - name: main_listing_key
+        description: "Most recently seen listing of the home, which the details come from."
+        data_tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('dim_listing')
+                field: listing_key
+      - name: zone_key
+        description: "Zone of the home; joins dim_zone."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_zone')
+                field: zone_key
+      - name: listings
+        description: "Listings of this home."
+        data_tests:
+          - not_null
+      - name: agencies
+        description: "Agencies that listed it."
+      - name: agency_list
+        description: "Their codes."
+      - name: match_type
+        description: "single, cross_agency, repost or a combination."
+        data_tests:
+          - not_null
+      - name: match_confidence
+        description: "high or medium; NULL for homes with one listing."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["high", "medium"]
+      - name: is_matchable
+        description: "FALSE when the listing lacks a reliable pin, a price or a size, so repeats cannot be detected."
+      - name: is_in_development
+        description: "TRUE when at least 4 near-identical listings (size within 10%, price per m2 within 15%) are within 100 m: likely units of one development, not repeats of one home."
+        data_tests:
+          - not_null
+      - name: similar_units_nearby
+        description: "Near-identical listings within 100 m; NULL when the listing cannot be matched."
+      - name: property_type
+        description: "Normalized property type."
+      - name: operation
+        description: "venta, alquiler or anticretico."
+      - name: built_m2
+        description: "Built area, square metres."
+      - name: land_m2
+        description: "Land area, square metres."
+      - name: bedrooms
+        description: "Bedrooms."
+      - name: bathrooms
+        description: "Bathrooms."
+      - name: last_price_usd
+        description: "Last asking price of the main listing, USD."
+      - name: price_usd_per_m2
+        description: "Its asking price per square metre."
+      - name: lowest_price_now_usd
+        description: "Lowest asking price among its current listings; NULL when none is listed."
+      - name: highest_price_now_usd
+        description: "Highest asking price among its current listings."
+      - name: first_seen_date
+        description: "First day any of its listings was seen."
+      - name: last_seen_date
+        description: "Last day any of its listings was seen."
+      - name: is_listed_now
+        description: "TRUE when any of its listings is in the latest scrape."
+        data_tests:
+          - not_null
+      - name: latitude
+        description: "Latitude (WGS84)."
+      - name: longitude
+        description: "Longitude (WGS84)."
+      - name: url
+        description: "Page of the main listing."

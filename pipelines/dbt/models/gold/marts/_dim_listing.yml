@@ -30,6 +30,16 @@ models:
               arguments:
                 to: ref('dim_zone')
                 field: zone_key
+      - name: property_key
+        description: "Likely home the listing belongs to; joins dim_property. Can change when new scrapes are matched."
+        data_tests:
+          - not_null
+      - name: is_in_development
+        description: "TRUE when at least 4 near-identical listings (size within 10%, price per m2 within 15%) are within 100 m: likely units of one development, not repeats of one home."
+        data_tests:
+          - not_null
+      - name: similar_units_nearby
+        description: "Near-identical listings within 100 m; NULL when the listing cannot be matched."
       - name: property_type
         description: "Normalized type: casa, departamento, terreno..."
       - name: operation
