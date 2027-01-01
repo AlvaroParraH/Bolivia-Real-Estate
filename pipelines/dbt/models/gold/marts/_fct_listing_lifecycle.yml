@@ -1,0 +1,69 @@
+version: 2
+
+models:
+  - name: fct_listing_lifecycle
+    description: >
+      Gold fact: one row per listing per agency with its time on the market, asking-price changes and
+      status. Asking prices, not sale prices. Removed is an upper bound for sales. History starts on
+      2026-12-14, so first_seen_date and days_listed are lower bounds for older listings.
+    columns:
+      - name: listing_key
+        description: "Agency code and listing id ('c21:12345'). Joins dim_listing."
+        data_tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('dim_listing')
+                field: listing_key
+      - name: zone_key
+        description: "Zone of the listing; joins dim_zone."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_zone')
+                field: zone_key
+      - name: source
+        description: "Agency code."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["c21", "remax", "alfa", "firmacasas"]
+      - name: first_seen_date
+        description: "First day a scrape showed the listing (Bolivian time)."
+        data_tests:
+          - not_null
+      - name: last_seen_date
+        description: "Last day a scrape showed the listing (Bolivian time)."
+        data_tests:
+          - not_null
+      - name: gone_since_date
+        description: "Day of the first scrape it was missing from; NULL while listed."
+      - name: lifecycle_status
+        description: "active, under_offer, sold_confirmed, rented_confirmed, withdrawn, missing_once, removed_sale or removed_rental; see int_listing_lifecycle."
+        data_tests:
+          - not_null
+      - name: is_in_latest_batch
+        description: "TRUE when it is in its agency's latest scrape."
+        data_tests:
+          - not_null
+      - name: batches_seen
+        description: "Scrapes that showed the listing."
+      - name: batches_missed
+        description: "Scrapes run since it was last seen."
+      - name: days_listed
+        description: "Days between first and last time seen."
+      - name: first_price_usd
+        description: "First plausible asking price, USD."
+      - name: last_price_usd
+        description: "Last plausible asking price, USD."
+      - name: price_change_usd
+        description: "last_price_usd - first_price_usd."
+      - name: price_change_pct
+        description: "Price change as a percentage of the first price."
+      - name: price_changes
+        description: "Times the asking price changed between scrapes."
+      - name: price_usd_per_m2
+        description: "Asking price per square metre, from the last scrape (land area for terreno)."
