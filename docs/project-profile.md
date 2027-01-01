@@ -167,3 +167,5 @@ row-level data here.
   same agency. 5,721 of 18,401 listings cannot be checked (no reliable pin,
   price or size). Cross-agency repeats proved rare; developments with many
   near-identical units distort medians far more.
+- 2027-01-01: added `GOLD.MART_ZONE_PRICES` and the `typical` medians in
+  `MART_APARTMENT_COMPARABLES`: each likely home once, developments left out.

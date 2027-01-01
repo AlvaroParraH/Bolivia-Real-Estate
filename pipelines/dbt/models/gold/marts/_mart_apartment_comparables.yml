@@ -17,6 +17,10 @@ models:
               arguments:
                 to: ref('dim_listing')
                 field: listing_key
+      - name: property_key
+        description: "Likely home; joins dim_property. Listings of one home share it."
+        data_tests:
+          - not_null
       - name: source
         description: "Agency code."
       - name: department
@@ -79,6 +83,20 @@ models:
         description: "FALSE for missing coordinates, default pins and pins in another department."
         data_tests:
           - not_null
+      - name: is_in_development
+        description: "TRUE for likely units of a development (many near-identical listings nearby)."
+        data_tests:
+          - not_null
+      - name: is_counted_in_typical
+        description: "TRUE for the one listing per home, outside developments, that the typical median uses."
+        data_tests:
+          - not_null
+      - name: zone_typical_homes
+        description: "Homes behind zone_typical_usd_per_m2; treat it with care below 5."
+      - name: zone_typical_usd_per_m2
+        description: "Median asking price per square metre in the zone, each home once and developments left out. Prefer it to zone_median_usd_per_m2. NULL when the zone only has developments."
+      - name: pct_vs_zone_typical
+        description: "How far this listing is from zone_typical_usd_per_m2, percent."
       - name: is_zone_known
         description: "FALSE when the zone is unknown."
       - name: url
@@ -86,7 +104,7 @@ models:
       - name: zone_apartments
         description: "Comparable apartments in the zone; treat the median with care when it is small."
       - name: zone_median_usd_per_m2
-        description: "Median asking price per square metre of those apartments."
+        description: "Median asking price per square metre of those apartments, developments and repeats included."
       - name: municipality_median_usd_per_m2
         description: "Same median for the municipality."
       - name: pct_vs_zone_median

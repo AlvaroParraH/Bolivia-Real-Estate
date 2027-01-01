@@ -73,9 +73,9 @@ finished than the last:
   consistent names and one row per listing per scrape. It's also where the four
   agencies come together, with one row per listing that says how long it has
   been listed, how its price has moved and which neighbourhood it's in.
-- **Gold** holds the answers. The first one is ready: the apartments for sale
-  right now that I can compare mine with, next to the usual price per square
-  metre in their neighbourhood. How many listings disappear each month comes
+- **Gold** holds the answers. The first ones are ready: the apartments for sale
+  right now that I can compare mine with, and the usual price per square metre
+  in each neighbourhood, by type and size. How many listings disappear each month comes
   next, once I have more scrapes.
 
 I keep loading and cleaning apart. The account that loads the raw files can
@@ -97,7 +97,7 @@ The `INT_` tables then put the four agencies together: one follows each listing
 from scrape to scrape, one holds its details and one says where it is, using the
 `OSM_` tables that come from OpenStreetMap. Gold is built from those: `DIM_`
 tables describe the listings, the homes behind them and the zones, the `FCT_` tables hold dates and
-prices, and the `MART_` table is the one I read. Only the main columns are shown.
+prices, and the `MART_` tables are the ones I read. Only the main columns are shown.
 
 ```mermaid
 erDiagram
@@ -143,6 +143,7 @@ erDiagram
     DIM_PROPERTY ||--|{ DIM_LISTING : "property_key"
     DIM_LISTING ||--|{ FCT_LISTING_HISTORY : "listing_key"
     DIM_ZONE ||--o{ FCT_LISTING_HISTORY : "zone_key"
+    DIM_ZONE ||--o{ MART_ZONE_PRICES : "zone_key"
     DIM_LISTING ||--o| MART_APARTMENT_COMPARABLES : "listing_key"
 
     RAW_C21_LISTINGS {
@@ -405,12 +406,21 @@ erDiagram
         number price_usd
         number price_change_usd
     }
+    MART_ZONE_PRICES {
+        string zone_price_key PK
+        string zone_key FK
+        string property_type
+        string operation
+        string size_band
+        number homes
+        number median_usd_per_m2
+    }
     MART_APARTMENT_COMPARABLES {
         string listing_key PK
         string zone_name
         number price_usd_per_m2
-        number zone_median_usd_per_m2
-        number pct_vs_zone_median "above or below its zone"
+        number zone_typical_usd_per_m2 "without developments"
+        number pct_vs_zone_typical "above or below its zone"
     }
 ```
 
