@@ -12,7 +12,7 @@ the project is and why it exists, see the [main README](../README.md).
 | Data sensitivity | Contains personal data at the source (agent names/phones); scrapers drop it except Firmacasas `AGENT_NAME`/`AGENT_PHONE` in Bronze |
 | Consumers | Personal analysis |
 | Environment | dev |
-| Sources | C21, RE/MAX and ALFA (web scraping), Firmacasas (public API); ALFA details are automatically extracted from public listing pages under written authorization |
+| Sources | C21, RE/MAX and ALFA (web scraping), Firmacasas (public API); ALFA details are automatically extracted from public listing pages under written authorization. Zone, district and municipality reference data from OpenStreetMap (ODbL) |
 
 Decisions and open issues: [project-profile.md](project-profile.md).
 
@@ -31,6 +31,12 @@ Listing details (C21, RE/MAX, Firmacasas, ALFA) ┴─> Parquet ─> Azure Blob 
                                 dbt Project on │ Snowflake (REAL_ESTATE_DEV_TRANSFORMER)
                                                ▼
                        SILVER stg_<source>__listings, stg_<source>__listing_details  (cleaned views)
+                                               │
+OpenStreetMap ─> dbt seeds osm_* ─────────────>┤
+                                               ▼
+                       SILVER int_listing_lifecycle, int_listing_details__unified,
+                              int_listing_zone  (all agencies, one row per listing),
+                              int_osm_zone_market_names  (one row per zone, for review)
                                                ▼
                        GOLD (planned): monthly exit rate, price per m² by area, listing counts
 ```
@@ -42,6 +48,16 @@ Listing details (C21, RE/MAX, Firmacasas, ALFA) ┴─> Parquet ─> Azure Blob 
   Bronze when it finishes. ALFA detail requests are spaced by at least one
   second and collect only allow-listed public property facts; see the
   authorization conditions in the [Bronze guide](../pipelines/ingestion/bronze/README.md#listing-details-c21-remax-firmacasas-alfa).
+- A listing counts as removed only after it is missing from two scrapes in a
+  row; `removed_sale` and `removed_rental` are upper bounds for deals, not
+  confirmed ones. Statuses published by C21 and RE/MAX take precedence.
+- `int_listing_zone` places each listing by its coordinates. `market_zone_name`
+  is, in order: the agency's own zone label, a manual override, the label most
+  agents use for that OpenStreetMap zone, the OpenStreetMap name, or a broad
+  agency label such as "Sur".
+- OpenStreetMap data is © OpenStreetMap contributors under the ODbL: credit it
+  when publishing results, and share any published derived database under the
+  same licence.
 - Sources: https://c21.com.bo, https://remax.bo, https://firmacasas.com, https://alfa.bo.
 
 ## Repository layout
@@ -49,6 +65,7 @@ Listing details (C21, RE/MAX, Firmacasas, ALFA) ┴─> Parquet ─> Azure Blob 
 | Path | Contents |
 |---|---|
 | `pipelines/ingestion/bronze/` | Scrapers and runners ([README](../pipelines/ingestion/bronze/README.md)) |
+| `pipelines/ingestion/reference/` | `fetch_osm_zones.py`: refreshes the OpenStreetMap seeds |
 | `pipelines/dbt/` | dbt project for Silver and Gold, run as a dbt Project on Snowflake ([README](../pipelines/dbt/README.md)) |
 | `pipelines/orchestration/airflow/` | Local Airflow (Docker) and the pipeline DAG ([README](../pipelines/orchestration/airflow/README.md)) |
 | `infra/snowflake/governance/` | Roles, grants and setup SQL (ingestor, transformer, MCP server) |
@@ -113,9 +130,21 @@ snow sql -c <connection> --role REAL_ESTATE_DEV_INGESTOR \
 
 Idempotent: files already loaded are skipped.
 
+### Refresh the OpenStreetMap zones (only when fresher maps are wanted)
+
+```bash
+uv run python pipelines/ingestion/reference/fetch_osm_zones.py
+```
+
+Rewrites `osm_zones.csv`, `osm_districts.csv` and `osm_municipalities.csv` in
+`pipelines/dbt/seeds/` with three Overpass API requests. Review the diff, then
+deploy and build.
+
 ### Build Silver (dbt on Snowflake)
 
 Deploy and build commands are in the [dbt README](../pipelines/dbt/README.md).
+Merging a PR does not update Snowflake: the project there changes only when
+`snow dbt deploy` runs.
 Local checks without a connection:
 
 ```bash
@@ -137,10 +166,11 @@ See [pipelines/orchestration/airflow/README.md](../pipelines/orchestration/airfl
 
 | Area | State |
 |---|---|
-| Scrapers | Working; two full scrapes so far (2026-12-14 and 2026-12-23) |
-| Listing details | C21: first full run loaded (5,761 listings, 2026-12-26). RE/MAX, Firmacasas and ALFA detail implementations are in the working tree; Bronze schema changes still need to be applied |
+| Scrapers | Working; three full scrapes so far (2026-12-14, 2026-12-23 and 2026-12-29) |
+| Listing details | Loaded for all four agencies (first full runs 2026-12-26 and 2026-12-27, new listings added 2026-12-29) |
 | Bronze | Loaded by COPY INTO from Azure Blob |
-| Silver | Staging models for all four sources plus listing details for C21, RE/MAX, Firmacasas and ALFA |
-| Silver intermediate, Gold | Planned: listing history across scrapes, monthly exit rate, price per m² by area |
-| Airflow | Ported, not yet started in this project (set `AIRFLOW_UID` in `.env`) |
+| Silver staging | Listings and listing details for all four agencies |
+| Silver intermediate | Listing lifecycle, unified details, zones and market zone names, built in Snowflake |
+| Gold | Planned: comparables for pricing an apartment, monthly exit rate, price per m² by area |
+| Airflow | Runs the four listing scrapers only (no detail runs, Bronze load or dbt). Ported, not yet started in this project (set `AIRFLOW_UID` in `.env`) |
 | Tests | Python unit tests for scrapers, completeness checks and the listing-detail workflows |

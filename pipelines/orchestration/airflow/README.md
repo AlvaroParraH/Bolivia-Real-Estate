@@ -12,7 +12,9 @@ Playwright + Chromium, azure-storage-blob and pyarrow.
 scrape_c21 >> scrape_remax >> scrape_firmacasas >> scrape_alfa
 ```
 
-Scrapers upload to Azure Blob when Azure credentials are present.
+Scrapers upload to Azure Blob when Azure credentials are present. The DAG does
+not run the listing-detail runners, the Bronze load or dbt; run those by hand
+(see the [technical guide](../../../docs/technical-guide.md#run)).
 
 ## Configuration
 
