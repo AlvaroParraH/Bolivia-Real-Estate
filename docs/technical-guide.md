@@ -77,6 +77,7 @@ OpenStreetMap ─> dbt seeds osm_* ─────────────>┤
 | `pipelines/ingestion/bronze/` | Scrapers and runners ([README](../pipelines/ingestion/bronze/README.md)) |
 | `pipelines/ingestion/reference/` | `fetch_osm_zones.py`: refreshes the OpenStreetMap seeds |
 | `pipelines/dbt/` | dbt project for Silver and Gold, run as a dbt Project on Snowflake ([README](../pipelines/dbt/README.md)) |
+| `pipelines/orchestration/run_weekly.py` | The weekly update: every step in order ([how to run it](#weekly-update-everything-in-order)) |
 | `pipelines/orchestration/airflow/` | Local Airflow (Docker) and the pipeline DAG ([README](../pipelines/orchestration/airflow/README.md)) |
 | `infra/snowflake/governance/` | Roles, grants and setup SQL (ingestor, transformer, MCP server) |
 | `infra/snowflake/migrations/` | Snowflake objects by layer and type ([README](../infra/snowflake/migrations/README.md)) |
@@ -111,6 +112,33 @@ password + MFA on each command. Use a named CLI connection (browser sign-in,
 token cached in the OS keychain) instead.
 
 ## Run
+
+### Weekly update (everything in order)
+
+```bash
+caffeinate -i uv run --env-file .env pipelines/orchestration/run_weekly.py
+```
+
+Runs these steps and stops at the first one that fails:
+
+1. `scrape_c21`, `scrape_remax`, `scrape_firmacasas`, `scrape_alfa`
+2. `load_bronze`
+3. `details_c21`, `details_remax`, `details_firmacasas`, `details_alfa` (new listings only)
+4. `recheck_c21` (how the C21 listings that left ended)
+5. `dbt_build` (Silver and Gold, with their tests)
+
+It first checks the Azure settings and the Snowflake sign-in, so it does not fail
+halfway for lack of a login. `caffeinate -i` keeps a Mac awake meanwhile.
+
+If a step fails, fix it and continue with `--from STEP`, as the message says. Do
+not start again from the top: that scrapes the same week twice, and a listing
+counts as removed once it is missing from two scrapes. `--skip STEP` leaves a step
+out, for example an agency whose site is down, and `--dry-run` only shows the
+commands. The output is kept in `logs/weekly_run_<time>.log`.
+
+It does not deploy dbt: it builds the version last deployed to Snowflake.
+
+The sections below run each part by hand.
 
 ### Scrapers
 

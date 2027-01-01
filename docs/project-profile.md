@@ -176,3 +176,5 @@ row-level data here.
   since 2026-12-14 and whose ending is known, 76 of 484 for sale closed (16%)
   and 125 of 172 for rent (73%): a departure means far less for sales than for
   rentals.
+- 2027-01-01: `pipelines/orchestration/run_weekly.py` runs the weekly update in
+  order, by hand for now (not scheduled). Airflow stays unused.

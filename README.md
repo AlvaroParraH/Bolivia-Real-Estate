@@ -471,5 +471,9 @@ I deploy the project to Snowflake and Snowflake runs it, so there's no
 separate server to look after and no password stored anywhere. The run uses
 the permissions of whoever starts it.
 
+Once a week, one command does everything in order: it scrapes the four agencies,
+loads the files, opens the new listings and rebuilds the clean tables. If a step
+fails it stops there, so I never build on half a scrape.
+
 I manage the Python packages with **uv**, and the SQL is checked with
 **SQLFluff** before it goes in.
