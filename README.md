@@ -87,349 +87,68 @@ It also keeps costs low. Snowflake only charges while it's actually running
 a query. I use its smallest size, and it switches itself off after five
 minutes without work, so a project like this costs very little to run.
 
-This is how the tables fit together. The `RAW_` tables are Bronze, the
-`DIM_`, `FCT_` and `MART_` tables are Gold, and all the others are Silver. Each scrape adds new rows to Bronze, and each Bronze table
-is cleaned into one Silver table with the same shape for every agency. Each
-agency's listing details, fetched once per listing, are linked to its
-listings by the listing id.
-
-The `INT_` tables then put the four agencies together: one follows each listing
-from scrape to scrape, one holds its details and one says where it is, using the
-`OSM_` tables that come from OpenStreetMap. Gold is built from those: `DIM_`
-tables describe the listings, the homes behind them and the zones, the `FCT_` tables hold dates and
-prices, and the `MART_` tables are the ones I read. Only the main columns are shown.
+This is the path the data takes, from the websites to the tables I read. Each
+arrow means "is used to build". The four agencies go through the same steps, so
+their tables share a box.
 
 ```mermaid
-erDiagram
-    RAW_C21_LISTINGS }o--|| STG_C21__LISTINGS : "cleaned into"
-    RAW_REMAX_LISTINGS }o--|| STG_REMAX__LISTINGS : "cleaned into"
-    RAW_ALFA_LISTINGS }o--|| STG_ALFA__LISTINGS : "cleaned into"
-    RAW_FIRMACASAS_LISTINGS }o--|| STG_FIRMACASAS__LISTINGS : "cleaned into"
-    RAW_C21_LISTING_DETAILS }o--|| STG_C21__LISTING_DETAILS : "cleaned into"
-    RAW_REMAX_LISTING_DETAILS }o--|| STG_REMAX__LISTING_DETAILS : "cleaned into"
-    RAW_ALFA_LISTING_DETAILS }o--|| STG_ALFA__LISTING_DETAILS : "cleaned into"
-    RAW_FIRMACASAS_LISTING_DETAILS }o--|| STG_FIRMACASAS__LISTING_DETAILS : "cleaned into"
-    RAW_C21_LISTINGS }o--o| RAW_C21_LISTING_DETAILS : "property_id"
-    RAW_REMAX_LISTINGS }o--o| RAW_REMAX_LISTING_DETAILS : "property_id"
-    RAW_ALFA_LISTINGS }o--o| RAW_ALFA_LISTING_DETAILS : "property_id"
-    RAW_FIRMACASAS_LISTINGS }o--o| RAW_FIRMACASAS_LISTING_DETAILS : "property_id"
-    STG_C21__LISTINGS }o--o| STG_C21__LISTING_DETAILS : "listing_id"
-    STG_REMAX__LISTINGS }o--o| STG_REMAX__LISTING_DETAILS : "listing_id"
-    STG_ALFA__LISTINGS }o--o| STG_ALFA__LISTING_DETAILS : "listing_id"
-    STG_FIRMACASAS__LISTINGS }o--o| STG_FIRMACASAS__LISTING_DETAILS : "listing_id"
-    STG_C21__LISTINGS }o--|| INT_LISTING_LIFECYCLE : "combined into"
-    STG_REMAX__LISTINGS }o--|| INT_LISTING_LIFECYCLE : "combined into"
-    STG_ALFA__LISTINGS }o--|| INT_LISTING_LIFECYCLE : "combined into"
-    STG_FIRMACASAS__LISTINGS }o--|| INT_LISTING_LIFECYCLE : "combined into"
-    RAW_C21_LISTING_DETAILS ||--|| STG_C21__LISTING_STATUS_CHECKS : "every check"
-    STG_C21__LISTING_STATUS_CHECKS }|--|| INT_LISTING_LIFECYCLE : "how it ended"
-    STG_C21__LISTING_DETAILS ||--o| INT_LISTING_DETAILS__UNIFIED : "combined into"
-    STG_REMAX__LISTING_DETAILS ||--o| INT_LISTING_DETAILS__UNIFIED : "combined into"
-    STG_ALFA__LISTING_DETAILS ||--o| INT_LISTING_DETAILS__UNIFIED : "combined into"
-    STG_FIRMACASAS__LISTING_DETAILS ||--o| INT_LISTING_DETAILS__UNIFIED : "combined into"
-    INT_LISTING_LIFECYCLE ||--o| INT_LISTING_DETAILS__UNIFIED : "listing_key"
-    INT_LISTING_LIFECYCLE ||--|| INT_LISTING_ZONE : "listing_key"
-    OSM_ZONES |o--o{ INT_LISTING_ZONE : "nearest zone"
-    OSM_DISTRICTS |o--o{ INT_LISTING_ZONE : "lies in"
-    OSM_MUNICIPALITIES |o--o{ INT_LISTING_ZONE : "lies in"
-    OSM_ZONES ||--o| INT_OSM_ZONE_MARKET_NAMES : "name agents use"
-    OSM_ZONES ||--o| ZONE_NAME_OVERRIDES : "fixed by hand"
-    INT_LISTING_LIFECYCLE ||--|| FCT_LISTING_LIFECYCLE : "built from"
-    INT_LISTING_DETAILS__UNIFIED |o--|| DIM_LISTING : "built from"
-    INT_LISTING_ZONE }|--|| DIM_ZONE : "built from"
-    DIM_LISTING ||--|| FCT_LISTING_LIFECYCLE : "listing_key"
-    DIM_ZONE ||--o{ DIM_LISTING : "zone_key"
-    DIM_ZONE ||--o{ FCT_LISTING_LIFECYCLE : "zone_key"
-    INT_LISTING_LIFECYCLE ||--|| INT_LISTING_PROPERTY : "listing_key"
-    INT_LISTING_PROPERTY }|--|| DIM_PROPERTY : "same home"
-    DIM_PROPERTY ||--|{ DIM_LISTING : "property_key"
-    DIM_LISTING ||--|{ FCT_LISTING_HISTORY : "listing_key"
-    DIM_ZONE ||--o{ FCT_LISTING_HISTORY : "zone_key"
-    DIM_ZONE ||--o{ MART_ZONE_PRICES : "zone_key"
-    DIM_LISTING ||--o| MART_APARTMENT_COMPARABLES : "listing_key"
+flowchart TB
+    WEB(["Agency websites"]) --> AZURE[("Azure Blob Storage")]
+    AZURE --> RAW_L & RAW_D
+    OSM(["OpenStreetMap"]) --> OSM_T
+    HAND(["Lists I keep by hand"]) --> PLACES & OVERRIDES
 
-    RAW_C21_LISTINGS {
-        string PROPERTY_ID "listing id at the agency"
-        string _BATCH_ID "which scrape"
-        string PROPERTY_TYPE
-        string CITY
-        number PRICE_AMOUNT
-        number LAND_M2
-        number CONSTRUCTION_M2
-        string URL
-        string _SOURCE_FILE "file it came from"
-    }
-    RAW_REMAX_LISTINGS {
-        string PROPERTY_ID
-        string _BATCH_ID
-        string PROPERTY_TYPE
-        string TRANSACTION_TYPE
-        string PRICE_TEXT
-        float LATITUDE
-        float LONGITUDE
-        string URL
-    }
-    RAW_ALFA_LISTINGS {
-        string PROPERTY_ID
-        string _BATCH_ID
-        string PROPERTY_TYPE
-        string TRANSACTION_TYPE
-        number PRICE_AMOUNT
-        string CURRENCY
-        string URL
-    }
-    RAW_FIRMACASAS_LISTINGS {
-        string PROPERTY_ID
-        string _BATCH_ID
-        string PROPERTY_CATEGORY
-        string TRANSACTION_TYPE
-        number PRICE_AMOUNT
-        string CURRENCY
-        string URL
-    }
-    RAW_C21_LISTING_DETAILS {
-        string PROPERTY_ID "fetched once per listing"
-        string FETCH_STATUS
-        float LATITUDE
-        float LONGITUDE
-        number PARKING_SPACES
-        number YEAR_BUILT
-        string FEATURES_JSON "amenities"
-        string PHOTO_URLS "all photos, as JSON"
-    }
-    RAW_REMAX_LISTING_DETAILS {
-        string PROPERTY_ID "fetched once per listing"
-        string FETCH_STATUS
-        string LISTING_STATUS "Activa, Vendida, Alquilado..."
-        float LATITUDE
-        float LONGITUDE
-        float PRICE_USD
-        string FEATURES_JSON "amenities"
-        string PHOTO_URLS "all photos, as JSON"
-    }
-    RAW_ALFA_LISTING_DETAILS {
-        string PROPERTY_ID "fetched once per listing"
-        string FETCH_STATUS
-        string PROPERTY_SUBTYPE
-        number FLOOR_NUMBER
-        number YEAR_BUILT
-        float LATITUDE
-        float LONGITUDE
-        string FEATURES_JSON "amenities"
-        string PHOTO_URLS "all photos, as JSON"
-    }
-    RAW_FIRMACASAS_LISTING_DETAILS {
-        string PROPERTY_ID "fetched once per listing"
-        string FETCH_STATUS
-        float OFFER_PRICE
-        float BUILT_M2
-        number YEAR_BUILT
-        float LATITUDE
-        float LONGITUDE
-        string FEATURES_JSON "amenities"
-        string PHOTO_URLS "all photos, as JSON"
-    }
-    STG_C21__LISTINGS {
-        string listing_id PK
-        string batch_id PK
-        string department
-        string property_type "casa, departamento, terreno"
-        string operation "venta, alquiler, anticretico"
-        number price_usd
-        number built_m2
-        number land_m2
-        number price_usd_per_m2
-        boolean is_price_plausible
-    }
-    STG_REMAX__LISTINGS {
-        string listing_id PK
-        string batch_id PK
-        string department
-        number price_usd
-        number price_usd_per_m2
-    }
-    STG_ALFA__LISTINGS {
-        string listing_id PK
-        string batch_id PK
-        string department
-        number price_usd
-        number price_usd_per_m2
-    }
-    STG_FIRMACASAS__LISTINGS {
-        string listing_id PK
-        string batch_id PK
-        string department
-        number price_usd
-        number price_usd_per_m2
-    }
-    STG_C21__LISTING_DETAILS {
-        string listing_id PK
-        string municipality
-        float latitude
-        float longitude
-        number parking_spaces
-        number year_built
-        boolean has_private_pool
-        boolean has_elevator
-        variant photo_urls
-    }
-    STG_REMAX__LISTING_DETAILS {
-        string listing_id PK
-        string listing_status "sold and rented signal"
-        string zone_name
-        float latitude
-        float longitude
-        number price_usd
-        boolean has_pool
-        boolean has_parking
-        variant photo_urls
-    }
-    STG_ALFA__LISTING_DETAILS {
-        string listing_id PK
-        string property_subtype
-        string zone_name
-        number floor_number
-        number year_built
-        boolean has_elevator
-        boolean has_security
-        variant photo_urls
-    }
-    STG_FIRMACASAS__LISTING_DETAILS {
-        string listing_id PK
-        string zone_name
-        number built_m2
-        number year_built
-        boolean has_pool
-        boolean has_security
-        variant photo_urls
-    }
-    STG_C21__LISTING_STATUS_CHECKS {
-        string status_check_key PK
-        string listing_id
-        timestamp checked_at_utc
-        string listing_status "for sale, closed, expired..."
-    }
-    INT_LISTING_LIFECYCLE {
-        string listing_key PK "agency and listing id"
-        string lifecycle_status "active, missing_once, removed_sale..."
-        timestamp first_seen_at
-        timestamp last_seen_at
-        number batches_missed "scrapes missed in a row"
-        number first_price_usd
-        number last_price_usd
-        number price_changes
-    }
-    INT_LISTING_DETAILS__UNIFIED {
-        string listing_key PK
-        string property_type
-        float latitude
-        float longitude
-        number bedrooms
-        number parking_spaces
-        number year_built
-        boolean has_elevator
-        variant photo_urls
-    }
-    INT_LISTING_ZONE {
-        string listing_key PK
-        string market_zone_name "the name agents use"
-        string market_zone_source "where that name came from"
-        string osm_zone_name
-        string osm_district_name
-        string osm_municipality
-    }
-    INT_OSM_ZONE_MARKET_NAMES {
-        string osm_zone_id PK
-        string osm_zone_name
-        string agent_zone_name "most used by agents"
-        string market_zone_name
-        number listings
-    }
-    OSM_ZONES {
-        string osm_id PK
-        string zone_name
-        float latitude "centre of the zone"
-        float longitude
-        string municipality
-    }
-    OSM_DISTRICTS {
-        string osm_id PK
-        string district_name
-        string outline_wkt "its borders"
-    }
-    OSM_MUNICIPALITIES {
-        string osm_id PK
-        string municipality_name
-        string department
-        string outline_wkt "its borders"
-    }
-    ZONE_NAME_OVERRIDES {
-        string osm_zone_id PK
-        string market_zone_name
-    }
-    INT_LISTING_PROPERTY {
-        string listing_key PK
-        string property_key "the home it belongs to"
-        string match_type "single, cross_agency, repost"
-        boolean is_in_development
-    }
-    DIM_PROPERTY {
-        string property_key PK
-        number listings
-        number agencies
-        boolean is_listed_now
-        number lowest_price_now_usd
-    }
-    DIM_LISTING {
-        string listing_key PK
-        string property_key FK
-        string zone_key FK
-        string property_type
-        string operation
-        number built_m2
-        number bedrooms
-        boolean is_location_reliable
-    }
-    DIM_ZONE {
-        string zone_key PK
-        string zone_name
-        string municipality
-        string department
-    }
-    FCT_LISTING_LIFECYCLE {
-        string listing_key PK
-        string zone_key FK
-        date first_seen_date
-        date gone_since_date
-        string lifecycle_status
-        number last_price_usd
-        number price_usd_per_m2
-    }
-    FCT_LISTING_HISTORY {
-        string listing_history_key PK "one per listing per scrape"
-        string listing_key FK
-        string zone_key FK
-        date scrape_date
-        boolean is_new_listing
-        number price_usd
-        number price_change_usd
-    }
-    MART_ZONE_PRICES {
-        string zone_price_key PK
-        string zone_key FK
-        string property_type
-        string operation
-        string size_band
-        number homes
-        number median_usd_per_m2
-    }
-    MART_APARTMENT_COMPARABLES {
-        string listing_key PK
-        string zone_name
-        number price_usd_per_m2
-        number zone_typical_usd_per_m2 "without developments"
-        number pct_vs_zone_typical "above or below its zone"
-    }
+    subgraph BRONZE["Bronze: as scraped"]
+        RAW_L["<b>Search results</b><br/>RAW_C21_LISTINGS<br/>RAW_REMAX_LISTINGS<br/>RAW_ALFA_LISTINGS<br/>RAW_FIRMACASAS_LISTINGS"]
+        RAW_D["<b>Listing pages</b><br/>RAW_C21_LISTING_DETAILS<br/>RAW_REMAX_LISTING_DETAILS<br/>RAW_ALFA_LISTING_DETAILS<br/>RAW_FIRMACASAS_LISTING_DETAILS"]
+    end
+
+    subgraph SILVER["Silver: cleaned and combined"]
+        STG_L["<b>Clean search results</b><br/>STG_C21__LISTINGS<br/>STG_REMAX__LISTINGS<br/>STG_ALFA__LISTINGS<br/>STG_FIRMACASAS__LISTINGS"]
+        STG_D["<b>Clean listing pages</b><br/>STG_C21__LISTING_DETAILS<br/>STG_REMAX__LISTING_DETAILS<br/>STG_ALFA__LISTING_DETAILS<br/>STG_FIRMACASAS__LISTING_DETAILS"]
+        CHECKS["<b>How Century 21 listings ended</b><br/>STG_C21__LISTING_STATUS_CHECKS"]
+        PLACES["<b>City to department</b><br/>PLACE_DEPARTMENTS"]
+        OSM_T["<b>Map</b><br/>OSM_ZONES<br/>OSM_DISTRICTS<br/>OSM_MUNICIPALITIES"]
+        OVERRIDES["<b>Zone name fixes</b><br/>ZONE_NAME_OVERRIDES"]
+        LIFE["<b>Each listing over time</b><br/>INT_LISTING_LIFECYCLE"]
+        DETAILS["<b>Details, all agencies</b><br/>INT_LISTING_DETAILS__UNIFIED"]
+        ZONE["<b>Where each listing is</b><br/>INT_LISTING_ZONE"]
+        PROP["<b>Likely the same home</b><br/>INT_LISTING_PROPERTY"]
+        NAMES["<b>Zone names to review</b><br/>INT_OSM_ZONE_MARKET_NAMES"]
+    end
+
+    subgraph GOLD["Gold: the answers"]
+        D_LISTING["<b>Listings</b><br/>DIM_LISTING"]
+        D_ZONE["<b>Zones</b><br/>DIM_ZONE"]
+        D_PROPERTY["<b>Homes</b><br/>DIM_PROPERTY"]
+        F_LIFE["<b>Dates, prices, status</b><br/>FCT_LISTING_LIFECYCLE"]
+        F_HISTORY["<b>Price at every scrape</b><br/>FCT_LISTING_HISTORY"]
+        MARTS["<b>What I read</b><br/>MART_APARTMENT_COMPARABLES<br/>MART_ZONE_PRICES"]
+    end
+
+    RAW_L --> STG_L
+    RAW_D --> STG_D & CHECKS
+    PLACES --> STG_L & STG_D
+    STG_L & STG_D & CHECKS --> LIFE
+    STG_D --> DETAILS
+    LIFE & DETAILS & OSM_T & OVERRIDES --> ZONE
+    LIFE & DETAILS & ZONE --> PROP
+    ZONE & OSM_T & OVERRIDES --> NAMES
+    LIFE & DETAILS & ZONE & PROP --> D_LISTING
+    ZONE --> D_ZONE
+    LIFE & D_LISTING --> F_LIFE
+    STG_L & D_LISTING --> F_HISTORY
+    PROP & D_LISTING & F_LIFE --> D_PROPERTY
+    D_LISTING & D_ZONE & F_LIFE --> MARTS
+
+    classDef outside fill:#e8eaed,stroke:#5f6368,color:#202124
+    classDef bronze fill:#f3dcc6,stroke:#a8642a,color:#3b2310
+    classDef silver fill:#e3e8ee,stroke:#66788a,color:#1f2a35
+    classDef gold fill:#fbeeb8,stroke:#b58a00,color:#3d2f00
+    class WEB,AZURE,OSM,HAND outside
+    class RAW_L,RAW_D bronze
+    class STG_L,STG_D,CHECKS,PLACES,OSM_T,OVERRIDES,LIFE,DETAILS,ZONE,PROP,NAMES silver
+    class D_LISTING,D_ZONE,D_PROPERTY,F_LIFE,F_HISTORY,MARTS gold
 ```
 
 **dbt** turns those raw tables into clean ones. With dbt, every cleaning step
