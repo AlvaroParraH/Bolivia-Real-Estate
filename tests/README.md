@@ -21,6 +21,8 @@ approved integration-test workflow explicitly provides them.
   lock, stopping after repeated errors, and the `--recheck-gone` list.
 - `test_remax_city.py`, `test_remax_location.py`: RE/MAX city, address, zone,
   province and coordinates come from the structured location data.
+- `test_run_weekly.py`: weekly run order, `--from`/`--skip`, stopping at the first
+  failure, sign-in check before scraping and one run at a time.
 - `test_firmacasas_completeness.py`: Firmacasas unfiltered request, category
   labels and completeness against the API `count` (API mocked).
 - `test_completeness_all_sources.py`: the shared ±5% tolerance and its

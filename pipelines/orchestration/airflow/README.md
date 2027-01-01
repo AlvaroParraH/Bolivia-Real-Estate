@@ -13,8 +13,9 @@ scrape_c21 >> scrape_remax >> scrape_firmacasas >> scrape_alfa
 ```
 
 Scrapers upload to Azure Blob when Azure credentials are present. The DAG does
-not run the listing-detail runners, the Bronze load or dbt; run those by hand
-(see the [technical guide](../../../docs/technical-guide.md#run)).
+not run the listing-detail runners, the Bronze load or dbt; for the
+whole weekly update use [run_weekly.py](../run_weekly.py) instead
+(see the [technical guide](../../../docs/technical-guide.md#weekly-update-everything-in-order)).
 
 ## Configuration
 
