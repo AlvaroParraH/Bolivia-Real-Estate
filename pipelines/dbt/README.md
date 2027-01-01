@@ -19,6 +19,7 @@ stored and nothing runs on a local warehouse connection.
 |---|---|
 | `models/silver/staging/` | `stg_<source>__listings` for c21, remax, alfa and firmacasas: one cleaned view per Bronze table, grain listing x batch, same columns |
 | `models/silver/staging/stg_c21__listing_details.sql` | C21 listing details (coordinates, rooms, parking, amenities, photo URLs), one row per listing; joins `stg_c21__listings` on `listing_id` |
+| `models/silver/staging/stg_c21__listing_status_checks.sql` | Every check of a C21 listing page and the status it showed; `is_current_status` marks the one `int_listing_lifecycle` uses |
 | `models/silver/staging/stg_remax__listing_details.sql` | RE/MAX listing details (coordinates, status, dates, amenity flags, photo URLs), one row per listing; joins `stg_remax__listings` on `listing_id` |
 | `models/silver/staging/stg_firmacasas__listing_details.sql` | Firmacasas listing details (coordinates, parking, year built, dates, amenity flags, photo URLs), one row per listing; joins `stg_firmacasas__listings` on `listing_id` |
 | `models/silver/staging/stg_alfa__listing_details.sql` | ALFA listing details (allow-listed facts, prices, location, specifications, amenities and photo URLs), one row per listing; joins `stg_alfa__listings` on `listing_id` |

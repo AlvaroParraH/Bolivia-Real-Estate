@@ -18,7 +18,7 @@ approved integration-test workflow explicitly provides them.
   detail fields, no personal data in the records, missing or hidden
   coordinates, photos, 404s, Parquet types, and the to-do query and COPY
   statement of each source. The C21 file also covers the shared runner: the
-  lock and stopping after repeated errors.
+  lock, stopping after repeated errors, and the `--recheck-gone` list.
 - `test_remax_city.py`, `test_remax_location.py`: RE/MAX city, address, zone,
   province and coordinates come from the structured location data.
 - `test_firmacasas_completeness.py`: Firmacasas unfiltered request, category

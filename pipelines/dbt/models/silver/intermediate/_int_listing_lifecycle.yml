@@ -85,10 +85,11 @@ models:
         description: "Listing page, from the last scrape."
       - name: agency_status
         description: >
-          Status on the agency's own listing page when its details were fetched (RE/MAX and C21 only),
-          e.g. 'Venta Aceptada/Vendida', 'Alquilado', 'cerrada', 'expirada'. A one-time snapshot.
+          Status on the agency's own listing page (RE/MAX and C21 only), e.g. 'Venta
+          Aceptada/Vendida', 'Alquilado', 'cerrada', 'expirada'. C21: the newest check, repeated after
+          the listing leaves the search results. RE/MAX: a one-time snapshot.
       - name: status_checked_at
-        description: "When the listing's details (and agency_status) were fetched, UTC."
+        description: "When agency_status was read, UTC."
       - name: detail_fetch_status
         description: "'ok', or 'not_found' when the listing page was already gone when details were fetched."
       - name: lifecycle_status

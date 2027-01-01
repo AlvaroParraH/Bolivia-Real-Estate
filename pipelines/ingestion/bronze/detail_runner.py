@@ -4,6 +4,11 @@ Which listings: every listing id in the source's Bronze listings table (any
 batch) that has no row yet in its Bronze details table. One Snowflake query
 builds that list, so a listing is requested once and never again.
 
+Exception: ``--recheck-gone``, for sources that keep a page's final status after
+the listing leaves (C21). It fetches again the listings missing from the latest
+scrape whose last known status is not final, at most once per scrape. The new
+rows are added to the same Bronze table; the first ones stay.
+
 Flow of a run:
 1. Build the to-do list (or take ``--listing-url`` values).
 2. Fetch each listing, pausing between requests. A 404 is recorded as
@@ -57,6 +62,7 @@ class DetailSource:
     fetch: Callable[[str, str], Any]  # (property_id, url) -> record dataclass
     pause: Callable[[], None]  # wait between two requests
     property_id_from_url: Callable[[str], str]  # for --listing-url
+    final_statuses: tuple[str, ...] = ()  # listing statuses that no longer change; enables --recheck-gone
 
     @property
     def folder(self) -> str:
@@ -87,6 +93,40 @@ group by listings.property_id
 order by listings.property_id
 """
 
+    def recheck_sql(self) -> str:
+        """Listings missing from the latest scrape whose last check found the page without a final status."""
+        if not self.final_statuses:
+            raise ValueError(f"{self.label} has no final statuses to re-check")
+        final = ", ".join("'" + status.replace("'", "''") + "'" for status in self.final_statuses)
+        return f"""
+with listings as (
+  select property_id, max_by(url, insert_datetime) as url, max(_batch_id) as last_batch_id
+  from {BRONZE}.{self.listings_table}
+  where property_id is not null and url is not null
+  group by property_id
+),
+latest_scrape as (
+  select _batch_id as batch_id, min(insert_datetime) as started_at
+  from {BRONZE}.{self.listings_table}
+  group by _batch_id
+  qualify row_number() over (order by _batch_id desc) = 1
+),
+last_check as (
+  select property_id, fetch_status, listing_status, insert_datetime as checked_at
+  from {BRONZE}.{self.details_table}
+  qualify row_number() over (partition by property_id order by insert_datetime desc) = 1
+)
+select listings.property_id, listings.url
+from listings
+cross join latest_scrape
+inner join last_check on last_check.property_id = listings.property_id
+where listings.last_batch_id < latest_scrape.batch_id
+  and last_check.checked_at < latest_scrape.started_at
+  and last_check.fetch_status = 'ok'
+  and coalesce(last_check.listing_status, '') not in ({final})
+order by listings.property_id
+"""
+
     def copy_sql(self, load_sql_file: Path = LOAD_SQL_FILE) -> str:
         """This source's COPY INTO statement, taken from load_bronze_listings.sql."""
         text = load_sql_file.read_text(encoding="utf-8")
@@ -111,6 +151,13 @@ def build_parser(source: DetailSource) -> argparse.ArgumentParser:
         default=None,
         help="Fetch only this listing page (repeatable); skips the Snowflake to-do query",
     )
+    if source.final_statuses:
+        parser.add_argument(
+            "--recheck-gone",
+            action="store_true",
+            help="Instead of new listings, fetch again those missing from the latest scrape whose last known "
+            f"status is not final ({', '.join(source.final_statuses)})",
+        )
     parser.add_argument("--limit", type=int, default=None, help="Fetch at most this many listings")
     parser.add_argument(
         "--part-size",
@@ -163,6 +210,8 @@ def preflight(parser: argparse.ArgumentParser, args: argparse.Namespace) -> None
         parser.error("--part-size must be >= 1")
     if args.limit is not None and args.limit < 1:
         parser.error("--limit must be >= 1")
+    if getattr(args, "recheck_gone", False) and args.listing_url:
+        parser.error("--recheck-gone builds its own list; do not combine it with --listing-url")
     if args.no_upload:
         if not args.output:
             parser.error("--no-upload requires --output, otherwise the files would be discarded")
@@ -191,7 +240,7 @@ def _connect(args: argparse.Namespace) -> Any:
 
 def todo_from_snowflake(source: DetailSource, args: argparse.Namespace) -> list[tuple[str, str]]:
     with _connect(args) as conn, conn.cursor() as cursor:
-        cursor.execute(source.todo_sql())
+        cursor.execute(source.recheck_sql() if getattr(args, "recheck_gone", False) else source.todo_sql())
         return [(str(property_id), str(url)) for property_id, url in cursor.fetchall()]
 
 
@@ -351,7 +400,10 @@ def main(source: DetailSource, argv: Sequence[str] | None = None) -> None:
             todo = todo[: args.limit]
         print(f"Listings to fetch: {len(todo)}")
         if not todo:
-            print("Nothing to fetch: every known listing already has details.")
+            if getattr(args, "recheck_gone", False):
+                print("Nothing to re-check: every listing that left has a final status or was checked since the scrape.")
+            else:
+                print("Nothing to fetch: every known listing already has details.")
             return
 
         staging = _staging_dir(source, args, timestamp)

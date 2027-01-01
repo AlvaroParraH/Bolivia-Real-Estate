@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: stg_c21__listing_status_checks
+    description: >
+      Silver staging: every check of a Century 21 listing page and the status it showed, one row per
+      listing per check. Listings that leave the search results are checked again
+      (run_c21_details.py --recheck-gone) to learn how they ended.
+    columns:
+      - name: status_check_key
+        description: "Listing id and check time; one row each."
+        data_tests:
+          - not_null
+          - unique
+      - name: listing_id
+        description: "C21 listing id; joins stg_c21__listings."
+        data_tests:
+          - not_null
+      - name: checked_at_utc
+        description: "When the page was read, UTC."
+        data_tests:
+          - not_null
+      - name: fetch_status
+        description: "ok, or not_found when the page was gone."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["ok", "not_found"]
+      - name: listing_status
+        description: "C21 status as sent: enPromocion, conIntencion, conContratoFirmado, cerrada, expirada or cancelada. NULL when the page was gone."
+      - name: check_number
+        description: "Order of the check for the listing, from 1."
+      - name: is_current_status
+        description: "TRUE for the newest check that found the page, or the newest one when none did. One per listing."
+        data_tests:
+          - not_null
+      - name: batch_id
+        description: "Detail run the check came from."

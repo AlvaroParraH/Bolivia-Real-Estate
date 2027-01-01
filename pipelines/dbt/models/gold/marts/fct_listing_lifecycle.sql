@@ -11,6 +11,9 @@ with final as (
         convert_timezone('UTC', 'America/La_Paz', listing_facts.last_seen_at)::date as last_seen_date,
         convert_timezone('UTC', 'America/La_Paz', listing_facts.gone_since_at)::date as gone_since_date,
         listing_facts.lifecycle_status,
+        listing_facts.agency_status,
+        convert_timezone('UTC', 'America/La_Paz', listing_facts.status_checked_at)::date
+            as status_checked_date,
         listing_facts.is_in_latest_batch,
         listing_facts.batches_seen,
         listing_facts.batches_missed,

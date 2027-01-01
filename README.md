@@ -121,6 +121,8 @@ erDiagram
     STG_REMAX__LISTINGS }o--|| INT_LISTING_LIFECYCLE : "combined into"
     STG_ALFA__LISTINGS }o--|| INT_LISTING_LIFECYCLE : "combined into"
     STG_FIRMACASAS__LISTINGS }o--|| INT_LISTING_LIFECYCLE : "combined into"
+    RAW_C21_LISTING_DETAILS ||--|| STG_C21__LISTING_STATUS_CHECKS : "every check"
+    STG_C21__LISTING_STATUS_CHECKS }|--|| INT_LISTING_LIFECYCLE : "how it ended"
     STG_C21__LISTING_DETAILS ||--o| INT_LISTING_DETAILS__UNIFIED : "combined into"
     STG_REMAX__LISTING_DETAILS ||--o| INT_LISTING_DETAILS__UNIFIED : "combined into"
     STG_ALFA__LISTING_DETAILS ||--o| INT_LISTING_DETAILS__UNIFIED : "combined into"
@@ -301,6 +303,12 @@ erDiagram
         boolean has_security
         variant photo_urls
     }
+    STG_C21__LISTING_STATUS_CHECKS {
+        string status_check_key PK
+        string listing_id
+        timestamp checked_at_utc
+        string listing_status "for sale, closed, expired..."
+    }
     INT_LISTING_LIFECYCLE {
         string listing_key PK "agency and listing id"
         string lifecycle_status "active, missing_once, removed_sale..."
@@ -442,7 +450,8 @@ This is where most of the real work happens:
 - Each listing is followed from one scrape to the next: when it first showed
   up, whether the price moved, and whether it's still there. When an agency
   says on the listing's page that it was sold or rented, I use that instead of
-  guessing.
+  guessing. Century 21 keeps those pages up, so when one of its listings
+  disappears I go back to see how it ended.
 - Each listing gets a neighbourhood: the one its agency gives, or else the one
   closest to its spot on the map. OpenStreetMap often splits the city into
   smaller zones than people do, so I name each zone the way most agents do:

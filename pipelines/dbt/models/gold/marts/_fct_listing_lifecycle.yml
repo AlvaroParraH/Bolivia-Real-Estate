@@ -45,6 +45,10 @@ models:
         description: "active, under_offer, sold_confirmed, rented_confirmed, withdrawn, missing_once, removed_sale or removed_rental; see int_listing_lifecycle."
         data_tests:
           - not_null
+      - name: agency_status
+        description: "Status on the agency's own page, as sent (C21 and RE/MAX only), e.g. cerrada (closed deal), expirada or cancelada. C21 pages are checked again after the listing leaves."
+      - name: status_checked_date
+        description: "Day the listing page was last read (Bolivian time)."
       - name: is_in_latest_batch
         description: "TRUE when it is in its agency's latest scrape."
         data_tests:

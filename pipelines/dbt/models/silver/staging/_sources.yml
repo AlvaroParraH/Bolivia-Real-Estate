@@ -21,7 +21,8 @@ sources:
         identifier: RAW_C21_LISTING_DETAILS
         description: >
           Century 21 listing details from each listing's JSON, fetched once per listing by
-          run_c21_details.py (grain PROPERTY_ID). No agent or office personal data.
+          run_c21_details.py, and again with --recheck-gone after a listing leaves the site (grain
+          PROPERTY_ID x _BATCH_ID). No agent or office personal data.
         config:
           freshness: null  # loaded only when new listings appear; no regular cadence
       - name: raw_remax_listings

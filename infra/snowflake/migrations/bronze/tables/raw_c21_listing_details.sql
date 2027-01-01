@@ -1,4 +1,5 @@
--- Raw Century 21 listing details, fetched once per listing (append-only).
+-- Raw Century 21 listing details, fetched once per listing, and again with --recheck-gone after it
+-- leaves the site (append-only).
 -- Grain: one row per PROPERTY_ID. The detail runner only requests listings that have no row here,
 -- so a repeat only appears if a file is reloaded or a run is retried before loading; deduplicate downstream.
 -- Written by pipelines/ingestion/bronze/run_c21_details.py; no agent or office data is captured.

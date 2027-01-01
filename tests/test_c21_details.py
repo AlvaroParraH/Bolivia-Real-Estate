@@ -6,7 +6,7 @@ import json
 import sys
 import tempfile
 import unittest
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from pathlib import Path
 from unittest import mock
 from urllib.error import HTTPError
@@ -240,6 +240,36 @@ class RunnerTests(unittest.TestCase):
         self.assertIn("not exists", sql)
         self.assertIn("raw_c21_listing_details", sql)
         self.assertIn("group by listings.property_id", sql)
+
+    def test_recheck_query_takes_gone_listings_without_a_final_status(self):
+        sql = " ".join(runner.SOURCE.recheck_sql().split())
+        self.assertIn("listings.last_batch_id < latest_scrape.batch_id", sql)  # gone from the latest scrape
+        self.assertIn("last_check.checked_at < latest_scrape.started_at", sql)  # at most once per scrape
+        self.assertIn("last_check.fetch_status = 'ok'", sql)  # a deleted page is not asked for again
+        self.assertIn("not in ('cerrada', 'expirada', 'cancelada')", sql)
+
+    def test_recheck_flag_selects_the_recheck_query(self):
+        for flags, expected in (([], runner.SOURCE.todo_sql()), (["--recheck-gone"], runner.SOURCE.recheck_sql())):
+            args = detail_runner.build_parser(runner.SOURCE).parse_args(flags)
+            connection = mock.MagicMock()
+            cursor = connection.__enter__.return_value.cursor.return_value.__enter__.return_value
+            cursor.fetchall.return_value = [(132780, URL)]
+            with mock.patch.object(detail_runner, "_connect", return_value=connection):
+                self.assertEqual(detail_runner.todo_from_snowflake(runner.SOURCE, args), [("132780", URL)])
+            cursor.execute.assert_called_once_with(expected)
+
+    def test_recheck_cannot_be_combined_with_explicit_urls(self):
+        parser = detail_runner.build_parser(runner.SOURCE)
+        args = parser.parse_args(["--recheck-gone", "--listing-url", URL, "--no-upload", "--output", "x"])
+        with mock.patch("sys.stderr"), self.assertRaises(SystemExit):
+            detail_runner.preflight(parser, args)
+
+    def test_recheck_is_only_offered_by_sources_with_final_statuses(self):
+        source = replace(runner.SOURCE, final_statuses=())
+        with mock.patch("sys.stderr"), self.assertRaises(SystemExit):
+            detail_runner.build_parser(source).parse_args(["--recheck-gone"])
+        with self.assertRaises(ValueError):
+            source.recheck_sql()
 
     def test_copy_statement_comes_from_the_load_script(self):
         sql = runner.SOURCE.copy_sql()
