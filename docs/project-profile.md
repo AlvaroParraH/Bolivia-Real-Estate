@@ -160,3 +160,5 @@ row-level data here.
   asking price of 300-5,000 USD per m² (dbt vars), because some listings filed
   as sales carry rent-sized prices. The repository is public, so the location
   of the apartment being priced is kept out of it.
+- 2027-01-01: added `FCT_LISTING_HISTORY` (one row per listing per scrape). Named
+  "history" rather than "snapshot" to avoid confusion with dbt snapshots.
