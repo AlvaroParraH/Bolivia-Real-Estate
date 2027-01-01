@@ -23,6 +23,12 @@ vars:
   # entry errors (land has no upper bound). Outside the bounds PRICE_USD_PER_M2 is NULL.
   min_area_m2: 20
   max_built_m2: 10000
+  # Gold: price per m2 (USD) an apartment for sale must have to be used as a comparable. Lower ones
+  # are mostly rents, deposits or typing errors.
+  min_comparable_usd_per_m2: 300
+  max_comparable_usd_per_m2: 5000
+  # Gold: more listings than this on one point means a default pin, not a real location.
+  max_listings_at_same_point: 10
 
 models:
   bolivia_real_estate:

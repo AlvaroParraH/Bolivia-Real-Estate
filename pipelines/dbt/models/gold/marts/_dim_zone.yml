@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: dim_zone
+    description: >
+      Gold dimension: one row per zone within a municipality, under the name agents use, plus one row
+      per municipality for listings whose zone is unknown. Zone data © OpenStreetMap contributors, ODbL.
+    columns:
+      - name: zone_key
+        description: "Hash of department, municipality and normalized zone name; joins dim_listing and the facts."
+        data_tests:
+          - not_null
+          - unique
+      - name: zone_name
+        description: "Zone name agents and buyers use, e.g. 'Achumani'; NULL when unknown."
+      - name: municipality
+        description: "Municipality from OpenStreetMap outlines; the city of La Paz is 'Nuestra Señora de La Paz'. NULL when the listing has no coordinates."
+      - name: department
+        description: "Department where the pin lies, or the one the agency gave when there is no pin."
+      - name: is_zone_known
+        description: "FALSE for the rows that hold listings without a zone."
+        data_tests:
+          - not_null
+      - name: listings
+        description: "Listings in the zone, of every type and status, gone ones included."

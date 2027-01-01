@@ -1,0 +1,93 @@
+version: 2
+
+models:
+  - name: mart_apartment_comparables
+    description: >
+      Gold: apartments for sale now (active or under offer) with a usable price per square metre
+      (vars min_comparable_usd_per_m2 and max_comparable_usd_per_m2), next to the median of their zone
+      and municipality. Asking prices. The same home at two agencies counts twice. Filter on
+      is_location_reliable before measuring distances.
+    columns:
+      - name: listing_key
+        description: "Agency code and listing id ('c21:12345')."
+        data_tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('dim_listing')
+                field: listing_key
+      - name: source
+        description: "Agency code."
+      - name: department
+        description: "Department."
+      - name: municipality
+        description: "Municipality (OpenStreetMap)."
+      - name: zone_name
+        description: "Zone name agents use; NULL when unknown."
+      - name: zone_key
+        description: "Joins dim_zone."
+        data_tests:
+          - not_null
+      - name: lifecycle_status
+        description: "active or under_offer."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["active", "under_offer"]
+      - name: price_usd
+        description: "Asking price, USD."
+        data_tests:
+          - not_null
+      - name: price_usd_per_m2
+        description: "Asking price per built square metre, USD."
+        data_tests:
+          - not_null
+      - name: built_m2
+        description: "Built area, square metres."
+      - name: bedrooms
+        description: "Bedrooms."
+      - name: bathrooms
+        description: "Bathrooms."
+      - name: parking_spaces
+        description: "Parking spaces; NULL for RE/MAX."
+      - name: floor_number
+        description: "Floor; C21 and ALFA only."
+      - name: year_built
+        description: "Construction year; NULL for RE/MAX."
+      - name: property_condition
+        description: "Condition as entered by the agent; C21 and ALFA only."
+      - name: has_elevator
+        description: "Elevator; NULL when not stated."
+      - name: has_pool
+        description: "Pool; NULL when not stated."
+      - name: is_furnished
+        description: "Furnished; NULL when not stated."
+      - name: has_security
+        description: "Security; NULL when not stated."
+      - name: first_seen_date
+        description: "First day a scrape showed it."
+      - name: days_listed
+        description: "Days between first and last time seen."
+      - name: price_change_pct
+        description: "Asking-price change since first seen, percent."
+      - name: latitude
+        description: "Latitude (WGS84)."
+      - name: longitude
+        description: "Longitude (WGS84)."
+      - name: is_location_reliable
+        description: "FALSE for missing coordinates, default pins and pins in another department."
+        data_tests:
+          - not_null
+      - name: is_zone_known
+        description: "FALSE when the zone is unknown."
+      - name: url
+        description: "Listing page."
+      - name: zone_apartments
+        description: "Comparable apartments in the zone; treat the median with care when it is small."
+      - name: zone_median_usd_per_m2
+        description: "Median asking price per square metre of those apartments."
+      - name: municipality_median_usd_per_m2
+        description: "Same median for the municipality."
+      - name: pct_vs_zone_median
+        description: "How far this listing is from its zone median, percent."

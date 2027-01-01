@@ -1,0 +1,88 @@
+version: 2
+
+models:
+  - name: dim_listing
+    description: >
+      Gold dimension: one row per listing per agency with what describes the home. The same home listed
+      by two agencies has two rows. A column is NULL when the agency does not publish it.
+    columns:
+      - name: listing_key
+        description: "Agency code and listing id ('c21:12345'). Joins fct_listing_lifecycle."
+        data_tests:
+          - not_null
+          - unique
+      - name: source
+        description: "Agency code: c21, remax, alfa or firmacasas."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["c21", "remax", "alfa", "firmacasas"]
+      - name: listing_id
+        description: "Listing id at the agency."
+        data_tests:
+          - not_null
+      - name: zone_key
+        description: "Zone of the listing; joins dim_zone."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_zone')
+                field: zone_key
+      - name: property_type
+        description: "Normalized type: casa, departamento, terreno..."
+      - name: operation
+        description: "venta, alquiler or anticretico."
+      - name: built_m2
+        description: "Built area, square metres."
+      - name: land_m2
+        description: "Land area, square metres."
+      - name: bedrooms
+        description: "Bedrooms."
+      - name: bathrooms
+        description: "Bathrooms."
+      - name: parking_spaces
+        description: "Parking spaces; not published by RE/MAX."
+      - name: floor_number
+        description: "Floor of the unit; C21 and ALFA only."
+      - name: year_built
+        description: "Construction year; not published by RE/MAX."
+      - name: is_year_built_from_age
+        description: "TRUE when year_built was computed from an age, so it is approximate (C21)."
+      - name: property_condition
+        description: "Condition as the agent entered it; C21 and ALFA only."
+      - name: has_elevator
+        description: "Elevator. NULL when not stated."
+      - name: has_pool
+        description: "Pool (C21: private pool only). NULL when not stated."
+      - name: is_furnished
+        description: "Furnished. NULL when not stated."
+      - name: has_equipped_kitchen
+        description: "Equipped kitchen. NULL when not stated."
+      - name: has_terrace
+        description: "Terrace. NULL when not stated."
+      - name: has_balcony
+        description: "Balcony. NULL when not stated."
+      - name: has_security
+        description: "Guard, CCTV or alarm. NULL when not stated."
+      - name: photo_count
+        description: "Number of photos."
+      - name: latitude
+        description: "Latitude (WGS84)."
+      - name: longitude
+        description: "Longitude (WGS84)."
+      - name: market_zone_source
+        description: "Where the zone name came from: agency, override, agent_vote, osm or agency_broad."
+      - name: osm_district_name
+        description: "OpenStreetMap district containing the listing, where mapped."
+      - name: osm_zone_distance_m
+        description: "Metres to the nearest OpenStreetMap zone centre."
+      - name: listings_at_same_point
+        description: "Listings sharing the same coordinates; many mean a default pin."
+      - name: is_location_reliable
+        description: "TRUE when the listing has coordinates, is not on a default pin and the pin is in the department the agency gave. Use it before measuring distances."
+        data_tests:
+          - not_null
+      - name: url
+        description: "Listing page."

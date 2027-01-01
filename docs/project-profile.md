@@ -85,7 +85,7 @@ row-level data here.
   commercial property types and land for rent are not scraped.
 - ALFA cards show one area without saying land or built; prices mix BOB and
   USD (see `currency`).
-- No Gold models yet; no schedule on the Airflow DAG (manual trigger only),
+- Gold has no market-movement tables yet; no schedule on the Airflow DAG (manual trigger only),
   which runs only the listing scrapers.
 - Merging to `main` does not deploy dbt to Snowflake; `snow dbt deploy` is run
   by hand.
@@ -155,3 +155,8 @@ row-level data here.
   majority vote per OpenStreetMap zone (at least 3 votes and half of them).
   Hiding each listing's own label, the vote agreed with it 79% of the time
   (81% in La Paz).
+- 2027-01-01: first Gold tables: `DIM_LISTING`, `DIM_ZONE`,
+  `FCT_LISTING_LIFECYCLE` and `MART_APARTMENT_COMPARABLES`. Comparables need an
+  asking price of 300-5,000 USD per m² (dbt vars), because some listings filed
+  as sales carry rent-sized prices. The repository is public, so the location
+  of the apartment being priced is kept out of it.

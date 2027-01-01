@@ -73,9 +73,10 @@ finished than the last:
   consistent names and one row per listing per scrape. It's also where the four
   agencies come together, with one row per listing that says how long it has
   been listed, how its price has moved and which neighbourhood it's in.
-- **Gold** will hold the answers: price per square metre by neighbourhood,
-  how many listings disappear each month, and so on. It's the part I'm
-  building next.
+- **Gold** holds the answers. The first one is ready: the apartments for sale
+  right now that I can compare mine with, next to the usual price per square
+  metre in their neighbourhood. How many listings disappear each month comes
+  next, once I have more scrapes.
 
 I keep loading and cleaning apart. The account that loads the raw files can
 only add to Bronze, and the one that cleans the data can only read Bronze
@@ -86,15 +87,17 @@ It also keeps costs low. Snowflake only charges while it's actually running
 a query. I use its smallest size, and it switches itself off after five
 minutes without work, so a project like this costs very little to run.
 
-This is how the tables fit together. The `RAW_` tables are Bronze, and all the
-others are Silver. Each scrape adds new rows to Bronze, and each Bronze table
+This is how the tables fit together. The `RAW_` tables are Bronze, the
+`DIM_`, `FCT_` and `MART_` tables are Gold, and all the others are Silver. Each scrape adds new rows to Bronze, and each Bronze table
 is cleaned into one Silver table with the same shape for every agency. Each
 agency's listing details, fetched once per listing, are linked to its
 listings by the listing id.
 
 The `INT_` tables then put the four agencies together: one follows each listing
 from scrape to scrape, one holds its details and one says where it is, using the
-`OSM_` tables that come from OpenStreetMap. Only the main columns are shown.
+`OSM_` tables that come from OpenStreetMap. Gold is built from those: `DIM_`
+tables describe the listings and the zones, the `FCT_` table holds dates and
+prices, and the `MART_` table is the one I read. Only the main columns are shown.
 
 ```mermaid
 erDiagram
@@ -129,6 +132,13 @@ erDiagram
     OSM_MUNICIPALITIES |o--o{ INT_LISTING_ZONE : "lies in"
     OSM_ZONES ||--o| INT_OSM_ZONE_MARKET_NAMES : "name agents use"
     OSM_ZONES ||--o| ZONE_NAME_OVERRIDES : "fixed by hand"
+    INT_LISTING_LIFECYCLE ||--|| FCT_LISTING_LIFECYCLE : "built from"
+    INT_LISTING_DETAILS__UNIFIED |o--|| DIM_LISTING : "built from"
+    INT_LISTING_ZONE }|--|| DIM_ZONE : "built from"
+    DIM_LISTING ||--|| FCT_LISTING_LIFECYCLE : "listing_key"
+    DIM_ZONE ||--o{ DIM_LISTING : "zone_key"
+    DIM_ZONE ||--o{ FCT_LISTING_LIFECYCLE : "zone_key"
+    DIM_LISTING ||--o| MART_APARTMENT_COMPARABLES : "listing_key"
 
     RAW_C21_LISTINGS {
         string PROPERTY_ID "listing id at the agency"
@@ -342,6 +352,37 @@ erDiagram
     ZONE_NAME_OVERRIDES {
         string osm_zone_id PK
         string market_zone_name
+    }
+    DIM_LISTING {
+        string listing_key PK
+        string zone_key FK
+        string property_type
+        string operation
+        number built_m2
+        number bedrooms
+        boolean is_location_reliable
+    }
+    DIM_ZONE {
+        string zone_key PK
+        string zone_name
+        string municipality
+        string department
+    }
+    FCT_LISTING_LIFECYCLE {
+        string listing_key PK
+        string zone_key FK
+        date first_seen_date
+        date gone_since_date
+        string lifecycle_status
+        number last_price_usd
+        number price_usd_per_m2
+    }
+    MART_APARTMENT_COMPARABLES {
+        string listing_key PK
+        string zone_name
+        number price_usd_per_m2
+        number zone_median_usd_per_m2
+        number pct_vs_zone_median "above or below its zone"
     }
 ```
 
