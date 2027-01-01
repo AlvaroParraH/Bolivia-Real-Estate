@@ -1,11 +1,14 @@
 -- Apartments for sale right now that are fit to compare a home with: a usable price per m2, next to
 -- the median of their zone and municipality. The home being priced is not in here: compare it at
 -- query time (distance, size), so its location never reaches this repository.
+-- The typical_* medians count each home once and leave out developments, whose many near-identical
+-- units would otherwise set the price of a whole zone.
 
 with apartments as (
 
     select
         listings.listing_key,
+        listings.property_key,
         listings.source,
         zones.department,
         zones.municipality,
@@ -31,6 +34,16 @@ with apartments as (
         listings.latitude,
         listings.longitude,
         listings.is_location_reliable,
+        listings.is_in_development,
+        -- One listing per home outside developments goes into the typical medians.
+        not listings.is_in_development
+        and row_number() over (
+            partition by listings.property_key
+            order by
+                listing_facts.last_seen_date desc,
+                listing_facts.first_seen_date desc,
+                listings.listing_key asc
+        ) = 1 as is_counted_in_typical,
         zones.is_zone_known,
         listings.url
     from {{ ref('fct_listing_lifecycle') }} as listing_facts
@@ -47,10 +60,18 @@ with apartments as (
 
 ),
 
-final as (
+medians as (
 
     select
         *,
+        case when is_zone_known then count_if(is_counted_in_typical) over (partition by zone_key) end
+            as zone_typical_homes,
+        case
+            when is_zone_known
+                then round(
+                    median(iff(is_counted_in_typical, price_usd_per_m2, null)) over (partition by zone_key), 2
+                )
+        end as zone_typical_usd_per_m2,
         case when is_zone_known then count(*) over (partition by zone_key) end as zone_apartments,
         case
             when is_zone_known then round(median(price_usd_per_m2) over (partition by zone_key), 2)
@@ -66,6 +87,15 @@ final as (
                 )
         end as pct_vs_zone_median
     from apartments
+
+),
+
+final as (
+
+    select
+        *,
+        round((price_usd_per_m2 / zone_typical_usd_per_m2 - 1) * 100, 1) as pct_vs_zone_typical
+    from medians
 
 )
 

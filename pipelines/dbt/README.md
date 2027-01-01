@@ -33,7 +33,8 @@ stored and nothing runs on a local warehouse connection.
 | `models/gold/marts/dim_zone.sql` | One row per zone within a municipality, plus one per municipality for listings with no zone |
 | `models/gold/marts/fct_listing_lifecycle.sql` | One row per listing: dates on the market, asking-price changes and status |
 | `models/gold/marts/fct_listing_history.sql` | One row per listing per scrape, even when nothing changed: asking price on each date, change since the previous one and whether the listing is new |
-| `models/gold/marts/mart_apartment_comparables.sql` | Apartments for sale now with a usable price per m², next to their zone and municipality medians. The home being priced is never stored here or in the repo (it is public): compare it at query time |
+| `models/gold/marts/mart_apartment_comparables.sql` | Apartments for sale now with a usable price per m², next to their zone and municipality medians; `zone_typical_usd_per_m2` counts each home once and leaves developments out. The home being priced is never stored here or in the repo (it is public): compare it at query time |
+| `models/gold/marts/mart_zone_prices.sql` | Current asking prices by zone, property type, operation and size band (plus an `all` band): middle half, median and number of homes, each home once and developments left out |
 | `macros/generate_schema_name.sql` | Builds in `SILVER`/`GOLD` exactly, not `SILVER_GOLD` |
 | `macros/normalize_department.sql` | Department slug or label to official name |
 | `macros/listings.sql` | Shared listings logic: place key, operation, USD price, plausibility flag, price per m², checklist yes/no flag |

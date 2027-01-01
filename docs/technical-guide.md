@@ -40,7 +40,7 @@ OpenStreetMap ─> dbt seeds osm_* ─────────────>┤
                               int_osm_zone_market_names  (one row per zone, for review)
                                                ▼
                        GOLD dim_listing, dim_property, dim_zone, fct_listing_lifecycle, fct_listing_history,
-                              mart_apartment_comparables  (tables)
+                              mart_apartment_comparables, mart_zone_prices  (tables)
                        planned: monthly market movement
 ```
 
@@ -61,8 +61,9 @@ OpenStreetMap ─> dbt seeds osm_* ─────────────>┤
 - `int_listing_property` joins listings of one home only when each is the
   other's single candidate, so it misses some repeats rather than merging
   different homes. Near-identical units of a development are flagged
-  (`is_in_development`), not merged. Medians do not exclude either by
-  themselves: filter or count by `property_key`.
+  (`is_in_development`), not merged. `mart_zone_prices` and the `typical`
+  columns of `mart_apartment_comparables` count each home once and leave
+  developments out; other medians do not.
 - OpenStreetMap data is © OpenStreetMap contributors under the ODbL: credit it
   when publishing results, and share any published derived database under the
   same licence.
@@ -179,6 +180,6 @@ See [pipelines/orchestration/airflow/README.md](../pipelines/orchestration/airfl
 | Bronze | Loaded by COPY INTO from Azure Blob |
 | Silver staging | Listings and listing details for all four agencies |
 | Silver intermediate | Listing lifecycle, unified details, likely same homes, zones and market zone names, built in Snowflake |
-| Gold | `dim_listing`, `dim_property`, `dim_zone`, `fct_listing_lifecycle`, `fct_listing_history` and `mart_apartment_comparables` built. Planned: `dim_agency`, `dim_date` and `mart_market_monthly`, once there are more scrapes |
+| Gold | `dim_listing`, `dim_property`, `dim_zone`, `fct_listing_lifecycle`, `fct_listing_history`, `mart_apartment_comparables` and `mart_zone_prices` built. Planned: `dim_agency`, `dim_date` and `mart_market_monthly`, once there are more scrapes |
 | Airflow | Runs the four listing scrapers only (no detail runs, Bronze load or dbt). Ported, not yet started in this project (set `AIRFLOW_UID` in `.env`) |
 | Tests | Python unit tests for scrapers, completeness checks and the listing-detail workflows |

@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: mart_zone_prices
+    description: >
+      Gold: asking prices now (active or under offer) in each zone, by property type, operation and
+      size band. Each likely home counts once and developments are left out. Asking prices, not sale
+      prices; rents are per month. Filter on one size_band ('all' or a band): never sum across them.
+    columns:
+      - name: zone_price_key
+        description: "Hash of zone, property type, operation and size band."
+        data_tests:
+          - not_null
+          - unique
+      - name: zone_key
+        description: "Joins dim_zone."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_zone')
+                field: zone_key
+      - name: zone_name
+        description: "Zone name agents use."
+        data_tests:
+          - not_null
+      - name: municipality
+        description: "Municipality (OpenStreetMap); the city of La Paz is 'Nuestra Señora de La Paz'."
+      - name: department
+        description: "Department."
+      - name: property_type
+        description: "Normalized property type."
+        data_tests:
+          - not_null
+      - name: operation
+        description: "venta, alquiler (monthly rent) or anticretico (deposit)."
+        data_tests:
+          - not_null
+      - name: size_band
+        description: "Square metres: built area, or land area for terreno. 'all' covers every size."
+        data_tests:
+          - not_null
+      - name: size_band_from_m2
+        description: "Smallest area found in the band, for sorting; 0 for 'all'."
+      - name: homes
+        description: "Homes behind the prices. 0 when only developments are for sale; the prices are then NULL."
+        data_tests:
+          - not_null
+      - name: has_enough_homes
+        description: "TRUE with at least 5 homes; below that the prices are only a hint."
+        data_tests:
+          - not_null
+      - name: p25_usd_per_m2
+        description: "A quarter of the homes ask less than this per square metre, USD."
+      - name: median_usd_per_m2
+        description: "Median asking price per square metre, USD."
+      - name: p75_usd_per_m2
+        description: "A quarter of the homes ask more than this per square metre, USD."
+      - name: median_price_usd
+        description: "Median asking price, USD."
+      - name: median_area_m2
+        description: "Median area, square metres."
+      - name: development_listings
+        description: "Listings left out because they look like units of a development."
+      - name: development_median_usd_per_m2
+        description: "Median asking price per square metre of those listings."
