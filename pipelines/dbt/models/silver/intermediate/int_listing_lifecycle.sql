@@ -38,16 +38,22 @@ with listings as (
 
 details as (
 
-    -- Agency status as seen when the listing's details were fetched (a one-time snapshot).
+    -- Agency status as last seen: C21 pages are checked again once a listing leaves; for the others
+    -- it is a one-time snapshot from when the details were fetched.
     {% for source in sources %}
         select
             '{{ source }}' as source,
             listing_id,
             fetch_status as detail_fetch_status,
-            fetched_at_utc as status_checked_at,
+            {% if source == 'c21' %}checked_at_utc{% else %}fetched_at_utc{% endif %} as status_checked_at,
             {% if source in ['c21', 'remax'] %}listing_status{% else %}null::varchar{% endif %} as agency_status
-        from {{ ref('stg_' ~ source ~ '__listing_details') }}
-        where listing_id is not null
+        {% if source == 'c21' %}
+            from {{ ref('stg_c21__listing_status_checks') }}
+            where is_current_status
+        {% else %}
+            from {{ ref('stg_' ~ source ~ '__listing_details') }}
+            where listing_id is not null
+        {% endif %}
         {% if not loop.last %}union all{% endif %}
     {% endfor %}
 

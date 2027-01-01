@@ -251,6 +251,23 @@ How "once" works:
 5. **One run at a time per source.** `logs/<source>_details.lock` blocks a
    second run; delete it only if a run was killed and left it behind.
 
+### Re-checking Century 21 listings that left
+
+C21 keeps a listing's page after it leaves the search results, with its final
+status. Run this after each scrape is loaded into Bronze:
+
+```bash
+uv run --env-file .env pipelines/ingestion/bronze/run_c21_details.py --recheck-gone
+```
+
+It fetches again the listings that are missing from the latest scrape and were
+last seen without a final status (`cerrada` = closed deal, `expirada`,
+`cancelada`), at most once per scrape. The new rows go to the same Bronze table;
+the first ones stay. Silver keeps the original details in
+`stg_c21__listing_details` and every status with its date in
+`stg_c21__listing_status_checks`. Only C21 has this option: RE/MAX often deletes
+the page, and ALFA and Firmacasas publish no deal status.
+
 The first runs fetch every listing (C21 ~5,770, about 2.5 h; RE/MAX ~6,100;
 Firmacasas ~740; ALFA ~5,250, about 2 h due to its one-second minimum
 interval); later runs only the new ones.
@@ -258,6 +275,7 @@ interval); later runs only the new ones.
 | Option | Meaning |
 |---|---|
 | `--listing-url URL` | Fetch only this listing (repeatable); skips the Snowflake to-do query. |
+| `--recheck-gone` | C21 only: re-check listings that left instead of fetching new ones. |
 | `--limit N` | Fetch at most N listings. |
 | `--part-size N` | Listings per uploaded file (default 500). |
 | `--max-consecutive-errors N` | Stop after N failures in a row (default 20). |

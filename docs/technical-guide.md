@@ -46,7 +46,8 @@ OpenStreetMap ─> dbt seeds osm_* ─────────────>┤
 
 - Listing scrapers check completeness (±5% of the total the site reports) and
   upload only when it passes.
-- The detail runners fetch each listing **once**: the to-do list is the listing
+- The detail runners fetch each listing **once** (C21 listings that leave are
+  checked again with `--recheck-gone`): the to-do list is the listing
   ids in Bronze without a details row, and each run loads its own files into
   Bronze when it finishes. ALFA detail requests are spaced by at least one
   second and collect only allow-listed public property facts; see the
@@ -126,6 +127,9 @@ uv run --env-file .env pipelines/ingestion/bronze/run_c21_details.py
 uv run --env-file .env pipelines/ingestion/bronze/run_remax_details.py
 uv run --env-file .env pipelines/ingestion/bronze/run_firmacasas_details.py
 uv run --env-file .env pipelines/ingestion/bronze/run_alfa_details.py
+
+# After each scrape: how the C21 listings that left ended (sold, expired, cancelled)
+uv run --env-file .env pipelines/ingestion/bronze/run_c21_details.py --recheck-gone
 ```
 
 Options, output layout and data notes: [Bronze README](../pipelines/ingestion/bronze/README.md).

@@ -3,6 +3,11 @@
 To-do list: C21 listing ids in BRONZE.RAW_C21_LISTINGS without a row in
 BRONZE.RAW_C21_LISTING_DETAILS. Listings that have left the site are included:
 C21 still answers for most of them, with their final status (e.g. 'cerrada').
+
+With --recheck-gone it instead fetches again the listings missing from the latest
+scrape that were last seen without a final status, to learn whether they were
+sold or rented, expired or were cancelled.
+
 See detail_runner.py for the run flow (parts, upload, load, lock, retries).
 """
 
@@ -31,6 +36,7 @@ SOURCE = detail_runner.DetailSource(
     fetch=lambda property_id, url: fetch_detail(property_id, url),
     pause=lambda: polite_pause(),
     property_id_from_url=property_id_from_url,
+    final_statuses=("cerrada", "expirada", "cancelada"),
 )
 
 if __name__ == "__main__":

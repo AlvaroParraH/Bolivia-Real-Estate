@@ -169,3 +169,10 @@ row-level data here.
   near-identical units distort medians far more.
 - 2027-01-01: added `GOLD.MART_ZONE_PRICES` and the `typical` medians in
   `MART_APARTMENT_COMPARABLES`: each likely home once, developments left out.
+- 2027-01-01: Century 21 listings that leave the search results are checked
+  again (`run_c21_details.py --recheck-gone`), because C21 keeps the page with
+  its final status. Needs a run after each scrape.
+  First run: 212 pages, 184 with a final status. Of the C21 listings that left
+  since 2026-12-14 and whose ending is known, 76 of 484 for sale closed (16%)
+  and 125 of 172 for rent (73%): a departure means far less for sales than for
+  rentals.
