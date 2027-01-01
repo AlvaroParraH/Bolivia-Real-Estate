@@ -38,8 +38,9 @@ OpenStreetMap ─> dbt seeds osm_* ─────────────>┤
                               int_listing_zone  (all agencies, one row per listing),
                               int_osm_zone_market_names  (one row per zone, for review)
                                                ▼
-                       GOLD dim_listing, dim_zone, fct_listing_lifecycle, mart_apartment_comparables  (tables)
-                       planned: listing snapshots, monthly market movement
+                       GOLD dim_listing, dim_zone, fct_listing_lifecycle, fct_listing_history,
+                              mart_apartment_comparables  (tables)
+                       planned: monthly market movement
 ```
 
 - Listing scrapers check completeness (±5% of the total the site reports) and
@@ -172,6 +173,6 @@ See [pipelines/orchestration/airflow/README.md](../pipelines/orchestration/airfl
 | Bronze | Loaded by COPY INTO from Azure Blob |
 | Silver staging | Listings and listing details for all four agencies |
 | Silver intermediate | Listing lifecycle, unified details, zones and market zone names, built in Snowflake |
-| Gold | `dim_listing`, `dim_zone`, `fct_listing_lifecycle` and `mart_apartment_comparables` built. Planned: `fct_listing_snapshot`, `dim_agency`, `dim_date` and `mart_market_monthly`, once there are more scrapes |
+| Gold | `dim_listing`, `dim_zone`, `fct_listing_lifecycle`, `fct_listing_history` and `mart_apartment_comparables` built. Planned: `dim_agency`, `dim_date` and `mart_market_monthly`, once there are more scrapes |
 | Airflow | Runs the four listing scrapers only (no detail runs, Bronze load or dbt). Ported, not yet started in this project (set `AIRFLOW_UID` in `.env`) |
 | Tests | Python unit tests for scrapers, completeness checks and the listing-detail workflows |

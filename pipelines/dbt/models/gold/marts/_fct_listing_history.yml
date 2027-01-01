@@ -1,0 +1,73 @@
+version: 2
+
+models:
+  - name: fct_listing_history
+    description: >
+      Gold fact: one row per listing per scrape, even when nothing changed, for all four agencies.
+      Shows what each listing asked on each date. Asking prices, not sale prices. History starts
+      on 2026-12-14. For one row per listing, use fct_listing_lifecycle.
+    columns:
+      - name: listing_history_key
+        description: "listing_key and batch_id; one row per listing per scrape."
+        data_tests:
+          - not_null
+          - unique
+      - name: listing_key
+        description: "Agency code and listing id ('c21:12345'). Joins dim_listing and fct_listing_lifecycle."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_listing')
+                field: listing_key
+      - name: zone_key
+        description: "Zone of the listing (current, not as of the scrape); joins dim_zone."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_zone')
+                field: zone_key
+      - name: source
+        description: "Agency code: c21, remax, alfa or firmacasas."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["c21", "remax", "alfa", "firmacasas"]
+      - name: batch_id
+        description: "Scrape the row came from."
+        data_tests:
+          - not_null
+      - name: scrape_date
+        description: "Day the scrape started (Bolivian time)."
+        data_tests:
+          - not_null
+      - name: scrape_number
+        description: "Order of the scrape within its agency, from 1."
+      - name: is_latest_scrape
+        description: "TRUE for the agency's most recent scrape."
+        data_tests:
+          - not_null
+      - name: is_new_listing
+        description: "TRUE the first time a listing appears, except in the agency's first scrape, where listings were already on the market."
+        data_tests:
+          - not_null
+      - name: operation
+        description: "venta, alquiler or anticretico, as of the scrape."
+      - name: property_type
+        description: "Normalized property type, as of the scrape."
+      - name: built_m2
+        description: "Built area, square metres, as of the scrape."
+      - name: land_m2
+        description: "Land area, square metres, as of the scrape."
+      - name: price_usd
+        description: "Asking price, USD (bolivianos converted at the project rate); NULL when on request."
+      - name: is_price_plausible
+        description: "FALSE for likely placeholder or mis-entered prices; NULL without a price."
+      - name: price_usd_per_m2
+        description: "Asking price per square metre (land area for terreno, built area otherwise)."
+      - name: previous_price_usd
+        description: "Last plausible price in an earlier scrape, whole USD; NULL the first time."
+      - name: price_change_usd
+        description: "Plausible price minus previous_price_usd, whole USD; 0 when unchanged, NULL when either is missing."

@@ -96,7 +96,7 @@ listings by the listing id.
 The `INT_` tables then put the four agencies together: one follows each listing
 from scrape to scrape, one holds its details and one says where it is, using the
 `OSM_` tables that come from OpenStreetMap. Gold is built from those: `DIM_`
-tables describe the listings and the zones, the `FCT_` table holds dates and
+tables describe the listings and the zones, the `FCT_` tables hold dates and
 prices, and the `MART_` table is the one I read. Only the main columns are shown.
 
 ```mermaid
@@ -138,6 +138,8 @@ erDiagram
     DIM_LISTING ||--|| FCT_LISTING_LIFECYCLE : "listing_key"
     DIM_ZONE ||--o{ DIM_LISTING : "zone_key"
     DIM_ZONE ||--o{ FCT_LISTING_LIFECYCLE : "zone_key"
+    DIM_LISTING ||--|{ FCT_LISTING_HISTORY : "listing_key"
+    DIM_ZONE ||--o{ FCT_LISTING_HISTORY : "zone_key"
     DIM_LISTING ||--o| MART_APARTMENT_COMPARABLES : "listing_key"
 
     RAW_C21_LISTINGS {
@@ -376,6 +378,15 @@ erDiagram
         string lifecycle_status
         number last_price_usd
         number price_usd_per_m2
+    }
+    FCT_LISTING_HISTORY {
+        string listing_history_key PK "one per listing per scrape"
+        string listing_key FK
+        string zone_key FK
+        date scrape_date
+        boolean is_new_listing
+        number price_usd
+        number price_change_usd
     }
     MART_APARTMENT_COMPARABLES {
         string listing_key PK
